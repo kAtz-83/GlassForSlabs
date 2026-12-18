@@ -19,7 +19,7 @@ index 0626c48..ce68377 100644
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
 diff --git a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
-index 1e1469c..ac8d326 100644
+index 1e1469c..8f7acf1 100644
 --- a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 +++ b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 @@ -9,6 +9,7 @@
@@ -30,7 +30,7 @@ index 1e1469c..ac8d326 100644
  
  /// 标准模块：inspect/enable/disable/restore 四连，映射到 inspectWithLog: / setEnabled:log: /
  /// restoreLog:，且支持 disable。涵盖 QQ / 微信 / X / 京东 / 微博 / 淘宝。
-@@ -33,7 +34,40 @@
+@@ -33,11 +34,75 @@
  + (void)load {
      @autoreleasepool {
          ISB_REGISTER_STD(@"qq",     @"com.tencent.mqq",          ZBQQStore);
@@ -72,6 +72,42 @@ index 1e1469c..ac8d326 100644
          ISB_REGISTER_STD(@"x",      @"com.atebits.Tweetie2",     ZBXStore);
          ISB_REGISTER_STD(@"jd",     @"com.360buy.jdmobile",      ZBJDStore);
          ISB_REGISTER_STD(@"weibo",  @"com.sina.weibo",           ZBWeiboStore);
+-        ISB_REGISTER_STD(@"taobao", @"com.taobao.taobao4iphone", ZBTaobaoStore);
++        // 淘宝 / 闲鱼：同一套 ZBTaobaoStore，靠 TBSetTarget 切换目标容器（与微信2 同模式）。
++        // 闲鱼为实验性：假设与淘宝同为 orange_storage/TBUIKitConfig 结构，找不到配置会报错提示先开首页。
++        // 覆盖是全局状态：handler 内设置、结束后清除；淘宝显式清除防串扰，逐个操作无碍。
++        ISBModuleHandler taobaoHandler = ^ISBResult *(ISBAction action, ISBContext *ctx) {
++            TBSetTarget(nil, nil, nil);
++            NSMutableString *log = ctx.log;
++            ISBResult *result = nil;
++            switch (action) {
++                case ISBActionInspect: result = [ZBTaobaoStore inspectWithLog:log]; break;
++                case ISBActionEnable:  result = [ZBTaobaoStore setEnabled:YES log:log]; break;
++                case ISBActionDisable: result = [ZBTaobaoStore setEnabled:NO log:log]; break;
++                case ISBActionRestore: result = [ZBTaobaoStore restoreLog:log]; break;
++            }
++            TBSetTarget(nil, nil, nil);
++            return result ?: ISBRes(NO, @"未知操作，未执行", log, nil);
++        };
++        [ISBModuleRegistry registerModuleID:@"taobao" bundleIDs:@[@"com.taobao.taobao4iphone"] supportsDisable:YES handler:taobaoHandler];
++
++        ISBModuleHandler xianyuHandler = ^ISBResult *(ISBAction action, ISBContext *ctx) {
++            TBSetTarget(@"com.taobao.fleamarket", @"Xianyu", @"闲鱼");
++            NSMutableString *log = ctx.log;
++            ISBResult *result = nil;
++            switch (action) {
++                case ISBActionInspect: result = [ZBTaobaoStore inspectWithLog:log]; break;
++                case ISBActionEnable:  result = [ZBTaobaoStore setEnabled:YES log:log]; break;
++                case ISBActionDisable: result = [ZBTaobaoStore setEnabled:NO log:log]; break;
++                case ISBActionRestore: result = [ZBTaobaoStore restoreLog:log]; break;
++            }
++            TBSetTarget(nil, nil, nil);
++            return result ?: ISBRes(NO, @"未知操作，未执行", log, nil);
++        };
++        [ISBModuleRegistry registerModuleID:@"xianyu" bundleIDs:@[@"com.taobao.fleamarket"] supportsDisable:YES handler:xianyuHandler];
+ 
+         // 企业微信：标准四连；关闭时优先还原原始备份（setToggle 先走 restore），无备份时 disable 追加强制回退值 1。
+         ISB_REGISTER_STD(@"wecom",  @"com.tencent.ww",           ZBWeComStore);
 diff --git a/Sources/ObjC/WCSandbox.h b/Sources/ObjC/WCSandbox.h
 index ed0c389..1b10620 100644
 --- a/Sources/ObjC/WCSandbox.h
@@ -128,6 +164,323 @@ index 3d88758..98c236b 100644
      if (diagnostic) *diagnostic = log;
      return container;
  }
+diff --git a/Sources/ObjC/ZBStores.h b/Sources/ObjC/ZBStores.h
+index 62cd455..7bc491f 100644
+--- a/Sources/ObjC/ZBStores.h
++++ b/Sources/ObjC/ZBStores.h
+@@ -86,7 +86,11 @@ int64_t ZBCloudDriveGrant(NSString *path);
+ + (ZBResult *)restoreLog:(NSMutableString *)log;
+ @end
+ 
+-#pragma mark - 淘宝
++#pragma mark - 淘宝 / 闲鱼（同一套 orange_storage 配置，实验性复用）
++
++/// 切换 ZBTaobaoStore 的目标 App（bundle / 备份目录名 / 显示名）；传 nil 恢复淘宝默认。
++/// 闲鱼模块传 (@"com.taobao.fleamarket", @"Xianyu", @"闲鱼")。
++void TBSetTarget(NSString *_Nullable bundle, NSString *_Nullable backupName, NSString *_Nullable appName);
+ 
+ @interface ZBTaobaoStore : NSObject
+ + (ZBResult *)inspectWithLog:(NSMutableString *)log;
+diff --git a/Sources/ObjC/ZBTaobaoStore.m b/Sources/ObjC/ZBTaobaoStore.m
+index 20aa562..9c708a4 100644
+--- a/Sources/ObjC/ZBTaobaoStore.m
++++ b/Sources/ObjC/ZBTaobaoStore.m
+@@ -1,6 +1,8 @@
+ //
+ //  ZBTaobaoStore.m
+ //  直板也要玻璃 —— 淘宝液态玻璃（com.taobao.taobao4iphone）
++//  定制版：目标可覆盖为闲鱼（com.taobao.fleamarket，实验性，假设同为 orange_storage/TBUIKitConfig 结构），
++//  经 TBSetTarget 切换 bundle / 备份目录 / 显示名，传 nil 恢复淘宝默认。
+ //
+ //  淘宝把界面开关放在 Documents/orange_storage 下的灰度配置 JSON：
+ //    orange_config_<a>_<b>_TBUIKitConfig.json   （内容缓存）
+@@ -26,10 +28,29 @@
+ #import "ZBStores.h"
+ #import "ZBBackend.h"
+ 
+-static NSString *const kTBBundle = @"com.taobao.taobao4iphone";
+-static NSString *const kTBPrefsRel = @"Library/Preferences/com.taobao.taobao4iphone.plist";
+ static NSString *const kTBStorageRel = @"Documents/orange_storage";
+ 
++// 目标覆盖（默认淘宝；闲鱼模块经 TBSetTarget 切换，传 nil 恢复默认）。
++// 全局状态，与微信2 的 WCSetTargetBundleID 同模式：handler 设置、结束后清除，逐个操作无碍。
++static NSString *gTBTargetBundle = nil;
++static NSString *gTBTargetBackupName = nil;
++static NSString *gTBTargetAppName = nil;
++
++void TBSetTarget(NSString *bundle, NSString *backupName, NSString *appName) {
++    gTBTargetBundle = [bundle copy];
++    gTBTargetBackupName = [backupName copy];
++    gTBTargetAppName = [appName copy];
++}
++
++static NSString *TBTargetBundle(void) { return gTBTargetBundle ?: @"com.taobao.taobao4iphone"; }
++static NSString *TBTargetBackupName(void) { return gTBTargetBackupName ?: @"Taobao"; }
++static NSString *TBTargetAppName(void) { return gTBTargetAppName ?: @"淘宝"; }
++
++/// 把文案里的「淘宝」换成当前目标 App 名（闲鱼时日志/报错不再串名）。
++static NSString *TBAppText(NSString *text) {
++    return [text stringByReplacingOccurrencesOfString:@"淘宝" withString:TBTargetAppName()];
++}
++
+ static NSArray<NSString *> *TBKeys(void) {
+     return @[@"DeprecatedSystemTabV2",
+              @"enableIPadCustomTabBar",
+@@ -59,7 +80,7 @@ static NSDictionary<NSString *, NSString *> *TBDisabledValues(void) {
+              @"enableSystemTabBarStackedLayout": @"true"};
+ }
+ 
+-static NSString *TBBackupRoot(void) { return ZBBackupDir(@"Taobao"); }
++static NSString *TBBackupRoot(void) { return ZBBackupDir(TBTargetBackupName()); }
+ static NSString *TBManifestPath(void) { return [TBBackupRoot() stringByAppendingPathComponent:@"manifest.plist"]; }
+ 
+ /// 列出 orange_storage 中匹配的文件，返回 [{name,path,a,b}...]
+@@ -85,25 +106,25 @@ static NSData *TBRewriteData(NSData *raw, BOOL enabled, NSString *rel, NSString
+     NSError *err = nil;
+     id obj = [NSJSONSerialization JSONObjectWithData:raw options:0 error:&err];
+     if (![obj isKindOfClass:NSDictionary.class]) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝界面配置无法解析（%@）", rel, ZBErrText(err)];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝界面配置无法解析（%@）"), rel, ZBErrText(err)];
+         return nil;
+     }
+     NSMutableDictionary *root = [(NSDictionary *)obj mutableCopy];
+     id name = root[@"name"];
+     if (![name isKindOfClass:NSString.class] || ![(NSString *)name isEqualToString:@"TBUIKitConfig"]) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝界面配置名称不匹配，未进行修改", rel];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝界面配置名称不匹配，未进行修改"), rel];
+         return nil;
+     }
+     id contentObj = root[@"content"];
+     if (![contentObj isKindOfClass:NSDictionary.class]) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝界面配置缺少内容，未进行修改", rel];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝界面配置缺少内容，未进行修改"), rel];
+         return nil;
+     }
+     NSMutableDictionary *content = [(NSDictionary *)contentObj mutableCopy];
+     for (NSString *key in TBKeys()) {
+         id v = content[key];
+         if (v != nil && ![v isKindOfClass:NSString.class]) {
+-            if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝灰度值不是字符串，未进行修改", rel];
++            if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝灰度值不是字符串，未进行修改"), rel];
+             return nil;
+         }
+     }
+@@ -114,7 +135,7 @@ static NSData *TBRewriteData(NSData *raw, BOOL enabled, NSString *rel, NSString
+     root[@"content"] = content;
+     NSData *out = [NSJSONSerialization dataWithJSONObject:root options:9 error:&err];
+     if (!out) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝界面配置无法编码（%@）", rel, ZBErrText(err)];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝界面配置无法编码（%@）"), rel, ZBErrText(err)];
+         return nil;
+     }
+     return out;
+@@ -123,12 +144,12 @@ static NSData *TBRewriteData(NSData *raw, BOOL enabled, NSString *rel, NSString
+ /// 按玻璃助手 1.5.6 的逻辑改写 orange_launch_configs：定位 "配置文件名": {...} 的值对象并替换。
+ static NSData *TBRewriteLaunchData(NSData *raw, NSString *configName, BOOL enabled, NSString *rel, NSString **errOut) {
+     if (![configName isKindOfClass:NSString.class] || configName.length == 0) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存缺少配置名，未进行修改", rel];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存缺少配置名，未进行修改"), rel];
+         return nil;
+     }
+     NSString *text = [[NSString alloc] initWithData:raw encoding:NSUTF8StringEncoding];
+     if (!text) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存无法解析为文本", rel];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存无法解析为文本"), rel];
+         return nil;
+     }
+     NSString *needle = [NSString stringWithFormat:@"\"%@\"", configName];
+@@ -143,11 +164,11 @@ static NSData *TBRewriteLaunchData(NSData *raw, NSString *configName, BOOL enabl
+         searchFrom = NSMaxRange(r);
+     }
+     if (count == 0) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存中未找到 %@，未进行修改", rel, configName];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存中未找到 %@，未进行修改"), rel, configName];
+         return nil;
+     }
+     if (count > 1) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存中找到多个 %@，无法确定要修改的对象", rel, configName];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存中找到多个 %@，无法确定要修改的对象"), rel, configName];
+         return nil;
+     }
+ 
+@@ -155,13 +176,13 @@ static NSData *TBRewriteLaunchData(NSData *raw, NSString *configName, BOOL enabl
+     NSUInteger i = NSMaxRange(lastMatch);
+     while (i < text.length && [ws characterIsMember:[text characterAtIndex:i]]) i++;
+     if (i >= text.length || [text characterAtIndex:i] != ':') {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存中 %@ 后缺少冒号，未进行修改", rel, configName];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存中 %@ 后缺少冒号，未进行修改"), rel, configName];
+         return nil;
+     }
+     i++;
+     while (i < text.length && [ws characterIsMember:[text characterAtIndex:i]]) i++;
+     if (i >= text.length || [text characterAtIndex:i] != '{') {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存中 %@ 的值不是对象，未进行修改", rel, configName];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存中 %@ 的值不是对象，未进行修改"), rel, configName];
+         return nil;
+     }
+ 
+@@ -196,7 +217,7 @@ static NSData *TBRewriteLaunchData(NSData *raw, NSString *configName, BOOL enabl
+         }
+     }
+     if (end == NSNotFound) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存中 %@ 的对象不完整，未进行修改", rel, configName];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存中 %@ 的对象不完整，未进行修改"), rel, configName];
+         return nil;
+     }
+ 
+@@ -206,12 +227,12 @@ static NSData *TBRewriteLaunchData(NSData *raw, NSString *configName, BOOL enabl
+     NSString *innerErr = nil;
+     NSData *newObjData = TBRewriteData(objData, enabled, rel, &innerErr);
+     if (!newObjData) {
+-        if (errOut) *errOut = innerErr ?: [NSString stringWithFormat:@"%@：淘宝启动缓存中的配置无法改写", rel];
++        if (errOut) *errOut = innerErr ?: [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存中的配置无法改写"), rel];
+         return nil;
+     }
+     NSString *newObjText = [[NSString alloc] initWithData:newObjData encoding:NSUTF8StringEncoding];
+     if (!newObjText) {
+-        if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存改写结果无法编码为文本", rel];
++        if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存改写结果无法编码为文本"), rel];
+         return nil;
+     }
+     NSString *newText = [text stringByReplacingCharactersInRange:objRange withString:newObjText];
+@@ -219,7 +240,7 @@ static NSData *TBRewriteLaunchData(NSData *raw, NSString *configName, BOOL enabl
+ }
+ 
+ static NSDictionary *TBReadPrefs(NSString *container) {
+-    NSString *p = [container stringByAppendingPathComponent:kTBPrefsRel];
++    NSString *p = [container stringByAppendingPathComponent:[NSString stringWithFormat:@"Library/Preferences/%@.plist", TBTargetBundle()]];
+     id d = [NSDictionary dictionaryWithContentsOfFile:p];
+     if (![d isKindOfClass:NSDictionary.class]) return @{};
+     NSMutableDictionary *out = [NSMutableDictionary dictionary];
+@@ -238,7 +259,7 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+     NSMutableArray<NSDictionary *> *configs = TBMatch(dir, @"^orange_config_([0-9]+)_([0-9]+)_TBUIKitConfig\\.json$");
+     NSMutableArray<NSDictionary *> *launches = TBMatch(dir, @"^orange_launch_configs_([0-9]+)_([0-9]+)\\.json$");
+     if (configs.count == 0) {
+-        if (errOut) *errOut = @"未找到淘宝系统底栏配置，请先打开淘宝首页一次，再完全退出重试";
++        if (errOut) *errOut = TBAppText(@"未找到淘宝系统底栏配置，请先打开淘宝首页一次，再完全退出重试");
+         return nil;
+     }
+     NSMutableDictionary<NSString *, NSDictionary *> *launchByAB = [NSMutableDictionary dictionary];
+@@ -258,7 +279,7 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+         NSString *rel = [NSString stringWithFormat:@"%@/%@", kTBStorageRel, c[@"name"]];
+         NSData *raw = ZBReadData(c[@"path"], nil);
+         if (!raw) {
+-            if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝界面配置无法读取", rel];
++            if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝界面配置无法读取"), rel];
+             return nil;
+         }
+         NSString *errText = nil;
+@@ -274,7 +295,7 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+             NSString *lrel = [NSString stringWithFormat:@"%@/%@", kTBStorageRel, l[@"name"]];
+             NSData *lraw = ZBReadData(l[@"path"], nil);
+             if (!lraw) {
+-                if (errOut) *errOut = [NSString stringWithFormat:@"%@：淘宝启动缓存无法读取", lrel];
++                if (errOut) *errOut = [NSString stringWithFormat:TBAppText(@"%@：淘宝启动缓存无法读取"), lrel];
+                 return nil;
+             }
+             NSString *lerr = nil;
+@@ -292,10 +313,10 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+ @implementation ZBTaobaoStore
+ 
+ + (ZBResult *)inspectWithLog:(NSMutableString *)log {
+-    [log appendString:@"正在定位淘宝数据目录…\n"];
++    [log appendString:TBAppText(@"正在定位淘宝数据目录…\n")];
+     ZBBackend *be = [ZBBackend shared];
+-    NSString *container = [be containerForBundle:kTBBundle log:log];
+-    if (!container) return ZBRes(NO, @"未找到淘宝，请先安装并打开首页一次，再刷新。", log, @{});
++    NSString *container = [be containerForBundle:TBTargetBundle() log:log];
++    if (!container) return ZBRes(NO, TBAppText(@"未找到淘宝，请先安装并打开首页一次，再刷新。"), log, @{});
+     [be grantAccess:[container stringByAppendingPathComponent:kTBStorageRel]];
+     [be grantAccess:[container stringByAppendingPathComponent:@"Library/Preferences"]];
+     NSDictionary *prefs = TBReadPrefs(container);
+@@ -327,21 +348,21 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+         @"canRestore": @(canRestore),
+         @"prefs": prefs,
+     };
+-    if (configs.count == 0) return ZBRes(NO, @"未找到淘宝界面配置，请先打开淘宝首页一次，再完全退出后刷新", log, info);
+-    return ZBRes(YES, canRestore ? @"已定位淘宝界面配置" : @"已定位淘宝界面配置", log, info);
++    if (configs.count == 0) return ZBRes(NO, TBAppText(@"未找到淘宝界面配置，请先打开淘宝首页一次，再完全退出后刷新"), log, info);
++    return ZBRes(YES, canRestore ? TBAppText(@"已定位淘宝界面配置") : TBAppText(@"已定位淘宝界面配置"), log, info);
+ }
+ 
+ + (ZBResult *)setEnabled:(BOOL)enabled log:(NSMutableString *)log {
+-    [log appendFormat:@"%@…\n", enabled ? @"正在写入淘宝系统底栏配置" : @"正在关闭淘宝系统底栏配置"];
++    [log appendFormat:@"%@…\n", enabled ? TBAppText(@"正在写入淘宝系统底栏配置") : TBAppText(@"正在关闭淘宝系统底栏配置")];
+     ZBBackend *be = [ZBBackend shared];
+-    NSString *container = [be containerForBundle:kTBBundle log:log];
+-    if (!container) return ZBRes(NO, @"未找到淘宝，请先安装并打开首页一次，再刷新。", log, @{});
++    NSString *container = [be containerForBundle:TBTargetBundle() log:log];
++    if (!container) return ZBRes(NO, TBAppText(@"未找到淘宝，请先安装并打开首页一次，再刷新。"), log, @{});
+     [be grantAccess:[container stringByAppendingPathComponent:kTBStorageRel]];
+     [be grantAccess:[container stringByAppendingPathComponent:@"Library/Preferences"]];
+     NSMutableArray *backupItems = [NSMutableArray array];
+     NSString *errText = nil;
+     NSArray<NSDictionary *> *targets = TBPrepare(container, enabled, backupItems, &errText, log);
+-    if (!targets) return ZBRes(NO, errText ?: @"淘宝界面配置无法读取", log, @{});
++    if (!targets) return ZBRes(NO, errText ?: TBAppText(@"淘宝界面配置无法读取"), log, @{});
+ 
+     // 首次写入前保存完整原始备份；已有备份则保留最早的原件
+     NSString *manifest = TBManifestPath();
+@@ -354,7 +375,7 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+         NSError *werr = nil;
+         NSData *md = [NSPropertyListSerialization dataWithPropertyList:m format:NSPropertyListBinaryFormat_v1_0 options:0 error:&werr];
+         if (!md || ![md writeToFile:manifest atomically:YES]) {
+-            return ZBRes(NO, @"淘宝操作备份失败，已停止修改", log, @{});
++            return ZBRes(NO, TBAppText(@"淘宝操作备份失败，已停止修改"), log, @{});
+         }
+         [log appendFormat:@"已保存原始界面配置备份（%lu 个文件）\n", (unsigned long)list.count];
+     } else {
+@@ -369,31 +390,31 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+         if (!ZBWritePreserve(path, t[@"newData"], nil) || ![ZBReadData(path, nil) isEqualToData:t[@"newData"]]) {
+             for (NSDictionary *d in done) ZBWritePreserve(d[@"path"], d[@"raw"], nil);
+             if (orig) ZBWritePreserve(path, orig, nil);
+-            return ZBRes(NO, @"淘宝界面配置写入失败，已回滚本次修改", log, @{});
++            return ZBRes(NO, TBAppText(@"淘宝界面配置写入失败，已回滚本次修改"), log, @{});
+         }
+         [done addObject:@{@"path": path, @"raw": orig ?: [NSData data]}];
+     }
+     [log appendFormat:@"已写入 %lu 个界面配置文件\n", (unsigned long)done.count];
+-    return ZBRes(YES, enabled ? @"已写入淘宝系统底栏配置，请重新打开淘宝" : @"已关闭淘宝系统底栏配置，请重新打开淘宝",
++    return ZBRes(YES, enabled ? TBAppText(@"已写入淘宝系统底栏配置，请重新打开淘宝") : TBAppText(@"已关闭淘宝系统底栏配置，请重新打开淘宝"),
+                  log, @{@"container": container});
+ }
+ 
+ + (ZBResult *)restoreLog:(NSMutableString *)log {
+-    [log appendString:@"正在恢复淘宝原始界面配置…\n"];
++    [log appendString:TBAppText(@"正在恢复淘宝原始界面配置…\n")];
+     ZBBackend *be = [ZBBackend shared];
+-    NSString *container = [be containerForBundle:kTBBundle log:log];
+-    if (!container) return ZBRes(NO, @"未找到淘宝，请先安装并打开首页一次，再刷新。", log, @{});
++    NSString *container = [be containerForBundle:TBTargetBundle() log:log];
++    if (!container) return ZBRes(NO, TBAppText(@"未找到淘宝，请先安装并打开首页一次，再刷新。"), log, @{});
+     [be grantAccess:[container stringByAppendingPathComponent:kTBStorageRel]];
+     [be grantAccess:[container stringByAppendingPathComponent:@"Library/Preferences"]];
+     NSString *manifest = TBManifestPath();
+     NSDictionary *m = [NSDictionary dictionaryWithContentsOfFile:manifest];
+-    if (![m isKindOfClass:NSDictionary.class]) return ZBRes(NO, @"尚未保存淘宝原始界面配置", log, @{});
++    if (![m isKindOfClass:NSDictionary.class]) return ZBRes(NO, TBAppText(@"尚未保存淘宝原始界面配置"), log, @{});
+     NSString *mContainer = m[@"container"];
+     if (![mContainer isKindOfClass:NSString.class] || ![mContainer isEqualToString:container]) {
+-        return ZBRes(NO, @"原始备份属于另一次淘宝安装，不能自动恢复", log, @{});
++        return ZBRes(NO, TBAppText(@"原始备份属于另一次淘宝安装，不能自动恢复"), log, @{});
+     }
+     NSArray *files = [m[@"files"] isKindOfClass:NSArray.class] ? m[@"files"] : @[];
+-    if (files.count == 0) return ZBRes(NO, @"淘宝原始备份为空", log, @{});
++    if (files.count == 0) return ZBRes(NO, TBAppText(@"淘宝原始备份为空"), log, @{});
+     NSUInteger okCount = 0;
+     for (NSDictionary *f in files) {
+         NSString *rel = f[@"rel"];
+@@ -403,8 +424,8 @@ static NSArray<NSDictionary *> *TBPrepare(NSString *container, BOOL enabled,
+         if (ZBWritePreserve(path, raw, nil) && [ZBReadData(path, nil) isEqualToData:raw]) okCount++;
+     }
+     [log appendFormat:@"已还原 %lu/%lu 个文件\n", (unsigned long)okCount, (unsigned long)files.count];
+-    if (okCount != files.count) return ZBRes(NO, @"淘宝原始界面配置恢复不完整", log, @{});
+-    return ZBRes(YES, @"已恢复淘宝原始界面配置", log, @{@"container": container});
++    if (okCount != files.count) return ZBRes(NO, TBAppText(@"淘宝原始界面配置恢复不完整"), log, @{});
++    return ZBRes(YES, TBAppText(@"已恢复淘宝原始界面配置"), log, @{@"container": container});
+ }
+ 
+ @end
 diff --git a/Sources/ObjC/ZBWeChatStore.m b/Sources/ObjC/ZBWeChatStore.m
 index 2e14c6c..fb81c6e 100644
 --- a/Sources/ObjC/ZBWeChatStore.m
@@ -151,7 +504,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
-index c6bf043..25e8718 100644
+index c6bf043..1fabb71 100644
 --- a/Sources/Swift/Models.swift
 +++ b/Sources/Swift/Models.swift
 @@ -72,6 +72,20 @@ struct AppModule: Identifiable, Hashable {
@@ -175,7 +528,27 @@ index c6bf043..25e8718 100644
          AppModule(
              id: "wecom", kind: .wecom, title: "企业微信",
              subtitle: "关闭旧外观回退 · 原生 Solarium 玻璃",
-@@ -230,18 +244,12 @@ final class AppState: ObservableObject {
+@@ -138,6 +152,19 @@ struct AppModule: Identifiable, Hashable {
+                     "取值与改写流程参考玻璃助手 1.5.6；请先完全退出淘宝再操作。",
+                     "首次写入前完整备份到 Documents/Backups/Taobao/manifest.plist。"]
+         ),
++        AppModule(
++            id: "xianyu", kind: .taobao, title: "闲鱼",
++            subtitle: "实验性 · 按淘宝同套配置尝试",
++            tag: "改用系统的液态玻璃底栏",
++            detail: "实验性模块：闲鱼与淘宝同属阿里系，按淘宝同一套方法改写 Documents/orange_storage 下的 TBUIKitConfig 与 launch 缓存（开启值与淘宝一致）。若闲鱼没有这套配置，检查时会报错提示先打开闲鱼首页一次——那说明此路不通，关掉开关即可，不会写坏数据。不区分登录账号。",
++            symbol: "fish.fill",
++            colors: [Color(red: 1.00, green: 0.85, blue: 0.10), Color(red: 0.98, green: 0.62, blue: 0.05)],
++            notes: ["实验性：按淘宝同套配置尝试，找不到配置会报错，先打开闲鱼首页一次再完全退出重试。",
++                    "配置位置（假设同淘宝）：Documents/orange_storage/orange_config_<a>_<b>_TBUIKitConfig.json",
++                    "开启值与淘宝一致；请先完全退出闲鱼再操作。",
++                    "首次写入前完整备份到 Documents/Backups/Xianyu/manifest.plist，与淘宝备份分开。"],
++            bundleID: "com.taobao.fleamarket"
++        ),
+         AppModule(
+             id: "bili", kind: .bili, title: "哔哩哔哩",
+             subtitle: "国内版 · 自适应布局底栏",
+@@ -230,18 +257,12 @@ final class AppState: ObservableObject {
      @Published var logs: [String: String] = [:]
      @Published var running: Set<String> = []
      @Published var enabledStates: [String: Bool] = [:]
@@ -196,7 +569,7 @@ index c6bf043..25e8718 100644
          // 旧备份迁移会触发容器发现（含 XPC 同步等待），放到后台执行，不阻塞首帧。
          DispatchQueue.global(qos: .utility).async {
              // 清理旧版本 TikTok 探针遗留的样本目录（不再生成，仅清理旧残留）。
-@@ -283,12 +291,6 @@ final class AppState: ObservableObject {
+@@ -283,12 +304,6 @@ final class AppState: ObservableObject {
      func acknowledgeNotice() {
          UserDefaults.standard.set(true, forKey: "ZBStartupNoticeAcknowledged")
          showStartupNotice = false
@@ -210,7 +583,7 @@ index c6bf043..25e8718 100644
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..8437625 100755
+index b6fd1cb..47117bf 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -231,11 +604,12 @@ index b6fd1cb..8437625 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -62,6 +62,7 @@ for ic in Resources/AppIcons/*.png; do
+@@ -62,6 +62,8 @@ for ic in Resources/AppIcons/*.png; do
    base="$(basename "$ic" .png)"
    cp "$ic" "$APP/ModuleIcon_${base}.png"
  done
 +cp Resources/AppIcons/wechat.png "$APP/ModuleIcon_wechat2.png"
++cp Resources/AppIcons/taobao.png "$APP/ModuleIcon_xianyu.png"
  xcrun actool "$ROOT/Resources/AppIcon.icon" --compile "$APP" --platform iphoneos \
    --target-device iphone --minimum-deployment-target 26.0 --app-icon AppIcon \
    --output-partial-info-plist "$BUILD/IconInfo.plist"
