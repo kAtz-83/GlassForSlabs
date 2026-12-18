@@ -1,0 +1,241 @@
+diff --git a/Resources/Info.plist b/Resources/Info.plist
+index 0626c48..ce68377 100644
+--- a/Resources/Info.plist
++++ b/Resources/Info.plist
+@@ -27,13 +27,13 @@
+ 	<key>CFBundlePackageType</key>
+ 	<string>APPL</string>
+ 	<key>CFBundleShortVersionString</key>
+-	<string>2.1.1</string>
++	<string>2.1.2</string>
+ 	<key>CFBundleSupportedPlatforms</key>
+ 	<array>
+ 		<string>iPhoneOS</string>
+ 	</array>
+ 	<key>CFBundleVersion</key>
+-	<string>22</string>
++	<string>23</string>
+ 	<key>LSRequiresIPhoneOS</key>
+ 	<true/>
+ 	<key>LSSupportsOpeningDocumentsInPlace</key>
+diff --git a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
+index 1e1469c..ac8d326 100644
+--- a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
++++ b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
+@@ -9,6 +9,7 @@
+ 
+ #import "ISBModule.h"
+ #import "ZBStores.h"
++#import "WCSandbox.h"
+ 
+ /// 标准模块：inspect/enable/disable/restore 四连，映射到 inspectWithLog: / setEnabled:log: /
+ /// restoreLog:，且支持 disable。涵盖 QQ / 微信 / X / 京东 / 微博 / 淘宝。
+@@ -33,7 +34,40 @@
+ + (void)load {
+     @autoreleasepool {
+         ISB_REGISTER_STD(@"qq",     @"com.tencent.mqq",          ZBQQStore);
+-        ISB_REGISTER_STD(@"wechat", @"com.tencent.xin",          ZBWeChatStore);
++
++        // 微信 / 微信2（分身）：同一套 ZBWeChatStore，靠 WCSetTargetBundleID 切换目标容器。
++        // 覆盖是全局状态：handler 内设置、结束后清除；官方微信显式清除防串扰。
++        // 模块操作由 AppState 在 global queue 串行触发（同一模块 running 互斥），
++        // 两个微信模块同时操作理论上仍可能交叉，属已知限制，正常逐个操作无碍。
++        ISBModuleHandler wechatHandler = ^ISBResult *(ISBAction action, ISBContext *ctx) {
++            WCSetTargetBundleID(nil);
++            NSMutableString *log = ctx.log;
++            ISBResult *result = nil;
++            switch (action) {
++                case ISBActionInspect: result = [ZBWeChatStore inspectWithLog:log]; break;
++                case ISBActionEnable:  result = [ZBWeChatStore setEnabled:YES log:log]; break;
++                case ISBActionDisable: result = [ZBWeChatStore setEnabled:NO log:log]; break;
++                case ISBActionRestore: result = [ZBWeChatStore restoreLog:log]; break;
++            }
++            WCSetTargetBundleID(nil);
++            return result ?: ISBRes(NO, @"未知操作，未执行", log, nil);
++        };
++        [ISBModuleRegistry registerModuleID:@"wechat" bundleIDs:@[@"com.tencent.xin"] supportsDisable:YES handler:wechatHandler];
++
++        ISBModuleHandler wechat2Handler = ^ISBResult *(ISBAction action, ISBContext *ctx) {
++            WCSetTargetBundleID(@"app.river3191.autumn57");
++            NSMutableString *log = ctx.log;
++            ISBResult *result = nil;
++            switch (action) {
++                case ISBActionInspect: result = [ZBWeChatStore inspectWithLog:log]; break;
++                case ISBActionEnable:  result = [ZBWeChatStore setEnabled:YES log:log]; break;
++                case ISBActionDisable: result = [ZBWeChatStore setEnabled:NO log:log]; break;
++                case ISBActionRestore: result = [ZBWeChatStore restoreLog:log]; break;
++            }
++            WCSetTargetBundleID(nil);
++            return result ?: ISBRes(NO, @"未知操作，未执行", log, nil);
++        };
++        [ISBModuleRegistry registerModuleID:@"wechat2" bundleIDs:@[@"app.river3191.autumn57"] supportsDisable:YES handler:wechat2Handler];
+         ISB_REGISTER_STD(@"x",      @"com.atebits.Tweetie2",     ZBXStore);
+         ISB_REGISTER_STD(@"jd",     @"com.360buy.jdmobile",      ZBJDStore);
+         ISB_REGISTER_STD(@"weibo",  @"com.sina.weibo",           ZBWeiboStore);
+diff --git a/Sources/ObjC/WCSandbox.h b/Sources/ObjC/WCSandbox.h
+index ed0c389..1b10620 100644
+--- a/Sources/ObjC/WCSandbox.h
++++ b/Sources/ObjC/WCSandbox.h
+@@ -7,6 +7,13 @@
+ 
+ NS_ASSUME_NONNULL_BEGIN
+ 
++/// 定制版：目标微信 Bundle ID 覆盖（微信分身用）。传 nil 恢复官方 com.tencent.xin。
++/// 全局状态，调用方须串行使用、用完清除，避免与官方微信模块串扰。
++void WCSetTargetBundleID(NSString *_Nullable bundleID);
++NSString *WCTargetBundleID(void);
++/// 当前目标对应的备份目录名：官方微信 WeChat，分身 WeChat2，互不串扰。
++NSString *WCBackupDirName(void);
++
+ NSArray<NSString *> *WCEntitledAppGroups(void);
+ NSString *_Nullable WCResolvedAppGroup(void);
+ int64_t WCGrantAccess(NSString *path, NSString *_Nullable *_Nullable method);
+diff --git a/Sources/ObjC/WCSandbox.m b/Sources/ObjC/WCSandbox.m
+index 3d88758..98c236b 100644
+--- a/Sources/ObjC/WCSandbox.m
++++ b/Sources/ObjC/WCSandbox.m
+@@ -15,6 +15,24 @@
+ #import <errno.h>
+ #import <string.h>
+ 
++static NSString *gWCTargetBundleIDOverride = nil;
++
++void WCSetTargetBundleID(NSString *bundleID) {
++    @synchronized ([NSObject class]) {
++        gWCTargetBundleIDOverride = bundleID.length ? [bundleID copy] : nil;
++    }
++}
++
++NSString *WCTargetBundleID(void) {
++    @synchronized ([NSObject class]) {
++        return gWCTargetBundleIDOverride ?: @"com.tencent.xin";
++    }
++}
++
++NSString *WCBackupDirName(void) {
++    return [WCTargetBundleID() isEqualToString:@"com.tencent.xin"] ? @"WeChat" : @"WeChat2";
++}
++
+ NSArray<NSString *> *WCEntitledAppGroups(void) {
+     return [ZBBackend.shared entitledAppGroups];
+ }
+@@ -35,7 +53,7 @@ void WCReleaseAccess(int64_t handle) {
+ 
+ NSString *WCWeChatDataContainer(NSString **diagnostic) {
+     NSMutableString *log = [NSMutableString string];
+-    NSString *container = [ZBBackend.shared containerForBundle:@"com.tencent.xin" log:log];
++    NSString *container = [ZBBackend.shared containerForBundle:WCTargetBundleID() log:log];
+     if (diagnostic) *diagnostic = log;
+     return container;
+ }
+diff --git a/Sources/ObjC/ZBWeChatStore.m b/Sources/ObjC/ZBWeChatStore.m
+index 2e14c6c..fb81c6e 100644
+--- a/Sources/ObjC/ZBWeChatStore.m
++++ b/Sources/ObjC/ZBWeChatStore.m
+@@ -125,7 +125,7 @@ static NSString *const kWCKeyMain = @"clicfg_ios26_redesign_enabled";
+     if (diag.length) [log appendString:diag];
+     if (!dirs.count) return ZBRes(NO, @"未找到微信实验缓存（请确认已安装微信并登录过）", log, nil);
+     BOOL running = WCProcessIsRunning(@"WeChat");
+-    NSString *backupRoot = ZBBackupDir(@"WeChat");
++    NSString *backupRoot = ZBBackupDir(WCBackupDirName());
+     NSUInteger okCount = 0, failCount = 0;
+     for (NSString *dir in dirs) {
+         NSString *tag = [self tagForDir:dir];
+@@ -169,7 +169,7 @@ static NSString *const kWCKeyMain = @"clicfg_ios26_redesign_enabled";
+     NSArray<NSString *> *dirs = WCExptDirectories(&diag);
+     if (diag.length) [log appendString:diag];
+     if (!dirs.count) return ZBRes(NO, @"未找到微信实验缓存（请确认已安装微信并登录过）", log, nil);
+-    NSString *backupRoot = ZBBackupDir(@"WeChat");
++    NSString *backupRoot = ZBBackupDir(WCBackupDirName());
+     NSUInteger okCount = 0, failCount = 0, skipCount = 0;
+     for (NSString *dir in dirs) {
+         NSString *tag = [self tagForDir:dir];
+diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
+index c6bf043..25e8718 100644
+--- a/Sources/Swift/Models.swift
++++ b/Sources/Swift/Models.swift
+@@ -72,6 +72,20 @@ struct AppModule: Identifiable, Hashable {
+                     "写入后锁定缓存防微信回写；关闭时解锁并还原原始值",
+                     "请先完全退出微信（上滑结束进程）后再操作。"]
+         ),
++        AppModule(
++            id: "wechat2", kind: .wechat, title: "微信2",
++            subtitle: "分身版 · 按账号缓存开启",
++            tag: "备用号也轻盈的新样式",
++            detail: "给微信分身（微信2）开启液态玻璃：与官方微信同一套实验缓存引擎，写入 clicfg_ios26_redesign_enabled；首次操作保存原始状态快照，关闭时解锁并还原。备份与官方微信分开存放，互不影响。",
++            symbol: "message.fill",
++            colors: [Color(red: 0.18, green: 0.82, blue: 0.38), Color(red: 0.05, green: 0.58, blue: 0.28)],
++            notes: ["目标为微信分身「微信2」，不是官方微信；两个开关互相独立。",
++                    "数据位置：Library/Caches/<账号哈希>/mmexpt（exptappkey.cache / exptappitem.cache）",
++                    "实验键：clicfg_ios26_redesign_enabled（液态玻璃界面）",
++                    "写入后锁定缓存防回写；关闭时解锁并还原原始值",
++                    "请先完全退出微信2（上滑结束进程）后再操作。"],
++            bundleID: "app.river3191.autumn57"
++        ),
+         AppModule(
+             id: "wecom", kind: .wecom, title: "企业微信",
+             subtitle: "关闭旧外观回退 · 原生 Solarium 玻璃",
+@@ -230,18 +244,12 @@ final class AppState: ObservableObject {
+     @Published var logs: [String: String] = [:]
+     @Published var running: Set<String> = []
+     @Published var enabledStates: [String: Bool] = [:]
+-    @Published var showStartupNotice: Bool = !UserDefaults.standard.bool(forKey: "ZBStartupNoticeAcknowledged")
++    @Published var showStartupNotice: Bool = false // 定制版：首次免责弹窗已去掉
+     @Published var showWhatsNew: Bool = false
+ 
+     init() {
+         DiagnosticsCenter.recordLifecycle("App 启动")
+-        // 更新到新版本后展示一次新功能卡片；首次安装若还有免责声明，等用户确认后再展示。
+-        if showStartupNotice == false,
+-           UserDefaults.standard.string(forKey: Self.whatsNewSeenKey) != UpdateVersion.currentStamp() {
+-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+-                self?.showWhatsNew = true
+-            }
+-        }
++        // 定制版：新功能卡片弹窗已去掉。
+         // 旧备份迁移会触发容器发现（含 XPC 同步等待），放到后台执行，不阻塞首帧。
+         DispatchQueue.global(qos: .utility).async {
+             // 清理旧版本 TikTok 探针遗留的样本目录（不再生成，仅清理旧残留）。
+@@ -283,12 +291,6 @@ final class AppState: ObservableObject {
+     func acknowledgeNotice() {
+         UserDefaults.standard.set(true, forKey: "ZBStartupNoticeAcknowledged")
+         showStartupNotice = false
+-        // 首次使用先确认免责声明，再展示本版本的新功能卡片。
+-        if UserDefaults.standard.string(forKey: Self.whatsNewSeenKey) != UpdateVersion.currentStamp() {
+-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+-                self?.showWhatsNew = true
+-            }
+-        }
+     }
+ 
+     /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
+diff --git a/scripts/build.sh b/scripts/build.sh
+index b6fd1cb..8437625 100755
+--- a/scripts/build.sh
++++ b/scripts/build.sh
+@@ -23,7 +23,7 @@ fi
+ OUT="${ZB_OUT:-$ROOT/../直板也要玻璃_${VERSION}${OUT_SUFFIX}.ipa}"
+ 
+ mkdir -p "$BUILD/obj" "$BUILD/swiftobj" "$BUILD/Payload/$APPNAME.app"
+-rm -f "$BUILD"/obj/*.o
++rm -f "$BUILD"/obj/*.o(N)
+ 
+ echo "== 1/5 编译 Objective-C =="
+ for f in Sources/ObjC/*.m Sources/ObjC/IoSBosed/*.m; do
+@@ -36,7 +36,7 @@ for f in Sources/ObjC/*.m Sources/ObjC/IoSBosed/*.m; do
+ done
+ 
+ echo "== 2/5 编译 SwiftUI =="
+-(cd "$BUILD/swiftobj" && rm -f ./*.o && xcrun swiftc -sdk "$SDK" -target "$TARGET" -parse-as-library -O \
++(cd "$BUILD/swiftobj" && rm -f ./*.o(N) && xcrun swiftc -sdk "$SDK" -target "$TARGET" -parse-as-library -O \
+   -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
+   -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
+ 
+@@ -62,6 +62,7 @@ for ic in Resources/AppIcons/*.png; do
+   base="$(basename "$ic" .png)"
+   cp "$ic" "$APP/ModuleIcon_${base}.png"
+ done
++cp Resources/AppIcons/wechat.png "$APP/ModuleIcon_wechat2.png"
+ xcrun actool "$ROOT/Resources/AppIcon.icon" --compile "$APP" --platform iphoneos \
+   --target-device iphone --minimum-deployment-target 26.0 --app-icon AppIcon \
+   --output-partial-info-plist "$BUILD/IconInfo.plist"
