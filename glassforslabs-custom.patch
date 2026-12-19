@@ -1,11 +1,23 @@
 diff --git a/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
 new file mode 100644
-index 0000000..933c30f
+index 0000000..852f946
 --- /dev/null
 +++ b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
 @@ -0,0 +1,332 @@
 +{
 +  "images": [
++    {
++      "filename": "icon-40-light.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "20x20",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "light"
++        }
++      ]
++    },
 +    {
 +      "filename": "icon-40.png",
 +      "idiom": "iphone",
@@ -13,14 +25,14 @@ index 0000000..933c30f
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-40-dark.png",
++      "filename": "icon-60-light.png",
 +      "idiom": "iphone",
-+      "scale": "2x",
++      "scale": "3x",
 +      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -31,14 +43,14 @@ index 0000000..933c30f
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-60-dark.png",
++      "filename": "icon-58-light.png",
 +      "idiom": "iphone",
-+      "scale": "3x",
-+      "size": "20x20",
++      "scale": "2x",
++      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -49,14 +61,14 @@ index 0000000..933c30f
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-58-dark.png",
++      "filename": "icon-87-light.png",
 +      "idiom": "iphone",
-+      "scale": "2x",
++      "scale": "3x",
 +      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -67,14 +79,14 @@ index 0000000..933c30f
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-87-dark.png",
++      "filename": "icon-80-light.png",
 +      "idiom": "iphone",
-+      "scale": "3x",
-+      "size": "29x29",
++      "scale": "2x",
++      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -85,14 +97,14 @@ index 0000000..933c30f
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-80-dark.png",
++      "filename": "icon-120-light.png",
 +      "idiom": "iphone",
-+      "scale": "2x",
++      "scale": "3x",
 +      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -103,14 +115,14 @@ index 0000000..933c30f
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-120-dark.png",
++      "filename": "icon-120-light.png",
 +      "idiom": "iphone",
-+      "scale": "3x",
-+      "size": "40x40",
++      "scale": "2x",
++      "size": "60x60",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -121,14 +133,14 @@ index 0000000..933c30f
 +      "size": "60x60"
 +    },
 +    {
-+      "filename": "icon-120-dark.png",
++      "filename": "icon-180-light.png",
 +      "idiom": "iphone",
-+      "scale": "2x",
++      "scale": "3x",
 +      "size": "60x60",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -139,14 +151,14 @@ index 0000000..933c30f
 +      "size": "60x60"
 +    },
 +    {
-+      "filename": "icon-180-dark.png",
-+      "idiom": "iphone",
-+      "scale": "3x",
-+      "size": "60x60",
++      "filename": "icon-20-light.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -157,14 +169,14 @@ index 0000000..933c30f
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-20-dark.png",
++      "filename": "icon-40-light.png",
 +      "idiom": "ipad",
-+      "scale": "1x",
++      "scale": "2x",
 +      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -175,14 +187,14 @@ index 0000000..933c30f
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-40-dark.png",
++      "filename": "icon-29-light.png",
 +      "idiom": "ipad",
-+      "scale": "2x",
-+      "size": "20x20",
++      "scale": "1x",
++      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -193,14 +205,14 @@ index 0000000..933c30f
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-29-dark.png",
++      "filename": "icon-58-light.png",
 +      "idiom": "ipad",
-+      "scale": "1x",
++      "scale": "2x",
 +      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -211,14 +223,14 @@ index 0000000..933c30f
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-58-dark.png",
++      "filename": "icon-40-light.png",
 +      "idiom": "ipad",
-+      "scale": "2x",
-+      "size": "29x29",
++      "scale": "1x",
++      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -229,14 +241,14 @@ index 0000000..933c30f
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-40-dark.png",
++      "filename": "icon-80-light.png",
 +      "idiom": "ipad",
-+      "scale": "1x",
++      "scale": "2x",
 +      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -247,14 +259,14 @@ index 0000000..933c30f
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-80-dark.png",
++      "filename": "icon-76-light.png",
 +      "idiom": "ipad",
-+      "scale": "2x",
-+      "size": "40x40",
++      "scale": "1x",
++      "size": "76x76",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -265,14 +277,14 @@ index 0000000..933c30f
 +      "size": "76x76"
 +    },
 +    {
-+      "filename": "icon-76-dark.png",
++      "filename": "icon-152-light.png",
 +      "idiom": "ipad",
-+      "scale": "1x",
++      "scale": "2x",
 +      "size": "76x76",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -283,14 +295,14 @@ index 0000000..933c30f
 +      "size": "76x76"
 +    },
 +    {
-+      "filename": "icon-152-dark.png",
++      "filename": "icon-167-light.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
-+      "size": "76x76",
++      "size": "83.5x83.5",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -301,14 +313,14 @@ index 0000000..933c30f
 +      "size": "83.5x83.5"
 +    },
 +    {
-+      "filename": "icon-167-dark.png",
-+      "idiom": "ipad",
-+      "scale": "2x",
-+      "size": "83.5x83.5",
++      "filename": "icon-1024-light.png",
++      "idiom": "ios-marketing",
++      "scale": "1x",
++      "size": "1024x1024",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "dark"
++          "value": "light"
 +        }
 +      ]
 +    },
@@ -317,18 +329,6 @@ index 0000000..933c30f
 +      "idiom": "ios-marketing",
 +      "scale": "1x",
 +      "size": "1024x1024"
-+    },
-+    {
-+      "filename": "icon-1024-dark.png",
-+      "idiom": "ios-marketing",
-+      "scale": "1x",
-+      "size": "1024x1024",
-+      "appearances": [
-+        {
-+          "appearance": "luminosity",
-+          "value": "dark"
-+        }
-+      ]
 +    }
 +  ],
 +  "info": {
@@ -351,7 +351,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..bb3e37c 100644
+index 0626c48..7257910 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -373,14 +373,14 @@ index 0626c48..bb3e37c 100644
  	<string>APPL</string>
  	<key>CFBundleShortVersionString</key>
 -	<string>2.1.1</string>
-+	<string>2.1.7</string>
++	<string>1.0</string>
  	<key>CFBundleSupportedPlatforms</key>
  	<array>
  		<string>iPhoneOS</string>
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>28</string>
++	<string>30</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -1348,7 +1348,7 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..291f4e3 100755
+index b6fd1cb..9cf49e3 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -1383,8 +1383,8 @@ index b6fd1cb..291f4e3 100755
 +# 深浅图标：浅色为主图标，深色为 luminosity dark 变体
 +if [ -f "$ROOT/69x-icon-light.png" ]; then
 +  for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do
-+    sips -z $n $n "$ROOT/69x-icon-light.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
-+    sips -z $n $n "$ROOT/69x-icon.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n-dark.png" >/dev/null
++    sips -z $n $n "$ROOT/69x-icon.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
++    sips -z $n $n "$ROOT/69x-icon-light.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n-light.png" >/dev/null
 +  done
 +  cp "$ROOT/69x-icon-light.png" "$ROOT/Resources/AppLogoLight.png"
 +  cp "$ROOT/69x-icon.png" "$ROOT/Resources/AppLogoDark.png"
