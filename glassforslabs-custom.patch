@@ -15039,7 +15039,7 @@ index 30fcc29..d24016a 100644
          .onChange(of: option) { _, _ in
              state.run(module, action: .inspect, option: option)
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..3dedb69 100644
+index 7bd226e..aecedad 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15063,7 +15063,7 @@ index 7bd226e..3dedb69 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,192 @@ struct ModuleIcon: View {
+@@ -31,136 +31,199 @@ struct ModuleIcon: View {
      }
  }
  
@@ -15124,12 +15124,19 @@ index 7bd226e..3dedb69 100644
 +            let pillX = dragX ?? (CGFloat(tab) * seg)
 +            ZStack(alignment: .leading) {
 +                Capsule()
-+                    .fill(colorScheme == .dark
-+                          ? Color(red: 0.78, green: 0.78, blue: 0.80).opacity(0.88)
-+                          : Color(red: 0.88, green: 0.88, blue: 0.90).opacity(0.92))
++                    .fill(LinearGradient(
++                        colors: dragX != nil
++                            ? [Color.white.opacity(0.55), Color(red: 0.78, green: 0.78, blue: 0.80).opacity(0.45), Color.white.opacity(0.18)]
++                            : [Color(red: 0.82, green: 0.82, blue: 0.84).opacity(0.92), Color(red: 0.82, green: 0.82, blue: 0.84).opacity(0.92)],
++                        startPoint: .topLeading, endPoint: .bottomTrailing))
++                    .overlay(Capsule().strokeBorder(
++                        LinearGradient(colors: [.white.opacity(dragX != nil ? 0.95 : 0.35), .white.opacity(0.08), .white.opacity(dragX != nil ? 0.6 : 0.15)],
++                                       startPoint: .topLeading, endPoint: .bottomTrailing),
++                        lineWidth: dragX != nil ? 1.6 : 0.8))
 +                    .frame(width: seg - 8, height: 46)
-+                    .scaleEffect(dragX != nil ? 1.18 : 1)
-+                    .shadow(color: .black.opacity(dragX != nil ? 0.25 : 0), radius: 12, y: 4)
++                    .glassEffect(.regular.tint(Color.white.opacity(dragX != nil ? 0.28 : 0)).interactive(), in: Capsule())
++                    .scaleEffect(dragX != nil ? 1.22 : 1)
++                    .shadow(color: .black.opacity(dragX != nil ? 0.28 : 0), radius: 14, y: 5)
 +                    .offset(x: pillX + 4)
 +                HStack(spacing: 0) {
 +                    ForEach(Array(items.enumerated()), id: \.offset) { index, item in
@@ -15366,7 +15373,7 @@ index 7bd226e..3dedb69 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +226,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +233,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
