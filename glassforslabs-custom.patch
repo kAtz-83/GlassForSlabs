@@ -135,7 +135,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..4dcbdfa 100644
+index 0626c48..b8e737b 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -157,14 +157,14 @@ index 0626c48..4dcbdfa 100644
  	<string>APPL</string>
  	<key>CFBundleShortVersionString</key>
 -	<string>2.1.1</string>
-+	<string>2.1.3</string>
++	<string>2.1.4</string>
  	<key>CFBundleSupportedPlatforms</key>
  	<array>
  		<string>iPhoneOS</string>
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>24</string>
++	<string>25</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -654,9 +654,18 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..765239e 100644
+index 356e159..296ebd4 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
+@@ -35,7 +35,7 @@ struct AppLogoMark: View {
+         }
+         .frame(width: size, height: size)
+         .overlay {
+-            RoundedRectangle(cornerRadius: size * 0.233, style: .continuous)
++            Rectangle()
+                 .strokeBorder(.primary.opacity(0.12))
+         }
+         .accessibilityHidden(true)
 @@ -89,7 +89,6 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
