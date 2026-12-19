@@ -14929,7 +14929,7 @@ index 0ce0a53..ce43b88 100644
          out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
          out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
-index c6bf043..0bd08e6 100644
+index c6bf043..71b6065 100644
 --- a/Sources/Swift/Models.swift
 +++ b/Sources/Swift/Models.swift
 @@ -72,6 +72,20 @@ struct AppModule: Identifiable, Hashable {
@@ -15020,6 +15020,18 @@ index c6bf043..0bd08e6 100644
      }
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
+@@ -360,6 +377,11 @@ final class AppState: ObservableObject {
+                     }
+                     completion(ok2)
+                 }
++            } else if module.kind == .tiktok {
++                // TikTok 只读模块无写入，关闭即本地记为关，不卡开关。
++                self.enabledStates[module.id] = false
++                UserDefaults.standard.set(false, forKey: "ZBEnabled_\(module.id)")
++                completion(true)
+             } else {
+                 completion(false)
+             }
 diff --git a/Sources/Swift/ModuleDetailView.swift b/Sources/Swift/ModuleDetailView.swift
 index 30fcc29..fb16e7d 100644
 --- a/Sources/Swift/ModuleDetailView.swift
@@ -15034,7 +15046,7 @@ index 30fcc29..fb16e7d 100644
                      state.run(module, action: .inspect, option: option)
                  } label: {
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..528d3af 100644
+index 7bd226e..d3ac5d3 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15058,7 +15070,7 @@ index 7bd226e..528d3af 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,122 @@ struct ModuleIcon: View {
+@@ -31,136 +31,123 @@ struct ModuleIcon: View {
      }
  }
  
@@ -15280,6 +15292,7 @@ index 7bd226e..528d3af 100644
 +                NavigationStack { AboutView() }
              }
          }
++        .padding(.bottom, 10)
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
 +                .interactiveDismissDisabled()
@@ -15293,7 +15306,7 @@ index 7bd226e..528d3af 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +156,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +157,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
