@@ -1256,7 +1256,7 @@ index c6bf043..cbb64e9 100644
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..5c043d6 100644
+index 7bd226e..656390f 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -109,7 +109,7 @@ struct RootView: View {
@@ -1268,15 +1268,16 @@ index 7bd226e..5c043d6 100644
              .toolbar {
                  if selecting {
                      ToolbarItem(placement: .topBarLeading) {
-@@ -170,12 +170,12 @@ struct StartupNoticeView: View {
+@@ -170,12 +170,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
 -                    Image("AppLogo")
+-                        .resizable()
+-                        .frame(width: 96, height: 96)
+-                        .shadow(color: .black.opacity(0.1), radius: 12, y: 5)
 +                    AppLogoMark(size: 96)
-                         .resizable()
-                         .frame(width: 96, height: 96)
-                         .shadow(color: .black.opacity(0.1), radius: 12, y: 5)
++                        .shadow(color: Color.black.opacity(0.1), radius: 12, y: 5)
                          .accessibilityHidden(true)
 -                    Text("欢迎使用\n直板也要玻璃")
 +                    Text("欢迎使用\n69-X")
