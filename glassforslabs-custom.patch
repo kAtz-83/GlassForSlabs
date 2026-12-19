@@ -135,7 +135,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..b8e737b 100644
+index 0626c48..7c29dc6 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -157,14 +157,14 @@ index 0626c48..b8e737b 100644
  	<string>APPL</string>
  	<key>CFBundleShortVersionString</key>
 -	<string>2.1.1</string>
-+	<string>2.1.4</string>
++	<string>2.1.5</string>
  	<key>CFBundleSupportedPlatforms</key>
  	<array>
  		<string>iPhoneOS</string>
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>25</string>
++	<string>26</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -800,6 +800,126 @@ index 356e159..296ebd4 100644
      }
  
      // MARK: 状态刷新
+diff --git a/Sources/Swift/BackupStore.swift b/Sources/Swift/BackupStore.swift
+index 54d8eb5..f99c13a 100644
+--- a/Sources/Swift/BackupStore.swift
++++ b/Sources/Swift/BackupStore.swift
+@@ -21,7 +21,9 @@ enum BackupStore {
+ 
+     /// iCloud 云盘根目录（与本 App 的 hotd0g 书签载体一致）。
+     static let cloudRoot = "/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs"
+-    static let mirrorFolder = "直板也要玻璃备份"
++    static let mirrorFolder = "69-X备份"
++    /// 改名前的旧云端文件夹，仅用于兼容读取旧备份。
++    static let legacyMirrorFolder = "直板也要玻璃备份"
+ 
+     private static let queue = DispatchQueue(label: "com.vct.glassforslabs.backup")
+     private static var cloudChecked = false
+@@ -41,6 +43,9 @@ enum BackupStore {
+     static var cloudBackupRoot: String {
+         cloudFolder + "/Backups"
+     }
++    static var legacyCloudBackupRoot: String {
++        cloudRoot + "/" + legacyMirrorFolder + "/Backups"
++    }
+     static var isEnabled: Bool {
+         if UserDefaults.standard.object(forKey: enabledKey) == nil { return false }
+         return UserDefaults.standard.bool(forKey: enabledKey)
+@@ -106,14 +111,15 @@ enum BackupStore {
+         queue.sync {
+             guard ensureCloudAccessLocked(force: true) else { return (false, lastMessage) }
+             let fm = FileManager.default
+-            let cloud = regularFiles(under: cloudBackupRoot)
++            var cloud = regularFiles(under: legacyCloudBackupRoot).mapValues { _ in legacyCloudBackupRoot }
++            for rel in regularFiles(under: cloudBackupRoot).keys { cloud[rel] = cloudBackupRoot }
+             var copied = 0, failed = 0
+             for rel in cloud.keys.sorted() {
+                 let dst = localRoot + "/" + rel
+                 if fm.fileExists(atPath: dst) { continue }
+                 do {
+                     try fm.createDirectory(atPath: (dst as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
+-                    try fm.copyItem(atPath: cloudBackupRoot + "/" + rel, toPath: dst)
++                    try fm.copyItem(atPath: (cloud[rel] ?? cloudBackupRoot) + "/" + rel, toPath: dst)
+                     copied += 1
+                 } catch {
+                     failed += 1
+@@ -157,7 +163,7 @@ enum BackupStore {
+         let df = DateFormatter()
+         df.locale = Locale(identifier: "en_US_POSIX")
+         df.dateFormat = "yyyyMMdd-HHmmss"
+-        let name = "直板也要玻璃备份-\(df.string(from: Date())).zbbackup"
++        let name = "69-X备份-\(df.string(from: Date())).zbbackup"
+         let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(name)
+         try data.write(to: url, options: .atomic)
+         return url
+@@ -269,11 +275,12 @@ enum BackupStore {
+         if UserDefaults.standard.bool(forKey: bootstrappedKey) { return true }
+         let fm = FileManager.default
+         let localCount = regularFiles(under: localRoot).count
+-        let cloud = regularFiles(under: cloudBackupRoot)
++        var cloud = regularFiles(under: legacyCloudBackupRoot).mapValues { _ in legacyCloudBackupRoot }
++        for rel in regularFiles(under: cloudBackupRoot).keys { cloud[rel] = cloudBackupRoot }
+         var restored = 0, failed = 0
+         if localCount == 0 && !cloud.isEmpty {
+             for rel in cloud.keys.sorted() {
+-                let src = cloudBackupRoot + "/" + rel
++                let src = (cloud[rel] ?? cloudBackupRoot) + "/" + rel
+                 let dst = localRoot + "/" + rel
+                 do {
+                     try fm.createDirectory(atPath: (dst as NSString).deletingLastPathComponent,
+diff --git a/Sources/Swift/BackupView.swift b/Sources/Swift/BackupView.swift
+index 9807d12..2acf19c 100644
+--- a/Sources/Swift/BackupView.swift
++++ b/Sources/Swift/BackupView.swift
+@@ -20,7 +20,7 @@ struct BackupView: View {
+                 Text("Documents/Backups")
+                     .font(.footnote.monospaced())
+                     .foregroundStyle(.secondary)
+-                Text("可在「文件」App → 我的 iPhone → 直板也要玻璃 → Backups 中查看。卸载本工具会删除本机容器内的备份。")
++                Text("可在「文件」App → 我的 iPhone → 69-X → Backups 中查看。卸载本工具会删除本机容器内的备份。")
+                     .font(.footnote)
+                     .foregroundStyle(.secondary)
+             } header: {
+@@ -47,7 +47,7 @@ struct BackupView: View {
+                             .foregroundStyle(status.cloudReady ? Color.primary : Color.secondary)
+                     }
+                 }
+-                LabeledContent("云端位置", value: "iCloud 云盘 / 直板也要玻璃备份")
++                LabeledContent("云端位置", value: "iCloud 云盘 / 69-X备份")
+                 if status.cloudReady || !status.lastSync.isEmpty {
+                     LabeledContent("云端备份", value: "\(status.cloudFiles) 个")
+                     if !status.lastSync.isEmpty {
+@@ -74,7 +74,7 @@ struct BackupView: View {
+             } header: {
+                 Text("iCloud 云盘镜像")
+             } footer: {
+-                Text("开启后会把本机 Documents/Backups 镜像到你自己 iCloud 云盘的「直板也要玻璃备份/Backups」。卸载本工具或更换签名后重新安装，首次连接云端时会自动把云端备份恢复到本机。备份只保存在你的 iCloud 云盘中，不会发送给开发者；使用前需在系统设置中开启 iCloud 云盘。")
++                Text("开启后会把本机 Documents/Backups 镜像到你自己 iCloud 云盘的「69-X备份/Backups」。卸载本工具或更换签名后重新安装，首次连接云端时会自动把云端备份恢复到本机。备份只保存在你的 iCloud 云盘中，不会发送给开发者；使用前需在系统设置中开启 iCloud 云盘。")
+             }
+ 
+             Section {
+diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
+index 0ce0a53..ce43b88 100644
+--- a/Sources/Swift/Diagnostics.swift
++++ b/Sources/Swift/Diagnostics.swift
+@@ -149,7 +149,7 @@ enum DiagnosticsCenter {
+     /// 生成诊断报告文本文件；耗时操作，请勿在主线程调用。
+     static func writeReport(snapshot: DiagnosticSnapshot) -> URL? {
+         let text = buildReport(snapshot: snapshot)
+-        let name = "直板也要玻璃_诊断_\(fileStampFormatter.string(from: Date())).txt"
++        let name = "69-X_诊断_\(fileStampFormatter.string(from: Date())).txt"
+         let url = fm.temporaryDirectory.appendingPathComponent(name)
+         do {
+             try text.write(to: url, atomically: true, encoding: .utf8)
+@@ -169,7 +169,7 @@ enum DiagnosticsCenter {
+         let preferWQ = UserDefaults.standard.bool(forKey: "ZBPreferWorseQuery")
+ 
+         var out = ""
+-        out += "直板也要玻璃 · 故障诊断报告\n"
++        out += "69-X · 故障诊断报告\n"
+         out += "生成时间: \(formatted(Date()))\n"
+         out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
+         out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
 index c6bf043..cbb64e9 100644
 --- a/Sources/Swift/Models.swift
@@ -933,6 +1053,28 @@ index 53c6256..23db820 100644
                      Text("上游 WCLab 为 GPL-3.0-only；WCDuoGlass 为 GPL-3.0-or-later；worse_query 为 GPL-3.0-or-later；WBDuoGlass 为 GPL-3.0。再分发时请保留原有许可证、版权声明与 App Groups 权限。")
                  } label: {
                      Label("开源许可", systemImage: "checkmark.seal")
+diff --git a/Sources/Swift/UpdateSheet.swift b/Sources/Swift/UpdateSheet.swift
+index 2ea102a..6b5274d 100644
+--- a/Sources/Swift/UpdateSheet.swift
++++ b/Sources/Swift/UpdateSheet.swift
+@@ -153,7 +153,7 @@ struct UpdateSheet: View {
+                      : "已下载 \(byteText(received))")
+                     .font(.footnote.monospacedDigit())
+                     .foregroundStyle(.secondary)
+-                Text("下载期间请保持本应用在前台；完成后可在「文件」App → 我的 iPhone → 直板也要玻璃 → Updates 中找到 IPA。")
++                Text("下载期间请保持本应用在前台；完成后可在「文件」App → 我的 iPhone → 69-X → Updates 中找到 IPA。")
+                     .font(.footnote)
+                     .foregroundStyle(.secondary)
+                     .fixedSize(horizontal: false, vertical: true)
+@@ -168,7 +168,7 @@ struct UpdateSheet: View {
+                     .font(.subheadline.weight(.semibold))
+                     .foregroundStyle(.green)
+                     .lineLimit(2)
+-                Text("已保存到「文件」App → 我的 iPhone → 直板也要玻璃 → Updates。IPA 无法直接安装，请点「分享 / 存储到文件」发送到 SideStore 等工具重签后安装。")
++                Text("已保存到「文件」App → 我的 iPhone → 69-X → Updates。IPA 无法直接安装，请点「分享 / 存储到文件」发送到 SideStore 等工具重签后安装。")
+                     .font(.footnote)
+                     .foregroundStyle(.secondary)
+                     .fixedSize(horizontal: false, vertical: true)
 diff --git a/Sources/Swift/WhatsNewView.swift b/Sources/Swift/WhatsNewView.swift
 index 170f338..ed79f2d 100644
 --- a/Sources/Swift/WhatsNewView.swift
