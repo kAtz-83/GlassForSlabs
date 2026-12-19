@@ -15020,8 +15020,26 @@ index c6bf043..0bd08e6 100644
      }
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
+diff --git a/Sources/Swift/ModuleDetailView.swift b/Sources/Swift/ModuleDetailView.swift
+index 30fcc29..d24016a 100644
+--- a/Sources/Swift/ModuleDetailView.swift
++++ b/Sources/Swift/ModuleDetailView.swift
+@@ -135,11 +135,11 @@ struct ModuleDetailView: View {
+         .navigationTitle(module.title)
+         .navigationBarTitleDisplayMode(.inline)
+         .onAppear {
+-            isOn = state.enabledStates[module.id] ?? UserDefaults.standard.bool(forKey: stateKey)
++            isOn = module.kind == .tiktok ? false : (state.enabledStates[module.id] ?? UserDefaults.standard.bool(forKey: stateKey))
+             state.run(module, action: .inspect, option: option)
+         }
+         .onChange(of: state.enabledStates[module.id]) { _, newValue in
+-            if let newValue { isOn = newValue }
++            if let newValue { isOn = module.kind == .tiktok ? false : newValue }
+         }
+         .onChange(of: option) { _, _ in
+             state.run(module, action: .inspect, option: option)
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..78f4e70 100644
+index 7bd226e..3dedb69 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15045,7 +15063,7 @@ index 7bd226e..78f4e70 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,189 @@ struct ModuleIcon: View {
+@@ -31,136 +31,192 @@ struct ModuleIcon: View {
      }
  }
  
@@ -15110,6 +15128,8 @@ index 7bd226e..78f4e70 100644
 +                          ? Color(red: 0.78, green: 0.78, blue: 0.80).opacity(0.88)
 +                          : Color(red: 0.88, green: 0.88, blue: 0.90).opacity(0.92))
 +                    .frame(width: seg - 8, height: 46)
++                    .scaleEffect(dragX != nil ? 1.18 : 1)
++                    .shadow(color: .black.opacity(dragX != nil ? 0.25 : 0), radius: 12, y: 4)
 +                    .offset(x: pillX + 4)
 +                HStack(spacing: 0) {
 +                    ForEach(Array(items.enumerated()), id: \.offset) { index, item in
@@ -15122,7 +15142,7 @@ index 7bd226e..78f4e70 100644
                          }
 +                        .foregroundStyle(selected ? Color.orange : Color.primary.opacity(colorScheme == .dark ? 0.75 : 0.62))
 +                        .frame(width: seg, height: 54)
-+                        .scaleEffect(selected && dragX != nil ? 1.12 : 1)
++                        .scaleEffect(selected && dragX != nil ? 1.28 : 1)
                      }
 -                } header: {
 -                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
@@ -15185,7 +15205,8 @@ index 7bd226e..78f4e70 100644
 +    @State private var pendingXHS = false
 +
 +    private func isOn(_ module: AppModule) -> Bool {
-+        overrides[module.id] ?? state.enabledStates[module.id]
++        if module.kind == .tiktok { return false }
++        return overrides[module.id] ?? state.enabledStates[module.id]
 +            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
 +    }
 +
@@ -15327,7 +15348,7 @@ index 7bd226e..78f4e70 100644
 +                VStack {
 +                    Spacer()
 +                    GlassDock(tab: $tab)
-+                        .padding(.bottom, 12)
++                        .padding(.bottom, 28)
 +                }
 +                .ignoresSafeArea(.container, edges: .bottom)
              }
@@ -15345,7 +15366,7 @@ index 7bd226e..78f4e70 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +223,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +226,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
