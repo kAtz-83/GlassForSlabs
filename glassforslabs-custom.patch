@@ -15034,7 +15034,7 @@ index 30fcc29..fb16e7d 100644
                      state.run(module, action: .inspect, option: option)
                  } label: {
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..4462a25 100644
+index 7bd226e..528d3af 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15058,7 +15058,7 @@ index 7bd226e..4462a25 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,123 @@ struct ModuleIcon: View {
+@@ -31,136 +31,122 @@ struct ModuleIcon: View {
      }
  }
  
@@ -15280,7 +15280,6 @@ index 7bd226e..4462a25 100644
 +                NavigationStack { AboutView() }
              }
          }
-+        .tint(.orange)
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
 +                .interactiveDismissDisabled()
@@ -15294,7 +15293,7 @@ index 7bd226e..4462a25 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +157,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +156,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
