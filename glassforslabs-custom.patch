@@ -1,9 +1,9 @@
 diff --git a/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
 new file mode 100644
-index 0000000..7b84e0b
+index 0000000..933c30f
 --- /dev/null
 +++ b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,332 @@
 +{
 +  "images": [
 +    {
@@ -13,16 +13,52 @@ index 0000000..7b84e0b
 +      "size": "20x20"
 +    },
 +    {
++      "filename": "icon-40-dark.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "20x20",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-60.png",
 +      "idiom": "iphone",
 +      "scale": "3x",
 +      "size": "20x20"
 +    },
 +    {
++      "filename": "icon-60-dark.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "20x20",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-58.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "29x29"
++    },
++    {
++      "filename": "icon-58-dark.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "29x29",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-87.png",
@@ -31,10 +67,34 @@ index 0000000..7b84e0b
 +      "size": "29x29"
 +    },
 +    {
++      "filename": "icon-87-dark.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "29x29",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-80.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "40x40"
++    },
++    {
++      "filename": "icon-80-dark.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "40x40",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-120.png",
@@ -43,10 +103,34 @@ index 0000000..7b84e0b
 +      "size": "40x40"
 +    },
 +    {
++      "filename": "icon-120-dark.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "40x40",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-120.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "60x60"
++    },
++    {
++      "filename": "icon-120-dark.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "60x60",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-180.png",
@@ -55,16 +139,52 @@ index 0000000..7b84e0b
 +      "size": "60x60"
 +    },
 +    {
++      "filename": "icon-180-dark.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "60x60",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-20.png",
 +      "idiom": "ipad",
 +      "scale": "1x",
 +      "size": "20x20"
 +    },
 +    {
++      "filename": "icon-20-dark.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "20x20",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-40.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "20x20"
++    },
++    {
++      "filename": "icon-40-dark.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "20x20",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-29.png",
@@ -73,10 +193,34 @@ index 0000000..7b84e0b
 +      "size": "29x29"
 +    },
 +    {
++      "filename": "icon-29-dark.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "29x29",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-58.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "29x29"
++    },
++    {
++      "filename": "icon-58-dark.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "29x29",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-40.png",
@@ -85,10 +229,34 @@ index 0000000..7b84e0b
 +      "size": "40x40"
 +    },
 +    {
++      "filename": "icon-40-dark.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "40x40",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-80.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "40x40"
++    },
++    {
++      "filename": "icon-80-dark.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "40x40",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-76.png",
@@ -97,10 +265,34 @@ index 0000000..7b84e0b
 +      "size": "76x76"
 +    },
 +    {
++      "filename": "icon-76-dark.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "76x76",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-152.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "76x76"
++    },
++    {
++      "filename": "icon-152-dark.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "76x76",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    },
 +    {
 +      "filename": "icon-167.png",
@@ -109,10 +301,34 @@ index 0000000..7b84e0b
 +      "size": "83.5x83.5"
 +    },
 +    {
++      "filename": "icon-167-dark.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "83.5x83.5",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
++    },
++    {
 +      "filename": "icon-1024.png",
 +      "idiom": "ios-marketing",
 +      "scale": "1x",
 +      "size": "1024x1024"
++    },
++    {
++      "filename": "icon-1024-dark.png",
++      "idiom": "ios-marketing",
++      "scale": "1x",
++      "size": "1024x1024",
++      "appearances": [
++        {
++          "appearance": "luminosity",
++          "value": "dark"
++        }
++      ]
 +    }
 +  ],
 +  "info": {
@@ -135,7 +351,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..3bc9127 100644
+index 0626c48..bb3e37c 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -157,14 +373,14 @@ index 0626c48..3bc9127 100644
  	<string>APPL</string>
  	<key>CFBundleShortVersionString</key>
 -	<string>2.1.1</string>
-+	<string>2.1.6</string>
++	<string>2.1.7</string>
  	<key>CFBundleSupportedPlatforms</key>
  	<array>
  		<string>iPhoneOS</string>
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>27</string>
++	<string>28</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -654,19 +870,34 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..126f24b 100644
+index 356e159..5964500 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
-@@ -35,7 +35,7 @@ struct AppLogoMark: View {
+@@ -23,10 +23,11 @@ struct ShareSheet: UIViewControllerRepresentable {
+ /// 应用图标卡片（与来源与致谢页原先同款：圆角描边，资源缺失时回退 SF Symbol）。
+ struct AppLogoMark: View {
+     var size: CGFloat = 60
++    @Environment(\.colorScheme) private var colorScheme
+ 
+     var body: some View {
+         Group {
+-            if let path = Bundle.main.path(forResource: "AppLogo", ofType: "png"),
++            if let path = Bundle.main.path(forResource: colorScheme == .dark ? "AppLogoDark" : "AppLogoLight", ofType: "png") ?? Bundle.main.path(forResource: "AppLogo", ofType: "png"),
+                let logo = UIImage(contentsOfFile: path) {
+                 Image(uiImage: logo).resizable().scaledToFit()
+             } else {
+@@ -34,8 +35,9 @@ struct AppLogoMark: View {
+             }
          }
          .frame(width: size, height: size)
++        .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
          .overlay {
 -            RoundedRectangle(cornerRadius: size * 0.233, style: .continuous)
-+            Rectangle()
++            RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,7 +89,6 @@ struct CoolapkIconView: View {
+@@ -89,7 +91,6 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
@@ -674,7 +905,7 @@ index 356e159..126f24b 100644
      @State private var statusOK = false
      @State private var statusDetail = ""
      @State private var probing = true
-@@ -97,12 +96,6 @@ struct AboutView: View {
+@@ -97,12 +98,6 @@ struct AboutView: View {
      private var appVersion: String { UpdateVersion.current() }
      private var appBuild: String { UpdateVersion.currentBuild() }
  
@@ -687,7 +918,7 @@ index 356e159..126f24b 100644
  
      var body: some View {
          List {
-@@ -110,51 +103,15 @@ struct AboutView: View {
+@@ -110,51 +105,15 @@ struct AboutView: View {
                  HStack(spacing: 14) {
                      AppLogoMark(size: 60)
                      VStack(alignment: .leading, spacing: 4) {
@@ -741,7 +972,7 @@ index 356e159..126f24b 100644
              }
  
              Section {
-@@ -177,40 +134,6 @@ struct AboutView: View {
+@@ -177,40 +136,6 @@ struct AboutView: View {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
  
@@ -782,7 +1013,7 @@ index 356e159..126f24b 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -263,11 +186,6 @@ struct AboutView: View {
+@@ -263,11 +188,6 @@ struct AboutView: View {
  
              Section {
                  ExportLogRow()
@@ -794,7 +1025,7 @@ index 356e159..126f24b 100644
              } header: {
                  Text("诊断")
              } footer: {
-@@ -280,17 +198,6 @@ struct AboutView: View {
+@@ -280,17 +200,6 @@ struct AboutView: View {
          .task {
              refreshStatus()
          }
@@ -1025,7 +1256,7 @@ index c6bf043..cbb64e9 100644
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..2743b14 100644
+index 7bd226e..5c043d6 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -109,7 +109,7 @@ struct RootView: View {
@@ -1037,7 +1268,13 @@ index 7bd226e..2743b14 100644
              .toolbar {
                  if selecting {
                      ToolbarItem(placement: .topBarLeading) {
-@@ -175,7 +175,7 @@ struct StartupNoticeView: View {
+@@ -170,12 +170,12 @@ struct StartupNoticeView: View {
+         ScrollView {
+             VStack(spacing: 28) {
+                 VStack(spacing: 14) {
+-                    Image("AppLogo")
++                    AppLogoMark(size: 96)
+                         .resizable()
                          .frame(width: 96, height: 96)
                          .shadow(color: .black.opacity(0.1), radius: 12, y: 5)
                          .accessibilityHidden(true)
@@ -1110,7 +1347,7 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..4d39263 100755
+index b6fd1cb..291f4e3 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -1131,7 +1368,7 @@ index b6fd1cb..4d39263 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -50,6 +50,13 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -50,11 +50,29 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
    -framework FileProvider -framework CoreGraphics -framework Combine -lz -lobjc -Wl,-ObjC
  
@@ -1142,10 +1379,26 @@ index b6fd1cb..4d39263 100755
 +  done
 +  cp "$ROOT/69x-icon.png" "$ROOT/Resources/AppLogo.png"
 +fi
++# 深浅图标：浅色为主图标，深色为 luminosity dark 变体
++if [ -f "$ROOT/69x-icon-light.png" ]; then
++  for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do
++    sips -z $n $n "$ROOT/69x-icon-light.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
++    sips -z $n $n "$ROOT/69x-icon.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n-dark.png" >/dev/null
++  done
++  cp "$ROOT/69x-icon-light.png" "$ROOT/Resources/AppLogoLight.png"
++  cp "$ROOT/69x-icon.png" "$ROOT/Resources/AppLogoDark.png"
++fi
  echo "== 4/5 组装应用包 =="
  cp Resources/Info.plist "$APP/Info.plist"
  cp Resources/OpenSourceNotice.txt "$APP/OpenSourceNotice.txt"
-@@ -62,7 +69,9 @@ for ic in Resources/AppIcons/*.png; do
+ cp LICENSE "$APP/LICENSE"
+ cp Resources/AppLogo.png "$APP/AppLogo.png"
++[ -f Resources/AppLogoLight.png ] && cp Resources/AppLogoLight.png "$APP/AppLogoLight.png"
++[ -f Resources/AppLogoDark.png ] && cp Resources/AppLogoDark.png "$APP/AppLogoDark.png"
+ cp Resources/GitHubMark.png "$APP/GitHubMark.png"
+ cp Resources/CoolapkIcon.png "$APP/CoolapkIcon.png"
+ for ic in Resources/AppIcons/*.png; do
+@@ -62,7 +80,9 @@ for ic in Resources/AppIcons/*.png; do
    base="$(basename "$ic" .png)"
    cp "$ic" "$APP/ModuleIcon_${base}.png"
  done
