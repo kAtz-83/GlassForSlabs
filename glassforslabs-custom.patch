@@ -15039,7 +15039,7 @@ index 30fcc29..d24016a 100644
          .onChange(of: option) { _, _ in
              state.run(module, action: .inspect, option: option)
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..aecedad 100644
+index 7bd226e..99a465b 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15305,13 +15305,13 @@ index 7bd226e..aecedad 100644
 +                    .frame(maxWidth: .infinity)
 +                    .padding(.top, 8)
 +                Text("⚠ 操作前，请先完全退出目标应用")
-+                    .font(.system(size: 14, weight: .semibold))
++                    .font(.system(size: 12, weight: .semibold))
 +                    .foregroundStyle(.orange)
 +                    .multilineTextAlignment(.center)
 +                    .frame(maxWidth: .infinity)
-+                    .padding(.vertical, 12)
-+                    .background(Color.orange.opacity(0.12),
-+                                in: RoundedRectangle(cornerRadius: 16, style: .continuous))
++                    .padding(.vertical, 7)
++                    .background(Color.orange.opacity(0.07),
++                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 +                ForEach(AppModule.all) { module in
 +                    moduleCard(module)
 +                }
