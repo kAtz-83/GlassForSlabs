@@ -135,7 +135,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..7c29dc6 100644
+index 0626c48..3bc9127 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -157,14 +157,14 @@ index 0626c48..7c29dc6 100644
  	<string>APPL</string>
  	<key>CFBundleShortVersionString</key>
 -	<string>2.1.1</string>
-+	<string>2.1.5</string>
++	<string>2.1.6</string>
  	<key>CFBundleSupportedPlatforms</key>
  	<array>
  		<string>iPhoneOS</string>
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>26</string>
++	<string>27</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -654,7 +654,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..296ebd4 100644
+index 356e159..126f24b 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -35,7 +35,7 @@ struct AppLogoMark: View {
@@ -782,7 +782,19 @@ index 356e159..296ebd4 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -280,17 +203,6 @@ struct AboutView: View {
+@@ -263,11 +186,6 @@ struct AboutView: View {
+ 
+             Section {
+                 ExportLogRow()
+-                NavigationLink {
+-                    SourcesView()
+-                } label: {
+-                    Label("来源与致谢", systemImage: "info.circle")
+-                }
+             } header: {
+                 Text("诊断")
+             } footer: {
+@@ -280,17 +198,6 @@ struct AboutView: View {
          .task {
              refreshStatus()
          }
