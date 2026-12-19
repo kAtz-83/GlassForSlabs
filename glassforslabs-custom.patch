@@ -15046,7 +15046,7 @@ index 30fcc29..fb16e7d 100644
                      state.run(module, action: .inspect, option: option)
                  } label: {
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..44c3b25 100644
+index 7bd226e..9f12226 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15070,7 +15070,7 @@ index 7bd226e..44c3b25 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,120 @@ struct ModuleIcon: View {
+@@ -31,136 +31,124 @@ struct ModuleIcon: View {
      }
  }
  
@@ -15171,18 +15171,20 @@ index 7bd226e..44c3b25 100644
 -                    }
 -                    .padding(.horizontal)
 -                    .padding(.bottom, 8)
--                }
 +        )
 +    }
 +
 +    private func moduleCard(_ module: AppModule) -> some View {
 +        HStack(spacing: 14) {
-+            HStack(spacing: 14) {
-+                ModuleIcon(module: module, size: 44)
-+                Text(module.title)
-+                    .font(.system(size: 16, weight: .semibold))
-+                    .foregroundStyle(.primary)
-+                Spacer(minLength: 0)
++            NavigationLink(value: module) {
++                HStack(spacing: 14) {
++                    ModuleIcon(module: module, size: 44)
++                    Text(module.title)
++                        .font(.system(size: 16, weight: .semibold))
++                        .foregroundStyle(.primary)
++                    Spacer(minLength: 0)
+                 }
++                .contentShape(Rectangle())
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
@@ -15218,6 +15220,7 @@ index 7bd226e..44c3b25 100644
 -                            Label("关于", systemImage: "info.circle")
 -                        }
 -                    }
++            .buttonStyle(.plain)
 +            Toggle("", isOn: toggleBinding(module))
 +                .labelsHidden()
 +                .tint(.green)
@@ -15304,7 +15307,7 @@ index 7bd226e..44c3b25 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +154,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +158,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
