@@ -15046,7 +15046,7 @@ index 30fcc29..fb16e7d 100644
                      state.run(module, action: .inspect, option: option)
                  } label: {
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..d3ac5d3 100644
+index 7bd226e..c3bda59 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15292,7 +15292,7 @@ index 7bd226e..d3ac5d3 100644
 +                NavigationStack { AboutView() }
              }
          }
-+        .padding(.bottom, 10)
++        .padding(.bottom, 2)
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
 +                .interactiveDismissDisabled()
