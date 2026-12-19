@@ -1,3 +1,139 @@
+diff --git a/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
+new file mode 100644
+index 0000000..7b84e0b
+--- /dev/null
++++ b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
+@@ -0,0 +1,116 @@
++{
++  "images": [
++    {
++      "filename": "icon-40.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "20x20"
++    },
++    {
++      "filename": "icon-60.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "20x20"
++    },
++    {
++      "filename": "icon-58.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "29x29"
++    },
++    {
++      "filename": "icon-87.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "29x29"
++    },
++    {
++      "filename": "icon-80.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "40x40"
++    },
++    {
++      "filename": "icon-120.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "40x40"
++    },
++    {
++      "filename": "icon-120.png",
++      "idiom": "iphone",
++      "scale": "2x",
++      "size": "60x60"
++    },
++    {
++      "filename": "icon-180.png",
++      "idiom": "iphone",
++      "scale": "3x",
++      "size": "60x60"
++    },
++    {
++      "filename": "icon-20.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "20x20"
++    },
++    {
++      "filename": "icon-40.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "20x20"
++    },
++    {
++      "filename": "icon-29.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "29x29"
++    },
++    {
++      "filename": "icon-58.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "29x29"
++    },
++    {
++      "filename": "icon-40.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "40x40"
++    },
++    {
++      "filename": "icon-80.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "40x40"
++    },
++    {
++      "filename": "icon-76.png",
++      "idiom": "ipad",
++      "scale": "1x",
++      "size": "76x76"
++    },
++    {
++      "filename": "icon-152.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "76x76"
++    },
++    {
++      "filename": "icon-167.png",
++      "idiom": "ipad",
++      "scale": "2x",
++      "size": "83.5x83.5"
++    },
++    {
++      "filename": "icon-1024.png",
++      "idiom": "ios-marketing",
++      "scale": "1x",
++      "size": "1024x1024"
++    }
++  ],
++  "info": {
++    "author": "xcode",
++    "version": 1
++  }
++}
+\ No newline at end of file
+diff --git a/Resources/Assets.xcassets/Contents.json b/Resources/Assets.xcassets/Contents.json
+new file mode 100644
+index 0000000..c47b5f2
+--- /dev/null
++++ b/Resources/Assets.xcassets/Contents.json
+@@ -0,0 +1,6 @@
++{
++  "info": {
++    "author": "xcode",
++    "version": 1
++  }
++}
+\ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
 index 0626c48..4dcbdfa 100644
 --- a/Resources/Info.plist
@@ -811,7 +947,7 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..47117bf 100755
+index b6fd1cb..4d39263 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -832,12 +968,28 @@ index b6fd1cb..47117bf 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -62,6 +62,8 @@ for ic in Resources/AppIcons/*.png; do
+@@ -50,6 +50,13 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+   -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
+   -framework FileProvider -framework CoreGraphics -framework Combine -lz -lobjc -Wl,-ObjC
+ 
++# 69-X 定稿图标：仓库根目录 69x-icon.png 存在时，生成各尺寸覆盖 appiconset
++if [ -f "$ROOT/69x-icon.png" ]; then
++  for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do
++    sips -z $n $n "$ROOT/69x-icon.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
++  done
++  cp "$ROOT/69x-icon.png" "$ROOT/Resources/AppLogo.png"
++fi
+ echo "== 4/5 组装应用包 =="
+ cp Resources/Info.plist "$APP/Info.plist"
+ cp Resources/OpenSourceNotice.txt "$APP/OpenSourceNotice.txt"
+@@ -62,7 +69,9 @@ for ic in Resources/AppIcons/*.png; do
    base="$(basename "$ic" .png)"
    cp "$ic" "$APP/ModuleIcon_${base}.png"
  done
+-xcrun actool "$ROOT/Resources/AppIcon.icon" --compile "$APP" --platform iphoneos \
 +cp Resources/AppIcons/wechat.png "$APP/ModuleIcon_wechat2.png"
 +cp Resources/AppIcons/taobao.png "$APP/ModuleIcon_xianyu.png"
- xcrun actool "$ROOT/Resources/AppIcon.icon" --compile "$APP" --platform iphoneos \
++xcrun actool "$ROOT/Resources/Assets.xcassets" --compile "$APP" --platform iphoneos \
    --target-device iphone --minimum-deployment-target 26.0 --app-icon AppIcon \
    --output-partial-info-plist "$BUILD/IconInfo.plist"
+ test -s "$APP/Assets.car"
