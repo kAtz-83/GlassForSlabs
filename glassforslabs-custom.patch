@@ -15021,25 +15021,20 @@ index c6bf043..0bd08e6 100644
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
 diff --git a/Sources/Swift/ModuleDetailView.swift b/Sources/Swift/ModuleDetailView.swift
-index 30fcc29..d24016a 100644
+index 30fcc29..fb16e7d 100644
 --- a/Sources/Swift/ModuleDetailView.swift
 +++ b/Sources/Swift/ModuleDetailView.swift
-@@ -135,11 +135,11 @@ struct ModuleDetailView: View {
-         .navigationTitle(module.title)
-         .navigationBarTitleDisplayMode(.inline)
-         .onAppear {
--            isOn = state.enabledStates[module.id] ?? UserDefaults.standard.bool(forKey: stateKey)
-+            isOn = module.kind == .tiktok ? false : (state.enabledStates[module.id] ?? UserDefaults.standard.bool(forKey: stateKey))
-             state.run(module, action: .inspect, option: option)
-         }
-         .onChange(of: state.enabledStates[module.id]) { _, newValue in
--            if let newValue { isOn = newValue }
-+            if let newValue { isOn = module.kind == .tiktok ? false : newValue }
-         }
-         .onChange(of: option) { _, _ in
-             state.run(module, action: .inspect, option: option)
+@@ -56,7 +56,7 @@ struct ModuleDetailView: View {
+                     get: { isOn },
+                     set: { newValue in setSwitch(newValue) }
+                 ))
+-                .disabled(running || module.kind == .tiktok)
++                .disabled(running)
+                 Button {
+                     state.run(module, action: .inspect, option: option)
+                 } label: {
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..289c657 100644
+index 7bd226e..4462a25 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -15063,16 +15058,21 @@ index 7bd226e..289c657 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,199 @@ struct ModuleIcon: View {
+@@ -31,136 +31,123 @@ struct ModuleIcon: View {
      }
  }
  
--struct RootView: View {
--    @EnvironmentObject private var state: AppState
++// MARK: - 主页
++
+ struct RootView: View {
+     @EnvironmentObject private var state: AppState
 -    @State private var showAbout = false
 -    @State private var selecting = false
 -    @State private var selectedIDs: Set<String> = []
-+// MARK: - 底部 Dock（开关 / 关于）
++    @State private var tab = 0
++    @State private var path: [AppModule] = []
++    @State private var overrides: [String: Bool] = [:]
++    @State private var pendingXHS = false
  
 -    private func moduleRow(_ module: AppModule) -> some View {
 -        HStack(spacing: 14) {
@@ -15088,24 +15088,24 @@ index 7bd226e..289c657 100644
 -            }
 -        }
 -        .padding(.vertical, 3)
--    }
-+struct GlassDock: View {
-+    @Binding var tab: Int
-+    @State private var dragX: CGFloat? = nil
-+    @Environment(\.colorScheme) private var colorScheme
++    private func isOn(_ module: AppModule) -> Bool {
++        return overrides[module.id] ?? state.enabledStates[module.id]
++            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
+     }
  
 -    /// 批量操作：按列表顺序对已选应用依次执行现有的开关逻辑。
 -    private func applyBatch(on: Bool) {
 -        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
 -        guard !modules.isEmpty else { return }
 -        state.setToggleBatch(modules, on: on)
--    }
-+    private let items: [(title: String, icon: String)] = [
-+        ("开关", "switch.2"),
-+        ("关于", "info.circle")
-+    ]
++    private func performToggle(_ module: AppModule, on: Bool) {
++        overrides[module.id] = on
++        state.setToggle(module, on: on, option: module.kind == .xhs && on ? 1 : 0) { ok in
++            if !ok { overrides[module.id] = nil }
++        }
+     }
  
-     var body: some View {
+-    var body: some View {
 -        NavigationStack {
 -            List(selection: selecting ? $selectedIDs : nil) {
 -                Section {
@@ -15118,46 +15118,23 @@ index 7bd226e..289c657 100644
 -                            NavigationLink(value: module) {
 -                                moduleRow(module)
 -                            }
-+        GeometryReader { geo in
-+            let width = min(geo.size.width * 0.55, 240)
-+            let seg = width / 2
-+            let pillX = dragX ?? (CGFloat(tab) * seg)
-+            ZStack(alignment: .leading) {
-+                Capsule()
-+                    .fill(LinearGradient(
-+                        colors: dragX != nil
-+                            ? [Color.white.opacity(0.55), Color(red: 0.78, green: 0.78, blue: 0.80).opacity(0.45), Color.white.opacity(0.18)]
-+                            : [Color(red: 0.82, green: 0.82, blue: 0.84).opacity(0.55), Color(red: 0.82, green: 0.82, blue: 0.84).opacity(0.40)],
-+                        startPoint: .topLeading, endPoint: .bottomTrailing))
-+                    .overlay(Capsule().strokeBorder(
-+                        LinearGradient(colors: [.white.opacity(dragX != nil ? 0.95 : 0.35), .white.opacity(0.08), .white.opacity(dragX != nil ? 0.6 : 0.15)],
-+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-+                        lineWidth: dragX != nil ? 1.6 : 0.8))
-+                    .frame(width: seg - 8, height: 46)
-+                    .glassEffect(.regular.tint(Color.white.opacity(dragX != nil ? 0.28 : 0)).interactive(), in: Capsule())
-+                    .scaleEffect(dragX != nil ? 1.22 : 1)
-+                    .shadow(color: .black.opacity(dragX != nil ? 0.28 : 0), radius: 14, y: 5)
-+                    .offset(x: pillX + 4)
-+                HStack(spacing: 0) {
-+                    ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-+                        let selected = abs(pillX - CGFloat(index) * seg) < seg / 2
-+                        VStack(spacing: 2) {
-+                            Image(systemName: item.icon)
-+                                .font(.system(size: 16, weight: .semibold))
-+                            Text(item.title)
-+                                .font(.system(size: 10, weight: .semibold))
-                         }
-+                        .foregroundStyle(selected ? Color.orange : Color.primary.opacity(colorScheme == .dark ? 0.75 : 0.62))
-+                        .frame(width: seg, height: 54)
-+                        .scaleEffect(selected && dragX != nil ? 1.28 : 1)
-                     }
+-                        }
+-                    }
 -                } header: {
 -                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
 -                        .font(.subheadline.bold())
 -                        .foregroundStyle(.orange)
 -                        .fixedSize(horizontal: false, vertical: true)
 -                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
++    private func toggleBinding(_ module: AppModule) -> Binding<Bool> {
++        Binding(
++            get: { isOn(module) },
++            set: { on in
++                if on && module.kind == .xhs && !isOn(module) {
++                    pendingXHS = true
++                    return
                  }
++                performToggle(module, on: on)
              }
 -            .scrollEdgeEffectStyle(.soft, for: .vertical)
 -            .listStyle(.insetGrouped)
@@ -15177,62 +15154,25 @@ index 7bd226e..289c657 100644
 -                                Text("批量关闭").frame(maxWidth: .infinity)
 -                            }
 -                            .buttonStyle(.glass)
-+            .frame(width: width, height: 54)
-+            .glassEffect(.regular.tint(colorScheme == .dark ? Color.gray.opacity(0.30) : Color.white.opacity(0.55)).interactive(), in: Capsule())
-+            .contentShape(Capsule())
-+            .gesture(
-+                DragGesture(minimumDistance: 0)
-+                    .onChanged { value in
-+                        dragX = min(max(value.location.x - seg / 2, 0), seg)
-+                    }
-+                    .onEnded { value in
-+                        let target = value.location.x < width / 2 ? 0 : 1
-+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.72)) {
-+                            tab = target
-+                            dragX = nil
-                         }
+-                        }
 -                        .controlSize(.large)
-                     }
+-                    }
 -                    .padding(.horizontal)
 -                    .padding(.bottom, 8)
-+            )
-+            .frame(maxWidth: .infinity)
-+        }
-+        .frame(height: 54)
-+    }
-+}
-+
-+// MARK: - 主页
-+
-+struct RootView: View {
-+    @EnvironmentObject private var state: AppState
-+    @State private var tab = 0
-+    @State private var path: [AppModule] = []
-+    @State private var overrides: [String: Bool] = [:]
-+    @State private var pendingXHS = false
-+
-+    private func isOn(_ module: AppModule) -> Bool {
-+        if module.kind == .tiktok { return false }
-+        return overrides[module.id] ?? state.enabledStates[module.id]
-+            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
++        )
 +    }
 +
-+    private func performToggle(_ module: AppModule, on: Bool) {
-+        overrides[module.id] = on
-+        state.setToggle(module, on: on, option: module.kind == .xhs && on ? 1 : 0) { ok in
-+            if !ok { overrides[module.id] = nil }
-+        }
-+    }
-+
-+    private func toggleBinding(_ module: AppModule) -> Binding<Bool> {
-+        Binding(
-+            get: { isOn(module) },
-+            set: { on in
-+                if on && module.kind == .xhs && !isOn(module) {
-+                    pendingXHS = true
-+                    return
++    private func moduleCard(_ module: AppModule) -> some View {
++        HStack(spacing: 14) {
++            NavigationLink(value: module) {
++                HStack(spacing: 14) {
++                    ModuleIcon(module: module, size: 44)
++                    Text(module.title)
++                        .font(.system(size: 16, weight: .semibold))
++                        .foregroundStyle(.primary)
++                    Spacer(minLength: 0)
                  }
-+                performToggle(module, on: on)
++                .contentShape(Rectangle())
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
@@ -15268,28 +15208,11 @@ index 7bd226e..289c657 100644
 -                            Label("关于", systemImage: "info.circle")
 -                        }
 -                    }
-+        )
-+    }
-+
-+    private func moduleCard(_ module: AppModule) -> some View {
-+        HStack(spacing: 14) {
-+            NavigationLink(value: module) {
-+                HStack(spacing: 14) {
-+                    ModuleIcon(module: module, size: 44)
-+                    Text(module.title)
-+                        .font(.system(size: 16, weight: .semibold))
-+                        .foregroundStyle(.primary)
-+                    Spacer(minLength: 0)
-                 }
-+                .contentShape(Rectangle())
-             }
--            .navigationDestination(for: AppModule.self) { module in
--                ModuleDetailView(module: module)
 +            .buttonStyle(.plain)
 +            Toggle("", isOn: toggleBinding(module))
 +                .labelsHidden()
 +                .tint(.green)
-+                .disabled(state.isRunning(module) || module.kind == .tiktok)
++                .disabled(state.isRunning(module))
 +        }
 +        .padding(.horizontal, 16)
 +        .padding(.vertical, 14)
@@ -15314,17 +15237,21 @@ index 7bd226e..289c657 100644
 +                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 +                ForEach(AppModule.all) { module in
 +                    moduleCard(module)
-+                }
+                 }
              }
+-            .navigationDestination(for: AppModule.self) { module in
+-                ModuleDetailView(module: module)
+-            }
 -            .navigationDestination(isPresented: $showAbout) {
 -                AboutView()
 +            .padding(.horizontal, 18)
-+            .padding(.bottom, 92)
++            .padding(.bottom, 24)
 +        }
 +        .scrollEdgeEffectStyle(.soft, for: .vertical)
 +        .navigationBarHidden(true)
 +        .navigationDestination(for: AppModule.self) { module in
 +            ModuleDetailView(module: module)
++                .toolbar(.hidden, for: .tabBar)
 +        }
 +        .alert("请先断网并完全退出小红书", isPresented: $pendingXHS) {
 +            Button("取消", role: .cancel) {}
@@ -15342,24 +15269,18 @@ index 7bd226e..289c657 100644
 +    }
 +
 +    var body: some View {
-+        ZStack(alignment: .bottom) {
-+            if tab == 0 {
++        TabView(selection: $tab) {
++            Tab("开关", systemImage: "switch.2", value: 0) {
 +                NavigationStack(path: $path) { home }
-+            } else {
-+                NavigationStack { AboutView() }
              }
 -            .sheet(isPresented: $state.showWhatsNew) {
 -                WhatsNewView()
 -                    .interactiveDismissDisabled()
-+            if path.isEmpty {
-+                VStack {
-+                    Spacer()
-+                    GlassDock(tab: $tab)
-+                        .padding(.bottom, 28)
-+                }
-+                .ignoresSafeArea(.container, edges: .bottom)
++            Tab("关于", systemImage: "info.circle", value: 1) {
++                NavigationStack { AboutView() }
              }
          }
++        .tint(.orange)
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
 +                .interactiveDismissDisabled()
@@ -15373,7 +15294,7 @@ index 7bd226e..289c657 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +233,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +157,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
