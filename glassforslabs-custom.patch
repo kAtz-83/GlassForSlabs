@@ -42824,7 +42824,7 @@ index 20aa562..7dc5015 100644
  
  @end
 diff --git a/Sources/ObjC/ZBTikTokStore.m b/Sources/ObjC/ZBTikTokStore.m
-index 459e6c9..2e38b2f 100644
+index 459e6c9..de59509 100644
 --- a/Sources/ObjC/ZBTikTokStore.m
 +++ b/Sources/ObjC/ZBTikTokStore.m
 @@ -2,8 +2,8 @@
@@ -43243,7 +43243,7 @@ index 459e6c9..2e38b2f 100644
      for (NSArray *job in chunkJobs) {
          NSString *rel = job[0], *bkName = job[1], *label = job[2];
          NSString *bk = [backupDir stringByAppendingPathComponent:bkName];
-@@ -482,4 +460,430 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -482,4 +460,437 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
      return ZBRes(YES, @"已恢复 TikTok 原始配置，请完全退出 TikTok 后重新打开", log, @{@"enabled": @NO, @"restored": @(restoredCount)});
  }
  
@@ -43370,6 +43370,13 @@ index 459e6c9..2e38b2f 100644
 +    for (NSString *key in TTGlassKeys()) {
 +        if (enabled) m[key] = @YES;
 +        else [m removeObjectForKey:key];
++    }
++    if (enabled) {
++        NSMutableDictionary *cfg = [NSMutableDictionary dictionary];
++        for (NSString *key in TTGlassKeys()) cfg[key] = @YES;
++        m[@"ttk_tabbar_liquid_glass_config"] = [NSDictionary dictionaryWithDictionary:cfg];
++    } else {
++        [m removeObjectForKey:@"ttk_tabbar_liquid_glass_config"];
 +    }
 +    NSData *out = nil;
 +    @try {
