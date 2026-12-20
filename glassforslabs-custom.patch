@@ -44042,7 +44042,7 @@ index 3009b73..0d85b65 100644
      ]
  }
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
-index c6bf043..47627dd 100644
+index c6bf043..5f2a1e2 100644
 --- a/Sources/Swift/Models.swift
 +++ b/Sources/Swift/Models.swift
 @@ -72,6 +72,20 @@ struct AppModule: Identifiable, Hashable {
@@ -44112,7 +44112,7 @@ index c6bf043..47627dd 100644
 -    /// 当前界面启用的模块：哔哩哔哩（国内版）、bilibili（国际版）、大众点评、微信、企业微信、QQ、小红书、淘宝、TikTok、微博、京东，以及按 X 12.52 反汇编结果适配的 X。
 -    static let all: [AppModule] = allModules
 +    /// 定制版：界面只保留微信、微信2、企业微信、X、小红书、TikTok、QQ、闲鱼八个模块。
-+    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "tiktok", "xianyu"].compactMap { id in
++    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "tiktok"].compactMap { id in
 +        allModules.first { $0.id == id }
 +    }
  }
