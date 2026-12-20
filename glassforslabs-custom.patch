@@ -15221,7 +15221,7 @@ index a314cc8..469e1ef 100644
  }
  
 diff --git a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
-index 1e1469c..8f7acf1 100644
+index 1e1469c..e2226da 100644
 --- a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 +++ b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 @@ -9,6 +9,7 @@
@@ -15310,6 +15310,29 @@ index 1e1469c..8f7acf1 100644
  
          // 企业微信：标准四连；关闭时优先还原原始备份（setToggle 先走 restore），无备份时 disable 追加强制回退值 1。
          ISB_REGISTER_STD(@"wecom",  @"com.tencent.ww",           ZBWeComStore);
+@@ -87,17 +152,15 @@
+                 return [ZBXHSStore inspectWithLog:log];
+             }];
+ 
+-        // TikTok：enable 带变体（0=全开 / 1=仅底栏），但当前版本暂不生效，enable 直接拒绝且不写任何文件；
+-        // disable 与 restore 都走 restore（与原 switch 一致）。
+-        [ISBModuleRegistry registerModuleID:@"tiktok" bundleIDs:@[@"com.zhiliaoapp.musically"] supportsDisable:NO
++        // TikTok：写 AWEStorage 里 4 行 AB 实验数据并建触发器锁定（参考液态玻璃助手 1.0.4）；
++        // disable 删锁还原原始备份（无备份时移除实验键），restore 还原全部备份。
++        [ISBModuleRegistry registerModuleID:@"tiktok" bundleIDs:@[@"com.zhiliaoapp.musically"] supportsDisable:YES
+             handler:^ISBResult *(ISBAction action, ISBContext *ctx) {
+                 NSMutableString *log = ctx.log;
+                 switch (action) {
+                     case ISBActionInspect: return [ZBTikTokStore inspectWithLog:log];
+-                    case ISBActionEnable:
+-                        return ISBRes(NO, @"TikTok 液态玻璃暂不生效，本次未写入任何文件",
+-                                      @"已跳过 TikTok 写入（当前版本暂不生效）", @{@"enabled": @NO});
+-                    case ISBActionDisable:
++                    case ISBActionEnable:  return [ZBTikTokStore applyEnabled:YES log:log];
++                    case ISBActionDisable: return [ZBTikTokStore applyEnabled:NO log:log];
+                     case ISBActionRestore: return [ZBTikTokStore restoreLog:log];
+                 }
+                 return [ZBTikTokStore inspectWithLog:log];
 diff --git a/Sources/ObjC/WCSandbox.h b/Sources/ObjC/WCSandbox.h
 index ed0c389..1b10620 100644
 --- a/Sources/ObjC/WCSandbox.h
@@ -15367,7 +15390,7 @@ index 3d88758..98c236b 100644
      return container;
  }
 diff --git a/Sources/ObjC/ZBStores.h b/Sources/ObjC/ZBStores.h
-index 62cd455..7bc491f 100644
+index 62cd455..31bd870 100644
 --- a/Sources/ObjC/ZBStores.h
 +++ b/Sources/ObjC/ZBStores.h
 @@ -86,7 +86,11 @@ int64_t ZBCloudDriveGrant(NSString *path);
@@ -15383,6 +15406,20 @@ index 62cd455..7bc491f 100644
  
  @interface ZBTaobaoStore : NSObject
  + (ZBResult *)inspectWithLog:(NSMutableString *)log;
+@@ -128,9 +132,11 @@ int64_t ZBCloudDriveGrant(NSString *path);
+ #pragma mark - TikTok（com.zhiliaoapp.musically，48.2.0）
+ 
+ @interface ZBTikTokStore : NSObject
+-/// 只读检查 TikTok 容器中的液态玻璃配置（不写目标文件、不复制样本/报告）。
++/// 检查 TikTok 容器中的液态玻璃配置状态。
+ + (ZBResult *)inspectWithLog:(NSMutableString *)log;
+-/// 还原旧版本留下的 TikTok 原始配置备份。
++/// 开启/关闭 TikTok 液态玻璃：写 AB 实验键并锁定，或删锁还原原始备份。
+++ (ZBResult *)applyEnabled:(BOOL)enabled log:(NSMutableString *)log;
++/// 还原 TikTok 原始配置备份。
+ + (ZBResult *)restoreLog:(NSMutableString *)log;
+ @end
+ 
 diff --git a/Sources/ObjC/ZBTaobaoStore.m b/Sources/ObjC/ZBTaobaoStore.m
 index 20aa562..9c708a4 100644
 --- a/Sources/ObjC/ZBTaobaoStore.m
@@ -15682,6 +15719,357 @@ index 20aa562..9c708a4 100644
 +    return ZBRes(YES, TBAppText(@"已恢复淘宝原始界面配置"), log, @{@"container": container});
  }
  
+ @end
+diff --git a/Sources/ObjC/ZBTikTokStore.m b/Sources/ObjC/ZBTikTokStore.m
+index 459e6c9..cc1e351 100644
+--- a/Sources/ObjC/ZBTikTokStore.m
++++ b/Sources/ObjC/ZBTikTokStore.m
+@@ -2,8 +2,8 @@
+ //  ZBTikTokStore.m
+ //  直板也要玻璃 —— TikTok 液态玻璃（com.zhiliaoapp.musically，按 48.2.0 MusicallyCore 字符串与反汇编整理）
+ //
+-//  当前版本只读：inspect 仅扫描容器内配置并写入操作日志，不写目标文件，也不向本 App
+-//  复制样本或报告。旧版本留下的原始配置备份仍可通过 restore 还原。
++//  写入逻辑参考液态玻璃助手 1.0.4（GPL-3.0）：改 AWEStorage 统一存储里 4 行 AB 实验
++//  数据，写入液态玻璃实验键并建触发器锁定防覆盖；关闭删触发器并还原原始备份。
+ //
+ 
+ #import "ZBStores.h"
+@@ -17,6 +17,53 @@ static NSString *const kTTABDomain = @"com.aweme.AWEStorage.foundation";
+ static NSString *const kTTRowKeyPersist = @"com.aweme.abtestManager.persistDataKey";
+ static NSString *const kTTRowKeySettings = @"aweme.snssdk.com.v1.settings";
+ static NSString *const kTTRowKeyLibraGroup = @"com.aweme.TTKLibraCommonManager.groupData";
++static NSString *const kTTRowKeyLaunching = @"com.aweme.abtestManager.persistDataKey.launcing";
++
++// zstd 符号由系统库提供（参考实现只链接 -lz -lsqlite3 即可解析），手动声明免头文件依赖。
++extern unsigned long long ZSTD_getFrameContentSize(const void *src, size_t srcSize);
++extern size_t ZSTD_decompress(void *dst, size_t dstCapacity, const void *src, size_t srcSize);
++extern unsigned ZSTD_isError(size_t code);
++
++/// 4 行 AB 数据：rowKey + 原始备份文件名。
++static NSArray<NSArray<NSString *> *> *TTRowJobs(void) {
++    return @[@[kTTRowKeyPersist, @"ab_persistDataKey.orig"],
++             @[kTTRowKeySettings, @"ab_settings.orig"],
++             @[kTTRowKeyLibraGroup, @"libra_groupData_sqlite.orig"],
++             @[kTTRowKeyLaunching, @"ab_launching.orig"]];
++}
++
++static NSArray<NSString *> *TTGlassKeys(void) {
++    return @[@"ttk_tabbar_liquid_glass_enabled",
++             @"ttk_tabbar_non_fullscreen_liquid_glass_enabled",
++             @"ttk_tabbar_fold_screen_liquid_glass_enabled",
++             @"ttk_tabbar_liquid_glass_deferred_page_switch_enabled",
++             @"ttk_tabbar_liquid_glass_fix",
++             @"ttk_tabbar_liquid_glass_plus_button_size_fix",
++             @"ttk_tabbar_liquid_glass_launch_opt",
++             @"uses_liquid_glass_tabbar",
++             @"is_liquid_glass_tabbar",
++             @"is_liquid_glass_tab_bar_allowed",
++             @"tux_liquid_glass_enabled",
++             @"enable_big_card_liquid_glass",
++             @"feed_standard_button_enable_liquid_glass",
++             @"feed_tag_liquid_glass_enabled",
++             @"inbox_liquid_glass_loadmore_inset_fix",
++             @"ec_mix_mall_liquid_glass_enabled",
++             @"ec_pdp_store_v2_enable_liquid_glass",
++             @"live_ec_prompt_card_liquid_glass",
++             @"result_liquid_glass_enabled",
++             @"social_iap_liquid_glass_enable",
++             @"social_iap_liquid_glass_interactive_enable",
++             @"story_fix_viewerlist_relation_button_liquid_glass",
++             @"story_guide_card_like_liquid_glass",
++             @"story_liquid_glass_image_bottom_blur",
++             @"story_liquid_glass_video_bottom_placeholder",
++             @"studio_music_detail_bottom_button_liquid_glass",
++             @"studio_text_editor_adapt_liquid_glass",
++             @"ug_feed_card_liquid_glass_enable",
++             @"should_survey_use_liquid_glass",
++             @"enable_liquid_glass_smaller_450"];
++}
+ static NSString *const kTTLibraChunkRel = @"Documents/infra-filestorage/ab_chunk/regular/com.aweme.TTKLibraCommonManager.groupData.chunk";
+ static NSString *const kTTLibraMetaRel = @"Documents/infra-filestorage/ab_chunk/regular/__metadata";
+ #define TT_SQLITE_TRANSIENT ((sqlite3_destructor_type)-1)
+@@ -246,7 +293,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+ }
+ 
+ + (ZBResult *)inspectWithLog:(NSMutableString *)log {
+-    [log appendString:@"正在检查 TikTok 配置（只读，不写入任何文件）…\n"];
++    [log appendString:@"正在检查 TikTok 配置…\n"];
+     ZBBackend *be = [ZBBackend shared];
+     NSString *container = [be containerForBundle:kTTBundle log:log];
+     if (!container) {
+@@ -267,8 +314,8 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+         if (summary.length < 300) [summary appendFormat:@"%@(%@) ", it[@"rel"], it[@"kind"]];
+     }
+     NSString *msg = items.count
+-        ? [NSString stringWithFormat:@"已定位 %lu 个 TikTok 配置文件：%@（当前版本仅只读检查，不写入）", (unsigned long)items.count, summary]
+-        : @"已扫描 TikTok 容器，暂未发现液态玻璃配置键（当前版本仅只读检查，不写入）";
++        ? [NSString stringWithFormat:@"已定位 %lu 个 TikTok 配置文件：%@", (unsigned long)items.count, summary]
++        : @"已扫描 TikTok 容器，暂未发现液态玻璃配置键";
+     return ZBRes(YES, msg, log, @{@"enabled": @(enabled), @"container": container, @"matches": @(items.count)});
+ }
+ 
+@@ -277,7 +324,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+ }
+ 
+ + (BOOL)hasABMarkers {
+-    NSArray *names = @[@"ab_persistDataKey.orig", @"ab_settings.orig", @"libra_groupData_sqlite.orig",
++    NSArray *names = @[@"ab_persistDataKey.orig", @"ab_settings.orig", @"libra_groupData_sqlite.orig", @"ab_launching.orig",
+                        @"libra_groupData.chunk.orig", @"libra_metadata.orig"];
+     for (NSString *n in names) {
+         if (ZBFileExists([ZBBackupDir(kTTBackupName) stringByAppendingPathComponent:n])) return YES;
+@@ -286,7 +333,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+ }
+ 
+ /// 把一段数据写回 TikTok 的 AWEStorage 统一存储（UnifyStorage.sqlite 的 UNIFYTABLE 行）。
+-/// 仅用于还原旧备份：写入后回读校验，失败自动回滚。
++/// 写入后回读校验，失败自动回滚；首次写入前备份原始行。
+ + (BOOL)writeBlob:(NSData *)blob rowKey:(NSString *)rowKey backupName:(NSString *)backupName
+         container:(NSString *)container log:(NSMutableString *)log errorOut:(NSString **)errOut {
+     if (!blob.length) { if (errOut) *errOut = @"待写入数据为空"; return NO; }
+@@ -402,11 +449,15 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+     BOOL hasAny = (manifest.count > 0);
+     NSUInteger failCount = 0, restoredCount = 0;
+ 
++    // 先删锁定触发器，否则 UPDATE 会被触发器忽略、还原写不进去。
++    if (container) [self setTriggers:NO container:container log:log];
++
+     // 1) AWEStorage 行与 Libra 行的原始数据
+     NSArray *rowJobs = @[
+         @[@"ab_persistDataKey.orig", kTTRowKeyPersist],
+         @[@"ab_settings.orig", kTTRowKeySettings],
+         @[@"libra_groupData_sqlite.orig", kTTRowKeyLibraGroup],
++        @[@"ab_launching.orig", kTTRowKeyLaunching],
+     ];
+     for (NSArray *job in rowJobs) {
+         NSString *key = job[1], *bkName = job[0];
+@@ -482,4 +533,227 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+     return ZBRes(YES, @"已恢复 TikTok 原始配置，请完全退出 TikTok 后重新打开", log, @{@"enabled": @NO, @"restored": @(restoredCount)});
+ }
+ 
++
++#pragma mark - 液态玻璃写入（参考液态玻璃助手 1.0.4）
++
+++ (NSString *)dbPathForContainer:(NSString *)container {
++    ZBBackend *be = [ZBBackend shared];
++    NSString *storageDir = [container stringByAppendingPathComponent:@"Library/AWEStorage"];
++    NSString *dbPath = [storageDir stringByAppendingPathComponent:@"UnifyStorage.sqlite"];
++    [be grantAccess:storageDir];
++    [be grantAccess:dbPath];
++    [be grantAccess:[dbPath stringByAppendingString:@"-wal"]];
++    [be grantAccess:[dbPath stringByAppendingString:@"-shm"]];
++    return dbPath;
++}
++
+++ (sqlite3 *)openDB:(NSString *)dbPath {
++    sqlite3 *db = NULL;
++    if (sqlite3_open_v2(dbPath.fileSystemRepresentation, &db, SQLITE_OPEN_READWRITE, NULL) != SQLITE_OK || !db) {
++        if (db) sqlite3_close(db);
++        return NULL;
++    }
++    sqlite3_busy_timeout(db, 3000);
++    return db;
++}
++
+++ (NSData *)readRow:(sqlite3 *)db key:(NSString *)key {
++    sqlite3_stmt *st = NULL;
++    NSData *data = nil;
++    if (sqlite3_prepare_v2(db, "SELECT DATA FROM UNIFYTABLE WHERE DOMAIN=?1 AND KEY=?2", -1, &st, NULL) == SQLITE_OK) {
++        sqlite3_bind_text(st, 1, kTTABDomain.UTF8String, -1, TT_SQLITE_TRANSIENT);
++        sqlite3_bind_text(st, 2, key.UTF8String, -1, TT_SQLITE_TRANSIENT);
++        if (sqlite3_step(st) == SQLITE_ROW) {
++            const void *b = sqlite3_column_blob(st, 0);
++            int n = sqlite3_column_bytes(st, 0);
++            if (b && n > 0) data = [NSData dataWithBytes:b length:(NSUInteger)n];
++        }
++    }
++    sqlite3_finalize(st);
++    return data;
++}
++
++/// 建/删锁定触发器：开启后阻止 TikTok 把 AB 行覆盖回服务器下发值。
+++ (BOOL)setTriggers:(BOOL)create container:(NSString *)container log:(NSMutableString *)log {
++    NSString *dbPath = [self dbPathForContainer:container];
++    if (!ZBFileExists(dbPath)) return NO;
++    sqlite3 *db = [self openDB:dbPath];
++    if (!db) return NO;
++    NSMutableArray<NSString *> *quoted = [NSMutableArray array];
++    for (NSArray<NSString *> *job in TTRowJobs()) [quoted addObject:[NSString stringWithFormat:@"'%@'", job[0]]];
++    NSString *keys = [quoted componentsJoinedByString:@","];
++    BOOL ok = YES;
++    if (create) {
++        NSString *whenNew = [NSString stringWithFormat:@"NEW.DOMAIN='%@' AND NEW.KEY IN (%@)", kTTABDomain, keys];
++        NSString *whenOld = [NSString stringWithFormat:@"OLD.DOMAIN='%@' AND OLD.KEY IN (%@)", kTTABDomain, keys];
++        NSArray<NSString *> *sqls = @[
++            [NSString stringWithFormat:@"CREATE TRIGGER IF NOT EXISTS lg_lock_ins BEFORE INSERT ON UNIFYTABLE WHEN %@ BEGIN SELECT RAISE(IGNORE); END", whenNew],
++            [NSString stringWithFormat:@"CREATE TRIGGER IF NOT EXISTS lg_lock_upd BEFORE UPDATE ON UNIFYTABLE WHEN %@ BEGIN SELECT RAISE(IGNORE); END", whenOld],
++            [NSString stringWithFormat:@"CREATE TRIGGER IF NOT EXISTS lg_lock_del BEFORE DELETE ON UNIFYTABLE WHEN %@ BEGIN SELECT RAISE(IGNORE); END", whenOld],
++        ];
++        for (NSString *sql in sqls) {
++            if (sqlite3_exec(db, sql.UTF8String, NULL, NULL, NULL) != SQLITE_OK) ok = NO;
++        }
++    } else {
++        for (NSString *name in @[@"lg_lock_ins", @"lg_lock_upd", @"lg_lock_del"]) {
++            NSString *sql = [NSString stringWithFormat:@"DROP TRIGGER IF EXISTS %@", name];
++            if (sqlite3_exec(db, sql.UTF8String, NULL, NULL, NULL) != SQLITE_OK) ok = NO;
++        }
++    }
++    sqlite3_exec(db, "PRAGMA wal_checkpoint(TRUNCATE)", NULL, NULL, NULL);
++    sqlite3_close(db);
++    [log appendFormat:@"TikTok 锁定触发器%@：%@\n", create ? @"创建" : @"删除", ok ? @"成功" : @"失败"];
++    return ok;
++}
++
++/// ttzip（5 字节魔数 + 1 字节版本）+ zstd 压缩块 → 原始 bplist。
+++ (NSData *)decompressTTZip:(NSData *)data {
++    if (data.length <= 8) return nil;
++    NSData *frame = [data subdataWithRange:NSMakeRange(6, data.length - 6)];
++    unsigned long long size = ZSTD_getFrameContentSize(frame.bytes, frame.length);
++    if (size <= 16 || size >= 128ULL * 1024 * 1024) return nil;
++    NSMutableData *out = [NSMutableData dataWithLength:(NSUInteger)size];
++    size_t result = ZSTD_decompress(out.mutableBytes, out.length, frame.bytes, frame.length);
++    if (result != (size_t)size || ZSTD_isError(result)) return nil;
++    return out;
++}
++
+++ (NSData *)plistDataFromBlock:(NSData *)data {
++    if (data.length >= 8 && memcmp(data.bytes, "bplist00", 8) == 0) return data;
++    if (data.length >= 5 && memcmp(data.bytes, "ttzip", 5) == 0) return [self decompressTTZip:data];
++    return nil;
++}
++
+++ (NSDictionary *)dictFromBlock:(NSData *)data {
++    NSData *plist = [self plistDataFromBlock:data];
++    if (!plist) return nil;
++    id obj = nil;
++    @try { obj = [NSKeyedUnarchiver unarchiveTopLevelObjectWithData:plist]; } @catch (__unused NSException *e) {}
++    return [obj isKindOfClass:NSDictionary.class] ? obj : nil;
++}
++
+++ (BOOL)blockEnabled:(NSData *)data {
++    NSDictionary *dict = [self dictFromBlock:data];
++    id v = dict[@"ttk_tabbar_liquid_glass_enabled"];
++    if ([v isKindOfClass:NSNumber.class]) return [(NSNumber *)v boolValue];
++    if ([v isKindOfClass:NSString.class]) {
++        NSString *l = [(NSString *)v lowercaseString];
++        return [l isEqualToString:@"true"] || [l isEqualToString:@"1"] || [l isEqualToString:@"yes"];
++    }
++    return NO;
++}
++
++/// 给 AB 数据块写入/移除液态玻璃实验键（保持原始内容，只增改这些键），返回新 bplist。
+++ (NSData *)patchBlock:(NSData *)data enabled:(BOOL)enabled {
++    NSDictionary *dict = [self dictFromBlock:data];
++    if (!dict) return nil;
++    NSMutableDictionary *m = [NSMutableDictionary dictionaryWithDictionary:dict];
++    for (NSString *key in TTGlassKeys()) {
++        if (enabled) m[key] = @YES;
++        else [m removeObjectForKey:key];
++    }
++    NSData *out = nil;
++    @try {
++        out = [NSKeyedArchiver archivedDataWithRootObject:[NSDictionary dictionaryWithDictionary:m]
++                                    requiringSecureCoding:NO error:nil];
++    } @catch (__unused NSException *e) {}
++    return out.length > 16 ? out : nil;
++}
++
+++ (ZBResult *)applyEnabled:(BOOL)enabled log:(NSMutableString *)log {
++    [log appendFormat:@"正在%@ TikTok 液态玻璃…\n", enabled ? @"开启" : @"关闭"];
++    ZBBackend *be = [ZBBackend shared];
++    NSString *container = [be containerForBundle:kTTBundle log:log];
++    if (!container) {
++        return ZBRes(NO, @"未找到 TikTok（com.zhiliaoapp.musically），请先安装并打开一次。", log, @{});
++    }
++    [self grantSubpaths:container backend:be];
++    NSString *dbPath = [self dbPathForContainer:container];
++    if (!ZBFileExists(dbPath)) {
++        return ZBRes(NO, @"未找到 TikTok 设置数据库，请先打开 TikTok 一次并完全退出。", log, @{});
++    }
++    NSFileManager *fm = [NSFileManager defaultManager];
++    NSString *backupDir = ZBBackupDir(kTTBackupName);
++
++    if (!enabled) {
++        // 关闭：删触发器 → 有原始备份就还原，没有就把实验键从当前数据里移除。
++        [self setTriggers:NO container:container log:log];
++        sqlite3 *db = [self openDB:dbPath];
++        if (!db) return ZBRes(NO, @"打开 TikTok 设置数据库失败", log, @{@"enabled": @YES});
++        NSMutableDictionary<NSString *, NSData *> *current = [NSMutableDictionary dictionary];
++        for (NSArray<NSString *> *job in TTRowJobs()) {
++            NSData *d = [self readRow:db key:job[0]];
++            if (d) current[job[0]] = d;
++        }
++        sqlite3_close(db);
++        NSUInteger done = 0, failed = 0;
++        for (NSArray<NSString *> *job in TTRowJobs()) {
++            NSString *key = job[0], *bkName = job[1];
++            NSString *bk = [backupDir stringByAppendingPathComponent:bkName];
++            NSData *orig = ZBFileExists(bk) ? [NSData dataWithContentsOfFile:bk] : nil;
++            NSData *target = orig.length > 16 ? orig : (current[key] ? [self patchBlock:current[key] enabled:NO] : nil);
++            if (!target) continue;
++            NSString *err = nil;
++            if ([self writeBlob:target rowKey:key backupName:bkName container:container log:log errorOut:&err]) {
++                done++;
++            } else {
++                failed++;
++                [log appendFormat:@"AB[%@]: 关闭写入失败 %@\n", key, err ?: @"?"];
++            }
++            // writeBlob 可能刚把当前（已开启）数据存成备份，关闭后清掉，避免误判仍开启。
++            [fm removeItemAtPath:bk error:nil];
++        }
++        if (failed) return ZBRes(NO, @"TikTok 液态玻璃关闭未完全成功", log, @{@"enabled": @YES});
++        if (!done) return ZBRes(NO, @"未找到可关闭的 TikTok 实验配置", log, @{});
++        return ZBRes(YES, @"已关闭 TikTok 液态玻璃，请完全退出 TikTok 后重新打开", log, @{@"enabled": @NO});
++    }
++
++    // 开启：先读 4 行并算好补丁，再删旧触发器逐行写入，最后建触发器锁定。
++    sqlite3 *db = [self openDB:dbPath];
++    if (!db) return ZBRes(NO, @"打开 TikTok 设置数据库失败", log, @{});
++    NSMutableArray<NSArray *> *patched = [NSMutableArray array]; // [key, bkName, target]
++    for (NSArray<NSString *> *job in TTRowJobs()) {
++        NSData *cur = [self readRow:db key:job[0]];
++        if (!cur) { [log appendFormat:@"AB[%@]: 行不存在，跳过\n", job[0]]; continue; }
++        NSData *target = [self patchBlock:cur enabled:YES];
++        if (!target) { [log appendFormat:@"AB[%@]: 数据无法解析，跳过\n", job[0]]; continue; }
++        if (![self blockEnabled:target]) { [log appendFormat:@"AB[%@]: 补丁校验失败，跳过\n", job[0]]; continue; }
++        [patched addObject:@[job[0], job[1], target]];
++    }
++    sqlite3_close(db);
++    if (!patched.count) {
++        return ZBRes(NO, @"未找到可写入的 TikTok 实验配置，请先打开 TikTok 并登录一次后完全退出重试。", log, @{});
++    }
++    [self setTriggers:NO container:container log:log];
++    NSMutableArray<NSArray<NSString *> *> *written = [NSMutableArray array];
++    NSString *failMsg = nil;
++    for (NSArray *item in patched) {
++        NSString *err = nil;
++        if ([self writeBlob:item[2] rowKey:item[0] backupName:item[1] container:container log:log errorOut:&err]) {
++            [written addObject:@[item[0], item[1]]];
++        } else {
++            failMsg = [NSString stringWithFormat:@"写入 TikTok 实验配置失败：%@（%@）", item[0], err ?: @"?"];
++            break;
++        }
++    }
++    if (!failMsg && ![self setTriggers:YES container:container log:log]) {
++        failMsg = @"锁定 TikTok 实验配置失败";
++    }
++    if (failMsg) {
++        // 回滚已写入的行并移除锁与备份
++        [self setTriggers:NO container:container log:log];
++        for (NSArray<NSString *> *w in written) {
++            NSString *bk = [backupDir stringByAppendingPathComponent:w[1]];
++            NSData *orig = [NSData dataWithContentsOfFile:bk];
++            if (orig.length) {
++                NSString *err = nil;
++                [self writeBlob:orig rowKey:w[0] backupName:w[1] container:container log:log errorOut:&err];
++            }
++            [fm removeItemAtPath:bk error:nil];
++        }
++        return ZBRes(NO, failMsg, log, @{@"enabled": @NO});
++    }
++    return ZBRes(YES, @"已开启 TikTok 液态玻璃，请完全退出 TikTok 后重新打开", log, @{@"enabled": @YES});
++}
++
  @end
 diff --git a/Sources/ObjC/ZBWeChatStore.m b/Sources/ObjC/ZBWeChatStore.m
 index 2e14c6c..fb81c6e 100644
@@ -16311,8 +16699,32 @@ index 0ce0a53..ce43b88 100644
          out += "生成时间: \(formatted(Date()))\n"
          out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
          out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
+diff --git a/Sources/Swift/FAQView.swift b/Sources/Swift/FAQView.swift
+index 3009b73..0d85b65 100644
+--- a/Sources/Swift/FAQView.swift
++++ b/Sources/Swift/FAQView.swift
+@@ -92,7 +92,7 @@ private enum FAQContent {
+             ),
+             ChecklistItem(
+                 id: "c10", index: "10", title: "目标应用版本与账号符合模块说明",
+-                how: "对照模块详情：哔哩哔哩区分国内版 / 国际版；X、微博、QQ 按账号判断；QQ 9.3.95 需 iOS 27+ 且不支持 SE；小红书先选直板优化版；TikTok 当前仅只读检查，暂不写入。",
++                how: "对照模块详情：哔哩哔哩区分国内版 / 国际版；X、微博、QQ 按账号判断；QQ 9.3.95 需 iOS 27+ 且不支持 SE；小红书先选直板优化版；TikTok 需先打开登录一次并完全退出再开启。",
+                 failure: "写入成功但界面无变化，或状态检查显示未开启。"
+             ),
+             ChecklistItem(
+@@ -204,8 +204,8 @@ private enum FAQContent {
+         FAQEntry(
+             id: "e14",
+             symptom: "TikTok 开关没有效果",
+-            cause: "TikTok 模块当前版本仅提供只读检查，写入功能暂未启用，不会改动或复制任何数据。",
+-            fix: "这是预期行为，等待后续适配；旧版本留下的备份可通过还原清理，其他应用不受影响。"
++            cause: "TikTok 实验配置未写入或被覆盖：未先打开登录、开启时 TikTok 还在后台，或版本与 48.2.0 差异较大。",
++            fix: "先打开 TikTok 登录一次，从多任务彻底划掉，再回本工具关闭后重新开启；仍无效把诊断日志导出排查。"
+         )
+     ]
+ }
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
-index c6bf043..304e9bf 100644
+index c6bf043..47627dd 100644
 --- a/Sources/Swift/Models.swift
 +++ b/Sources/Swift/Models.swift
 @@ -72,6 +72,20 @@ struct AppModule: Identifiable, Hashable {
@@ -16356,14 +16768,33 @@ index c6bf043..304e9bf 100644
          AppModule(
              id: "bili", kind: .bili, title: "哔哩哔哩",
              subtitle: "国内版 · 自适应布局底栏",
-@@ -208,8 +235,10 @@ struct AppModule: Identifiable, Hashable {
+@@ -194,22 +221,24 @@ struct AppModule: Identifiable, Hashable {
+         ),
+         AppModule(
+             id: "tiktok", kind: .tiktok, title: "TikTok",
+-            subtitle: "仅只读检查 · 当前不写入",
+-            tag: "等待下一次适配",
+-            detail: "按 TikTok 48.2.0（com.zhiliaoapp.musically）MusicallyCore 二进制中 TTKTabBarLiquidGlassConfig / TUXLiquidGlass 读取的设置键进行只读检查。当前版本暂不写入 TikTok 配置、不复制样本，也不会改动任何目标文件；如需清理旧版本留下的备份，可执行还原。",
++            subtitle: "底栏与界面液态玻璃",
++            tag: "实验键写入并锁定",
++            detail: "写入 TikTok 本地 AB 实验配置（AWEStorage 统一存储的 4 行数据）里的液态玻璃实验键，开启底栏与各界面玻璃效果，并锁定配置防止被服务器下发覆盖；关闭时删除锁定并还原原始备份。写入前请完全退出 TikTok。",
+             symbol: "music.note",
+             colors: [Color(red: 0.16, green: 0.94, blue: 0.88), Color(red: 0.98, green: 0.15, blue: 0.32)],
+             notes: ["包名：com.zhiliaoapp.musically（TikTok 国际版 48.2.0）",
+                     "底栏主开关：ttk_tabbar_liquid_glass_enabled（TTKTabBarLiquidGlassConfig.liquidGlassABEnabled）",
+                     "配套底栏键：ttk_tabbar_non_fullscreen_liquid_glass_enabled、ttk_tabbar_fold_screen_liquid_glass_enabled",
+                     "全开相关键：tux_liquid_glass_enabled 及 feed / inbox / story / studio 等界面玻璃键",
+-                    "启动 TikTok 后回到本页点“检查当前状态”，会在内存中扫描并定位配置位置，不生成样本文件。",
+-                    "当前版本仅只读检查，不写入任何文件。"]
++                    "开启前请先打开 TikTok 并登录一次，再完全退出后开启。",
++                    "开启后会锁定实验配置，还原时解锁并恢复原始数据。"]
          ),
      ]
  
 -    /// 当前界面启用的模块：哔哩哔哩（国内版）、bilibili（国际版）、大众点评、微信、企业微信、QQ、小红书、淘宝、TikTok、微博、京东，以及按 X 12.52 反汇编结果适配的 X。
 -    static let all: [AppModule] = allModules
-+    /// 定制版：界面只保留微信、微信2、企业微信、X、小红书、TikTok、QQ 七个模块。
-+    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "tiktok"].compactMap { id in
++    /// 定制版：界面只保留微信、微信2、企业微信、X、小红书、TikTok、QQ、闲鱼八个模块。
++    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "tiktok", "xianyu"].compactMap { id in
 +        allModules.first { $0.id == id }
 +    }
  }
@@ -16403,23 +16834,32 @@ index c6bf043..304e9bf 100644
      }
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
-@@ -360,6 +377,11 @@ final class AppState: ObservableObject {
-                     }
-                     completion(ok2)
-                 }
-+            } else if module.kind == .tiktok {
-+                // TikTok 只读模块无写入，关闭即本地记为关，不卡开关。
-+                self.enabledStates[module.id] = false
-+                UserDefaults.standard.set(false, forKey: "ZBEnabled_\(module.id)")
-+                completion(true)
-             } else {
-                 completion(false)
-             }
 diff --git a/Sources/Swift/ModuleDetailView.swift b/Sources/Swift/ModuleDetailView.swift
-index 30fcc29..fb16e7d 100644
+index 30fcc29..3a9deae 100644
 --- a/Sources/Swift/ModuleDetailView.swift
 +++ b/Sources/Swift/ModuleDetailView.swift
-@@ -56,7 +56,7 @@ struct ModuleDetailView: View {
+@@ -17,20 +17,6 @@ struct ModuleDetailView: View {
+ 
+     var body: some View {
+         Form {
+-            if module.kind == .tiktok {
+-                Section {
+-                    VStack(alignment: .leading, spacing: 4) {
+-                        Label("暂时不生效", systemImage: "exclamationmark.triangle.fill")
+-                            .font(.subheadline.bold())
+-                            .foregroundStyle(.orange)
+-                            .accessibilityLabel("提示：TikTok 液态玻璃暂时不生效")
+-                        Text("TikTok 的液态玻璃写入暂未启用；当前仅保留只读检查入口，不会写入或复制任何文件。")
+-                            .font(.footnote)
+-                            .foregroundStyle(.secondary)
+-                    }
+-                    .padding(.vertical, 2)
+-                }
+-            }
+             if module.kind == .xhs {
+                 Section {
+                     VStack(alignment: .leading, spacing: 6) {
+@@ -56,7 +42,7 @@ struct ModuleDetailView: View {
                      get: { isOn },
                      set: { newValue in setSwitch(newValue) }
                  ))
@@ -16428,6 +16868,15 @@ index 30fcc29..fb16e7d 100644
                  Button {
                      state.run(module, action: .inspect, option: option)
                  } label: {
+@@ -81,7 +67,7 @@ struct ModuleDetailView: View {
+                     case .wecom: Text("关闭时追加关闭值，保留企业微信后来追加的配置条目；原始备份保存在本 App 内。")
+                     case .jd: Text("开启后会锁定灰度配置文件。")
+                     case .x: Text("各账号单独设置，切换账号后请重新检查。")
+-                    case .tiktok: Text("当前版本只读检查，不会修改 TikTok 配置；如未找到配置，请先启动 TikTok，再退出并点“检查当前状态”。")
++                    case .tiktok: Text("开启后会锁定 TikTok 实验配置防覆盖，还原时解锁；请先打开 TikTok 登录一次并完全退出再开启。")
+                     default: EmptyView()
+                     }
+                 }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
 index 7bd226e..0afd42b 100644
 --- a/Sources/Swift/RootView.swift
@@ -16772,7 +17221,7 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..00c1c31 100755
+index b6fd1cb..0f816d5 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -16793,9 +17242,12 @@ index b6fd1cb..00c1c31 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -50,11 +50,29 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,13 +48,31 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+   "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
+   -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
-   -framework FileProvider -framework CoreGraphics -framework Combine -lz -lobjc -Wl,-ObjC
+-  -framework FileProvider -framework CoreGraphics -framework Combine -lz -lobjc -Wl,-ObjC
++  -framework FileProvider -framework CoreGraphics -framework Combine -lz -lsqlite3 -lobjc -Wl,-ObjC
  
 +# 69-X 定稿图标：仓库根目录 69x-icon.png 存在时，生成各尺寸覆盖 appiconset
 +if [ -f "$ROOT/69x-icon.png" ]; then
