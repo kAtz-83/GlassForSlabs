@@ -42824,7 +42824,7 @@ index 20aa562..7dc5015 100644
  
  @end
 diff --git a/Sources/ObjC/ZBTikTokStore.m b/Sources/ObjC/ZBTikTokStore.m
-index 459e6c9..20023a1 100644
+index 459e6c9..2e38b2f 100644
 --- a/Sources/ObjC/ZBTikTokStore.m
 +++ b/Sources/ObjC/ZBTikTokStore.m
 @@ -2,8 +2,8 @@
@@ -43646,7 +43646,7 @@ index 459e6c9..20023a1 100644
 +        NSData *insertData = groupChunkPatched ?: persistPatched;
 +        if (insertData.length) {
 +            if (![self insertRow:kTTRowKeyLibraGroup data:insertData container:container log:log]) {
-+                failMsg = @"补写 TikTok groupData 行失败";
++                [log appendString:@"AB[groupData]: 补写失败，跳过该行继续\n"];
 +            }
 +        } else {
 +            [log appendString:@"AB[groupData]: 无可用补丁数据，未补写该行\n"];
