@@ -15173,6 +15173,53 @@ index 0626c48..986f714 100644
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
+diff --git a/Sources/ObjC/Hotd0gShim.m b/Sources/ObjC/Hotd0gShim.m
+index a314cc8..469e1ef 100644
+--- a/Sources/ObjC/Hotd0gShim.m
++++ b/Sources/ObjC/Hotd0gShim.m
+@@ -952,10 +952,24 @@ NSDictionary *hd_inode_sweep(unsigned long long maxInodes, double seconds) {
+ /// 这样用户开启 iCloud 云盘后无需重启进程即可重试。
+ static BOOL FPCarrier(NSData **outBM, NSString **outBlob, NSString **outDomain) {
+     static NSData *bm; static NSString *blob, *dom;
++    static NSData *bmSource;
+     static NSLock *carrierLock;
+     static dispatch_once_t once;
+     dispatch_once(&once, ^{ carrierLock = [NSLock new]; });
+     [carrierLock lock];
++    // 用户选的载体文件夹优先（「文件」App 里选的，书签存在 UserDefaults）；
++    // 没选或书签里没有文件提供者记录时回退 iCloud 云盘。选择变化时清缓存重解析。
++    NSData *chosen = [[NSUserDefaults standardUserDefaults] dataForKey:@"ZBCarrierFolderBookmark"];
++    if (bm && !((chosen == nil && bmSource == nil) || [chosen isEqualToData:bmSource])) {
++        bm = nil; blob = nil; dom = nil; bmSource = nil;
++    }
++    if (!bm && chosen.length) {
++        NSData *rec = BMRecordFor(chosen, 0x2070, NULL);
++        NSString *fpid = rec ? [[NSString alloc] initWithData:rec encoding:NSUTF8StringEncoding] : nil;
++        NSArray *p = [fpid componentsSeparatedByString:@"/"];
++        if (p.count >= 4) { bm = chosen; blob = p[1]; dom = p[3]; bmSource = chosen; L(@"carrier: chosen folder"); }
++        else L(@"carrier: chosen folder bookmark has no file-provider record, falling back to iCloud");
++    }
+     if (!bm) {
+         hd_grant(@"/private/var/mobile/Library/Mobile Documents");
+         NSString *e = nil;
+@@ -964,7 +978,7 @@ static BOOL FPCarrier(NSData **outBM, NSString **outBlob, NSString **outDomain)
+         NSData *rec = BMRecordFor(b, 0x2070, NULL);
+         NSString *fpid = rec ? [[NSString alloc] initWithData:rec encoding:NSUTF8StringEncoding] : nil;
+         NSArray *p = [fpid componentsSeparatedByString:@"/"];
+-        if (p.count >= 4) { bm = b; blob = p[1]; dom = p[3]; }
++        if (p.count >= 4) { bm = b; blob = p[1]; dom = p[3]; bmSource = nil; }
+     }
+     NSData *cachedBM = bm; NSString *cachedBlob = blob, *cachedDom = dom;
+     [carrierLock unlock];
+@@ -986,7 +1000,7 @@ NSDictionary *hd_prereq_status(void) {
+     }
+     NSData *bm = nil; NSString *blob = nil, *dom = nil;
+     BOOL carrier = FPCarrier(&bm, &blob, &dom);
+-    NSString *error = carrier ? @"" : @"iCloud 云盘未开启或不可用（找不到 com~apple~CloudDocs 书签载体）";
++    NSString *error = carrier ? @"" : @"载体不可用（未开启 iCloud 云盘，也没选可用的载体文件夹）";
+     return @{ @"ok": @(carrier), @"xpc": @YES, @"carrier": @(carrier), @"error": error };
+ }
+ 
 diff --git a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 index 1e1469c..8f7acf1 100644
 --- a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
@@ -15659,10 +15706,17 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..b922ffa 100644
+index 356e159..a5d6b3d 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
-@@ -23,10 +23,11 @@ struct ShareSheet: UIViewControllerRepresentable {
+@@ -1,5 +1,6 @@
+ import SwiftUI
+ import UIKit
++import UniformTypeIdentifiers
+ 
+ // MARK: - 分享面板
+ 
+@@ -23,10 +24,11 @@ struct ShareSheet: UIViewControllerRepresentable {
  /// 应用图标卡片（与来源与致谢页原先同款：圆角描边，资源缺失时回退 SF Symbol）。
  struct AppLogoMark: View {
      var size: CGFloat = 60
@@ -15675,7 +15729,7 @@ index 356e159..b922ffa 100644
                 let logo = UIImage(contentsOfFile: path) {
                  Image(uiImage: logo).resizable().scaledToFit()
              } else {
-@@ -34,8 +35,9 @@ struct AppLogoMark: View {
+@@ -34,8 +36,9 @@ struct AppLogoMark: View {
              }
          }
          .frame(width: size, height: size)
@@ -15686,7 +15740,7 @@ index 356e159..b922ffa 100644
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,7 +91,6 @@ struct CoolapkIconView: View {
+@@ -89,20 +92,15 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
@@ -15694,7 +15748,9 @@ index 356e159..b922ffa 100644
      @State private var statusOK = false
      @State private var statusDetail = ""
      @State private var probing = true
-@@ -97,12 +98,6 @@ struct AboutView: View {
++    @State private var showCarrierPicker = false
++    @State private var carrierName = UserDefaults.standard.string(forKey: "ZBCarrierFolderName") ?? ""
+ 
      private var appVersion: String { UpdateVersion.current() }
      private var appBuild: String { UpdateVersion.currentBuild() }
  
@@ -15707,7 +15763,7 @@ index 356e159..b922ffa 100644
  
      var body: some View {
          List {
-@@ -110,51 +105,15 @@ struct AboutView: View {
+@@ -110,51 +108,15 @@ struct AboutView: View {
                  HStack(spacing: 14) {
                      AppLogoMark(size: 60)
                      VStack(alignment: .leading, spacing: 4) {
@@ -15762,7 +15818,7 @@ index 356e159..b922ffa 100644
              }
  
              Section {
-@@ -177,40 +136,6 @@ struct AboutView: View {
+@@ -177,40 +139,6 @@ struct AboutView: View {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
  
@@ -15803,7 +15859,31 @@ index 356e159..b922ffa 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -249,30 +174,6 @@ struct AboutView: View {
+@@ -231,6 +159,23 @@ struct AboutView: View {
+                             .foregroundStyle(probing ? Color.secondary : (statusOK ? Color.primary : Color.orange))
+                     }
+                 }
++                LabeledContent("载体文件夹", value: carrierName.isEmpty ? "iCloud 云盘（默认）" : carrierName)
++                Button {
++                    showCarrierPicker = true
++                } label: {
++                    Label("选择载体文件夹", systemImage: "folder")
++                }
++                if !carrierName.isEmpty {
++                    Button(role: .destructive) {
++                        UserDefaults.standard.removeObject(forKey: "ZBCarrierFolderBookmark")
++                        UserDefaults.standard.removeObject(forKey: "ZBCarrierFolderName")
++                        carrierName = ""
++                        ZBBackend.shared().resetGrantCache()
++                        refreshStatus()
++                    } label: {
++                        Label("恢复默认 iCloud 云盘载体", systemImage: "icloud")
++                    }
++                }
+                 NavigationLink {
+                     SandboxTokenView()
+                 } label: {
+@@ -249,48 +194,26 @@ struct AboutView: View {
                  }
              }
  
@@ -15834,7 +15914,20 @@ index 356e159..b922ffa 100644
          }
          .listStyle(.insetGrouped)
          .scrollEdgeEffectStyle(.soft, for: .vertical)
-@@ -280,17 +181,6 @@ struct AboutView: View {
+         .navigationTitle("关于")
++        .fileImporter(isPresented: $showCarrierPicker, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
++            if case .success(let urls) = result, let url = urls.first {
++                let scoped = url.startAccessingSecurityScopedResource()
++                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
++                if let data = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) {
++                    UserDefaults.standard.set(data, forKey: "ZBCarrierFolderBookmark")
++                    UserDefaults.standard.set(url.lastPathComponent, forKey: "ZBCarrierFolderName")
++                    carrierName = url.lastPathComponent
++                    ZBBackend.shared().resetGrantCache()
++                    refreshStatus()
++                }
++            }
++        }
          .task {
              refreshStatus()
          }
@@ -15852,7 +15945,7 @@ index 356e159..b922ffa 100644
      }
  
      // MARK: 状态刷新
-@@ -510,7 +400,7 @@ struct InstallGuideView: View {
+@@ -510,7 +433,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -15861,7 +15954,7 @@ index 356e159..b922ffa 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +431,33 @@ struct InstallGuideView: View {
+@@ -541,3 +464,33 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -15896,10 +15989,17 @@ index 356e159..b922ffa 100644
 +    }
 +}
 diff --git a/Sources/Swift/BackupStore.swift b/Sources/Swift/BackupStore.swift
-index 54d8eb5..f99c13a 100644
+index 54d8eb5..18e4268 100644
 --- a/Sources/Swift/BackupStore.swift
 +++ b/Sources/Swift/BackupStore.swift
-@@ -21,7 +21,9 @@ enum BackupStore {
+@@ -17,11 +17,16 @@ struct BackupMirrorStatus: Equatable {
+ /// 3) 启动时若本地没有备份且云端有镜像，则自动从 iCloud 云盘恢复。
+ enum BackupStore {
+     static let enabledKey = "ZBBackupMirrorEnabled"
++    private static let folderBookmarkKey = "ZBBackupFolderBookmark"
++    private static let folderNameKey = "ZBBackupFolderName"
++    private static var accessedFolderURL: URL?
+     private static let bootstrappedKey = "ZBBackupMirrorBootstrapped"
  
      /// iCloud 云盘根目录（与本 App 的 hotd0g 书签载体一致）。
      static let cloudRoot = "/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs"
@@ -15910,7 +16010,60 @@ index 54d8eb5..f99c13a 100644
  
      private static let queue = DispatchQueue(label: "com.vct.glassforslabs.backup")
      private static var cloudChecked = false
-@@ -41,6 +43,9 @@ enum BackupStore {
+@@ -35,12 +40,61 @@ enum BackupStore {
+     static var localRoot: String {
+         (documentsRoot as NSString).appendingPathComponent("Backups")
+     }
++    static var chosenFolderName: String {
++        UserDefaults.standard.string(forKey: folderNameKey) ?? ""
++    }
++    static var hasChosenFolder: Bool {
++        UserDefaults.standard.data(forKey: folderBookmarkKey) != nil
++    }
++    /// 镜像目标根：选了文件夹就用所选文件夹/69-X备份，否则 iCloud 云盘/69-X备份。
+     static var cloudFolder: String {
+-        cloudRoot + "/" + mirrorFolder
++        if let url = resolvedFolderURL() {
++            return url.path + "/" + mirrorFolder
++        }
++        return cloudRoot + "/" + mirrorFolder
++    }
++    private static func resolvedFolderURL() -> URL? {
++        guard let data = UserDefaults.standard.data(forKey: folderBookmarkKey) else { return nil }
++        var stale = false
++        guard let url = try? URL(resolvingBookmarkData: data, options: [.withoutUI],
++                                 relativeTo: nil, bookmarkDataIsStale: &stale) else { return nil }
++        return url
++    }
++    /// 保存用户在文件选择器里选的文件夹（安全作用域书签，重启后仍可访问）。
++    static func setChosenFolder(_ url: URL) -> (ok: Bool, message: String) {
++        let scoped = url.startAccessingSecurityScopedResource()
++        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
++        do {
++            let data = try url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
++            UserDefaults.standard.set(data, forKey: folderBookmarkKey)
++            UserDefaults.standard.set(url.lastPathComponent, forKey: folderNameKey)
++            UserDefaults.standard.set(true, forKey: enabledKey)
++        } catch {
++            return (false, "保存文件夹失败：\(error.localizedDescription)")
++        }
++        return queue.sync {
++            cloudChecked = false
++            cloudReady = false
++            guard ensureCloudAccessLocked(force: true) else { return (false, lastMessage) }
++            let ok = syncLocked()
++            return (ok, ok ? "已镜像到「\(url.lastPathComponent)/69-X备份」" : lastMessage)
++        }
++    }
++    static func clearChosenFolder() {
++        UserDefaults.standard.removeObject(forKey: folderBookmarkKey)
++        UserDefaults.standard.removeObject(forKey: folderNameKey)
++        queue.async {
++            if let u = accessedFolderURL { u.stopAccessingSecurityScopedResource(); accessedFolderURL = nil }
++            cloudChecked = false
++            cloudReady = false
++        }
+     }
      static var cloudBackupRoot: String {
          cloudFolder + "/Backups"
      }
@@ -15920,7 +16073,7 @@ index 54d8eb5..f99c13a 100644
      static var isEnabled: Bool {
          if UserDefaults.standard.object(forKey: enabledKey) == nil { return false }
          return UserDefaults.standard.bool(forKey: enabledKey)
-@@ -106,14 +111,15 @@ enum BackupStore {
+@@ -106,14 +160,15 @@ enum BackupStore {
          queue.sync {
              guard ensureCloudAccessLocked(force: true) else { return (false, lastMessage) }
              let fm = FileManager.default
@@ -15938,7 +16091,7 @@ index 54d8eb5..f99c13a 100644
                      copied += 1
                  } catch {
                      failed += 1
-@@ -157,7 +163,7 @@ enum BackupStore {
+@@ -157,7 +212,7 @@ enum BackupStore {
          let df = DateFormatter()
          df.locale = Locale(identifier: "en_US_POSIX")
          df.dateFormat = "yyyyMMdd-HHmmss"
@@ -15947,7 +16100,39 @@ index 54d8eb5..f99c13a 100644
          let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(name)
          try data.write(to: url, options: .atomic)
          return url
-@@ -269,11 +275,12 @@ enum BackupStore {
+@@ -235,6 +290,31 @@ enum BackupStore {
+         if !fm.fileExists(atPath: documentsRoot) {
+             try? fm.createDirectory(atPath: documentsRoot, withIntermediateDirectories: true)
+         }
++        if hasChosenFolder {
++            guard let url = resolvedFolderURL() else {
++                lastMessage = "所选文件夹已失效，请重新选择文件夹"
++                cloudReady = false
++                return false
++            }
++            if accessedFolderURL?.path != url.path {
++                if let old = accessedFolderURL { old.stopAccessingSecurityScopedResource() }
++                accessedFolderURL = url.startAccessingSecurityScopedResource() ? url : nil
++            }
++            do {
++                if !fm.fileExists(atPath: cloudBackupRoot) {
++                    try fm.createDirectory(atPath: cloudBackupRoot, withIntermediateDirectories: true)
++                }
++                let probe = cloudFolder + "/.zb_write_probe"
++                try Data([0x5a, 0x42]).write(to: URL(fileURLWithPath: probe), options: .atomic)
++                try? fm.removeItem(atPath: probe)
++            } catch {
++                lastMessage = "所选文件夹不可写：\(error.localizedDescription)"
++                cloudReady = false
++                return false
++            }
++            cloudReady = true
++            return true
++        }
+         let h = ZBCloudDriveGrant(cloudRoot)
+         if h < 0 {
+             lastMessage = "无法访问 iCloud 云盘（请确认已开启 iCloud 云盘并登录 Apple ID）"
+@@ -269,11 +349,12 @@ enum BackupStore {
          if UserDefaults.standard.bool(forKey: bootstrappedKey) { return true }
          let fm = FileManager.default
          let localCount = regularFiles(under: localRoot).count
@@ -15962,11 +16147,29 @@ index 54d8eb5..f99c13a 100644
                  let dst = localRoot + "/" + rel
                  do {
                      try fm.createDirectory(atPath: (dst as NSString).deletingLastPathComponent,
+@@ -344,7 +425,7 @@ enum BackupStore {
+             if copied == 0 && removed == 0 {
+                 lastMessage = "备份已是最新"
+             } else {
+-                lastMessage = "已同步到 iCloud 云盘：更新 \(copied) 个，移除 \(removed) 个"
++                lastMessage = "已同步到备份文件夹：更新 \(copied) 个，移除 \(removed) 个"
+             }
+         }
+         return failed == 0
 diff --git a/Sources/Swift/BackupView.swift b/Sources/Swift/BackupView.swift
-index 9807d12..2acf19c 100644
+index 9807d12..b767953 100644
 --- a/Sources/Swift/BackupView.swift
 +++ b/Sources/Swift/BackupView.swift
-@@ -20,7 +20,7 @@ struct BackupView: View {
+@@ -11,6 +11,8 @@ struct BackupView: View {
+     @State private var shareItems: [Any] = []
+     @State private var showShare = false
+     @State private var showImporter = false
++    @State private var importerIsFolder = false
++    @State private var folderName = BackupStore.chosenFolderName
+     @State private var probed = false
+ 
+     var body: some View {
+@@ -20,7 +22,7 @@ struct BackupView: View {
                  Text("Documents/Backups")
                      .font(.footnote.monospaced())
                      .foregroundStyle(.secondary)
@@ -15975,24 +16178,109 @@ index 9807d12..2acf19c 100644
                      .font(.footnote)
                      .foregroundStyle(.secondary)
              } header: {
-@@ -47,7 +47,7 @@ struct BackupView: View {
+@@ -28,7 +30,7 @@ struct BackupView: View {
+             }
+ 
+             Section {
+-                Toggle("自动镜像到 iCloud 云盘", isOn: $mirrorEnabled)
++                Toggle("自动镜像到备份文件夹", isOn: $mirrorEnabled)
+                     .disabled(busy)
+                     .onChange(of: mirrorEnabled) { _, on in
+                         if on {
+@@ -47,7 +49,26 @@ struct BackupView: View {
                              .foregroundStyle(status.cloudReady ? Color.primary : Color.secondary)
                      }
                  }
 -                LabeledContent("云端位置", value: "iCloud 云盘 / 直板也要玻璃备份")
-+                LabeledContent("云端位置", value: "iCloud 云盘 / 69-X备份")
++                LabeledContent("备份位置", value: folderName.isEmpty ? "iCloud 云盘 / 69-X备份" : "\(folderName) / 69-X备份")
++                Button {
++                    importerIsFolder = true
++                    showImporter = true
++                } label: {
++                    Label("选择文件夹", systemImage: "folder")
++                }
++                .disabled(busy)
++                if !folderName.isEmpty {
++                    Button(role: .destructive) {
++                        BackupStore.clearChosenFolder()
++                        folderName = ""
++                        resultOK = true
++                        resultText = "已恢复默认 iCloud 云盘位置"
++                        reloadStatus()
++                    } label: {
++                        Label("恢复默认 iCloud 云盘", systemImage: "icloud")
++                    }
++                    .disabled(busy)
++                }
                  if status.cloudReady || !status.lastSync.isEmpty {
                      LabeledContent("云端备份", value: "\(status.cloudFiles) 个")
                      if !status.lastSync.isEmpty {
-@@ -74,7 +74,7 @@ struct BackupView: View {
+@@ -68,13 +89,13 @@ struct BackupView: View {
+                 Button {
+                     runAsync { BackupStore.restoreMissingFromCloud() }
+                 } label: {
+-                    Label("从 iCloud 补充缺失备份", systemImage: "arrow.down.circle")
++                    Label("从备份文件夹补充缺失备份", systemImage: "arrow.down.circle")
+                 }
+                 .disabled(busy)
              } header: {
-                 Text("iCloud 云盘镜像")
+-                Text("iCloud 云盘镜像")
++                Text("文件夹镜像")
              } footer: {
 -                Text("开启后会把本机 Documents/Backups 镜像到你自己 iCloud 云盘的「直板也要玻璃备份/Backups」。卸载本工具或更换签名后重新安装，首次连接云端时会自动把云端备份恢复到本机。备份只保存在你的 iCloud 云盘中，不会发送给开发者；使用前需在系统设置中开启 iCloud 云盘。")
-+                Text("开启后会把本机 Documents/Backups 镜像到你自己 iCloud 云盘的「69-X备份/Backups」。卸载本工具或更换签名后重新安装，首次连接云端时会自动把云端备份恢复到本机。备份只保存在你的 iCloud 云盘中，不会发送给开发者；使用前需在系统设置中开启 iCloud 云盘。")
++                Text("点「选择文件夹」可任选 iPhone「文件」里的文件夹（我的 iPhone、iCloud 云盘或第三方云盘），备份会镜像到该文件夹下的「69-X备份/Backups」，不会动文件夹里的其他文件。不选则默认 iCloud 云盘。卸载本工具或更换签名后，重新选同一个文件夹即可恢复。")
              }
  
              Section {
+@@ -85,6 +106,7 @@ struct BackupView: View {
+                 }
+                 .disabled(busy || status.localFiles == 0)
+                 Button {
++                    importerIsFolder = false
+                     showImporter = true
+                 } label: {
+                     Label("导入备份包", systemImage: "square.and.arrow.down")
+@@ -128,11 +150,15 @@ struct BackupView: View {
+         .sheet(isPresented: $showShare) {
+             ShareSheet(items: shareItems)
+         }
+-        .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
++        .fileImporter(isPresented: $showImporter, allowedContentTypes: importerIsFolder ? [.folder] : [.data], allowsMultipleSelection: false) { result in
+             switch result {
+             case .success(let urls):
+                 guard let url = urls.first else { return }
+-                importArchive(from: url)
++                if importerIsFolder {
++                    chooseFolder(url)
++                } else {
++                    importArchive(from: url)
++                }
+             case .failure(let err):
+                 resultOK = false
+                 resultText = "选择文件失败：\(err.localizedDescription)"
+@@ -191,6 +217,22 @@ struct BackupView: View {
+         }
+     }
+ 
++    private func chooseFolder(_ url: URL) {
++        guard !busy else { return }
++        busy = true
++        DispatchQueue.global(qos: .userInitiated).async {
++            let r = BackupStore.setChosenFolder(url)
++            DispatchQueue.main.async {
++                busy = false
++                resultOK = r.ok
++                resultText = r.message
++                folderName = BackupStore.chosenFolderName
++                mirrorEnabled = true
++                reloadStatus()
++            }
++        }
++    }
++
+     private func importArchive(from url: URL) {
+         guard !busy else { return }
+         busy = true
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
 index 0ce0a53..ce43b88 100644
 --- a/Sources/Swift/Diagnostics.swift
