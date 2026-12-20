@@ -15721,7 +15721,7 @@ index 20aa562..9c708a4 100644
  
  @end
 diff --git a/Sources/ObjC/ZBTikTokStore.m b/Sources/ObjC/ZBTikTokStore.m
-index 459e6c9..cc1e351 100644
+index 459e6c9..a60575a 100644
 --- a/Sources/ObjC/ZBTikTokStore.m
 +++ b/Sources/ObjC/ZBTikTokStore.m
 @@ -2,8 +2,8 @@
@@ -15942,7 +15942,7 @@ index 459e6c9..cc1e351 100644
 +    NSData *plist = [self plistDataFromBlock:data];
 +    if (!plist) return nil;
 +    id obj = nil;
-+    @try { obj = [NSKeyedUnarchiver unarchiveTopLevelObjectWithData:plist]; } @catch (__unused NSException *e) {}
++    @try { obj = [NSKeyedUnarchiver unarchivedObjectOfClasses:[NSSet setWithObjects:NSDictionary.class, NSArray.class, NSString.class, NSNumber.class, NSData.class, NSDate.class, NSNull.class, nil] fromData:plist error:nil]; } @catch (__unused NSException *e) {}
 +    return [obj isKindOfClass:NSDictionary.class] ? obj : nil;
 +}
 +
