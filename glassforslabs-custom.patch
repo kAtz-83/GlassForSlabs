@@ -15659,7 +15659,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..91d563c 100644
+index 356e159..b922ffa 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -23,10 +23,11 @@ struct ShareSheet: UIViewControllerRepresentable {
@@ -15803,19 +15803,38 @@ index 356e159..91d563c 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -263,11 +188,6 @@ struct AboutView: View {
+@@ -249,30 +174,6 @@ struct AboutView: View {
+                 }
+             }
  
-             Section {
-                 ExportLogRow()
+-            Section {
+-                NavigationLink {
+-                    BackupView()
+-                } label: {
+-                    Label("备份与恢复", systemImage: "externaldrive.badge.icloud")
+-                }
+-            } header: {
+-                Text("备份")
+-            } footer: {
+-                Text("备份默认保存在本机 Documents/Backups；可开启 iCloud 云盘镜像或导出备份包，避免卸载工具或更换签名后丢失。")
+-            }
+-
+-            Section {
+-                ExportLogRow()
 -                NavigationLink {
 -                    SourcesView()
 -                } label: {
 -                    Label("来源与致谢", systemImage: "info.circle")
 -                }
-             } header: {
-                 Text("诊断")
-             } footer: {
-@@ -280,17 +200,6 @@ struct AboutView: View {
+-            } header: {
+-                Text("诊断")
+-            } footer: {
+-                Text("导出内容包含设备与系统信息、沙盒链路、本次各应用操作结果与日志、历史失败记录、调试日志和备份清单，可直接发给开发者定位问题。")
+-            }
+         }
+         .listStyle(.insetGrouped)
+         .scrollEdgeEffectStyle(.soft, for: .vertical)
+@@ -280,17 +181,6 @@ struct AboutView: View {
          .task {
              refreshStatus()
          }
@@ -15833,7 +15852,7 @@ index 356e159..91d563c 100644
      }
  
      // MARK: 状态刷新
-@@ -510,7 +419,7 @@ struct InstallGuideView: View {
+@@ -510,7 +400,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -15842,6 +15861,40 @@ index 356e159..91d563c 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
+@@ -541,3 +431,33 @@ struct InstallGuideView: View {
+         .padding(.vertical, 2)
+     }
+ }
++
++// MARK: - 备份页
++
++struct BackupTabView: View {
++    var body: some View {
++        List {
++            Section {
++                NavigationLink {
++                    BackupView()
++                } label: {
++                    Label("备份与恢复", systemImage: "externaldrive.badge.icloud")
++                }
++            } header: {
++                Text("备份")
++            } footer: {
++                Text("备份默认保存在本机 Documents/Backups；可开启 iCloud 云盘镜像或导出备份包，避免卸载工具或更换签名后丢失。")
++            }
++
++            Section {
++                ExportLogRow()
++            } header: {
++                Text("诊断")
++            } footer: {
++                Text("导出内容包含设备与系统信息、沙盒链路、本次各应用操作结果与日志、历史失败记录、调试日志和备份清单，可直接发给开发者定位问题。")
++            }
++        }
++        .listStyle(.insetGrouped)
++        .navigationTitle("备份")
++    }
++}
 diff --git a/Sources/Swift/BackupStore.swift b/Sources/Swift/BackupStore.swift
 index 54d8eb5..f99c13a 100644
 --- a/Sources/Swift/BackupStore.swift
@@ -16080,7 +16133,7 @@ index 30fcc29..fb16e7d 100644
                      state.run(module, action: .inspect, option: option)
                  } label: {
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..9f12226 100644
+index 7bd226e..0afd42b 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -16104,7 +16157,7 @@ index 7bd226e..9f12226 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,124 @@ struct ModuleIcon: View {
+@@ -31,136 +31,127 @@ struct ModuleIcon: View {
      }
  }
  
@@ -16287,9 +16340,6 @@ index 7bd226e..9f12226 100644
              }
 -            .navigationDestination(for: AppModule.self) { module in
 -                ModuleDetailView(module: module)
--            }
--            .navigationDestination(isPresented: $showAbout) {
--                AboutView()
 +            .padding(.horizontal, 18)
 +            .padding(.bottom, 24)
 +        }
@@ -16306,9 +16356,8 @@ index 7bd226e..9f12226 100644
 +                    performToggle(xhs, on: true)
 +                }
              }
--            .fullScreenCover(isPresented: $state.showStartupNotice) {
--                StartupNoticeView()
--                    .interactiveDismissDisabled()
+-            .navigationDestination(isPresented: $showAbout) {
+-                AboutView()
 +        } message: {
 +            Text("请确认：已从后台彻底划掉小红书，并已打开飞行模式或关闭 Wi‑Fi 与蜂窝数据。写入后请保持断网打开小红书，确认玻璃效果出现后再恢复网络。")
 +        }
@@ -16319,10 +16368,16 @@ index 7bd226e..9f12226 100644
 +            Tab("开关", systemImage: "switch.2", value: 0) {
 +                NavigationStack(path: $path) { home }
              }
+-            .fullScreenCover(isPresented: $state.showStartupNotice) {
+-                StartupNoticeView()
+-                    .interactiveDismissDisabled()
++            Tab("备份", systemImage: "externaldrive.badge.icloud", value: 1) {
++                NavigationStack { BackupTabView() }
+             }
 -            .sheet(isPresented: $state.showWhatsNew) {
 -                WhatsNewView()
 -                    .interactiveDismissDisabled()
-+            Tab("关于", systemImage: "info.circle", value: 1) {
++            Tab("关于", systemImage: "info.circle", value: 2) {
 +                NavigationStack { AboutView() }
              }
          }
@@ -16341,7 +16396,7 @@ index 7bd226e..9f12226 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +158,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +161,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
