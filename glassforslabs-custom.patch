@@ -15721,7 +15721,7 @@ index 20aa562..9c708a4 100644
  
  @end
 diff --git a/Sources/ObjC/ZBTikTokStore.m b/Sources/ObjC/ZBTikTokStore.m
-index 459e6c9..a60575a 100644
+index 459e6c9..6871d60 100644
 --- a/Sources/ObjC/ZBTikTokStore.m
 +++ b/Sources/ObjC/ZBTikTokStore.m
 @@ -2,8 +2,8 @@
@@ -15735,16 +15735,18 @@ index 459e6c9..a60575a 100644
  //
  
  #import "ZBStores.h"
-@@ -17,6 +17,53 @@ static NSString *const kTTABDomain = @"com.aweme.AWEStorage.foundation";
+@@ -17,6 +17,55 @@ static NSString *const kTTABDomain = @"com.aweme.AWEStorage.foundation";
  static NSString *const kTTRowKeyPersist = @"com.aweme.abtestManager.persistDataKey";
  static NSString *const kTTRowKeySettings = @"aweme.snssdk.com.v1.settings";
  static NSString *const kTTRowKeyLibraGroup = @"com.aweme.TTKLibraCommonManager.groupData";
 +static NSString *const kTTRowKeyLaunching = @"com.aweme.abtestManager.persistDataKey.launcing";
 +
 +// zstd 符号由系统库提供（参考实现只链接 -lz -lsqlite3 即可解析），手动声明免头文件依赖。
-+extern unsigned long long ZSTD_getFrameContentSize(const void *src, size_t srcSize);
-+extern size_t ZSTD_decompress(void *dst, size_t dstCapacity, const void *src, size_t srcSize);
-+extern unsigned ZSTD_isError(size_t code);
++// zstd 符号运行时从系统库加载（SDK 里没有可直接链接的 libzstd）。
++#import <dlfcn.h>
++typedef unsigned long long (*TTZstdFrameSizeFn)(const void *, size_t);
++typedef size_t (*TTZstdDecompressFn)(void *, size_t, const void *, size_t);
++typedef unsigned (*TTZstdIsErrorFn)(size_t);
 +
 +/// 4 行 AB 数据：rowKey + 原始备份文件名。
 +static NSArray<NSArray<NSString *> *> *TTRowJobs(void) {
@@ -15789,7 +15791,7 @@ index 459e6c9..a60575a 100644
  static NSString *const kTTLibraChunkRel = @"Documents/infra-filestorage/ab_chunk/regular/com.aweme.TTKLibraCommonManager.groupData.chunk";
  static NSString *const kTTLibraMetaRel = @"Documents/infra-filestorage/ab_chunk/regular/__metadata";
  #define TT_SQLITE_TRANSIENT ((sqlite3_destructor_type)-1)
-@@ -246,7 +293,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -246,7 +295,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
  }
  
  + (ZBResult *)inspectWithLog:(NSMutableString *)log {
@@ -15798,7 +15800,7 @@ index 459e6c9..a60575a 100644
      ZBBackend *be = [ZBBackend shared];
      NSString *container = [be containerForBundle:kTTBundle log:log];
      if (!container) {
-@@ -267,8 +314,8 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -267,8 +316,8 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
          if (summary.length < 300) [summary appendFormat:@"%@(%@) ", it[@"rel"], it[@"kind"]];
      }
      NSString *msg = items.count
@@ -15809,7 +15811,7 @@ index 459e6c9..a60575a 100644
      return ZBRes(YES, msg, log, @{@"enabled": @(enabled), @"container": container, @"matches": @(items.count)});
  }
  
-@@ -277,7 +324,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -277,7 +326,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
  }
  
  + (BOOL)hasABMarkers {
@@ -15818,7 +15820,7 @@ index 459e6c9..a60575a 100644
                         @"libra_groupData.chunk.orig", @"libra_metadata.orig"];
      for (NSString *n in names) {
          if (ZBFileExists([ZBBackupDir(kTTBackupName) stringByAppendingPathComponent:n])) return YES;
-@@ -286,7 +333,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -286,7 +335,7 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
  }
  
  /// 把一段数据写回 TikTok 的 AWEStorage 统一存储（UnifyStorage.sqlite 的 UNIFYTABLE 行）。
@@ -15827,7 +15829,7 @@ index 459e6c9..a60575a 100644
  + (BOOL)writeBlob:(NSData *)blob rowKey:(NSString *)rowKey backupName:(NSString *)backupName
          container:(NSString *)container log:(NSMutableString *)log errorOut:(NSString **)errOut {
      if (!blob.length) { if (errOut) *errOut = @"待写入数据为空"; return NO; }
-@@ -402,11 +449,15 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -402,11 +451,15 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
      BOOL hasAny = (manifest.count > 0);
      NSUInteger failCount = 0, restoredCount = 0;
  
@@ -15843,7 +15845,7 @@ index 459e6c9..a60575a 100644
      ];
      for (NSArray *job in rowJobs) {
          NSString *key = job[1], *bkName = job[0];
-@@ -482,4 +533,227 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -482,4 +535,239 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
      return ZBRes(YES, @"已恢复 TikTok 原始配置，请完全退出 TikTok 后重新打开", log, @{@"enabled": @NO, @"restored": @(restoredCount)});
  }
  
@@ -15924,11 +15926,23 @@ index 459e6c9..a60575a 100644
 ++ (NSData *)decompressTTZip:(NSData *)data {
 +    if (data.length <= 8) return nil;
 +    NSData *frame = [data subdataWithRange:NSMakeRange(6, data.length - 6)];
-+    unsigned long long size = ZSTD_getFrameContentSize(frame.bytes, frame.length);
++    static TTZstdFrameSizeFn frameSizeFn; static TTZstdDecompressFn decompressFn; static TTZstdIsErrorFn isErrorFn;
++    static dispatch_once_t once;
++    dispatch_once(&once, ^{
++        void *h = dlopen("/usr/lib/libzstd.1.dylib", RTLD_LAZY);
++        if (!h) h = dlopen("/usr/lib/libcompression.dylib", RTLD_LAZY);
++        if (h) {
++            frameSizeFn = (TTZstdFrameSizeFn)dlsym(h, "ZSTD_getFrameContentSize");
++            decompressFn = (TTZstdDecompressFn)dlsym(h, "ZSTD_decompress");
++            isErrorFn = (TTZstdIsErrorFn)dlsym(h, "ZSTD_isError");
++        }
++    });
++    if (!frameSizeFn || !decompressFn || !isErrorFn) return nil;
++    unsigned long long size = frameSizeFn(frame.bytes, frame.length);
 +    if (size <= 16 || size >= 128ULL * 1024 * 1024) return nil;
 +    NSMutableData *out = [NSMutableData dataWithLength:(NSUInteger)size];
-+    size_t result = ZSTD_decompress(out.mutableBytes, out.length, frame.bytes, frame.length);
-+    if (result != (size_t)size || ZSTD_isError(result)) return nil;
++    size_t result = decompressFn(out.mutableBytes, out.length, frame.bytes, frame.length);
++    if (result != (size_t)size || isErrorFn(result)) return nil;
 +    return out;
 +}
 +
