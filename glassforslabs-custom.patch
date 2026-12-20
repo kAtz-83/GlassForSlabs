@@ -15706,7 +15706,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..a5d6b3d 100644
+index 356e159..070982e 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,6 @@
@@ -15716,7 +15716,32 @@ index 356e159..a5d6b3d 100644
  
  // MARK: - 分享面板
  
-@@ -23,10 +24,11 @@ struct ShareSheet: UIViewControllerRepresentable {
+@@ -18,15 +19,36 @@ struct ShareSheet: UIViewControllerRepresentable {
+     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+ }
+ 
++/// 文件夹选择器（fileImporter 在部分系统上点「打开」无反应，改用原生文档选择器）。
++struct FolderPicker: UIViewControllerRepresentable {
++    var onPick: (URL) -> Void
++    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
++        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false)
++        picker.delegate = context.coordinator
++        picker.allowsMultipleSelection = false
++        return picker
++    }
++    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
++    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
++    final class Coordinator: NSObject, UIDocumentPickerDelegate {
++        let onPick: (URL) -> Void
++        init(onPick: @escaping (URL) -> Void) { self.onPick = onPick }
++        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
++            if let url = urls.first { onPick(url) }
++        }
++    }
++}
++
+ // MARK: - 应用图标
+ 
  /// 应用图标卡片（与来源与致谢页原先同款：圆角描边，资源缺失时回退 SF Symbol）。
  struct AppLogoMark: View {
      var size: CGFloat = 60
@@ -15729,7 +15754,7 @@ index 356e159..a5d6b3d 100644
                 let logo = UIImage(contentsOfFile: path) {
                  Image(uiImage: logo).resizable().scaledToFit()
              } else {
-@@ -34,8 +36,9 @@ struct AppLogoMark: View {
+@@ -34,8 +56,9 @@ struct AppLogoMark: View {
              }
          }
          .frame(width: size, height: size)
@@ -15740,7 +15765,7 @@ index 356e159..a5d6b3d 100644
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,20 +92,15 @@ struct CoolapkIconView: View {
+@@ -89,20 +112,15 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
@@ -15763,7 +15788,7 @@ index 356e159..a5d6b3d 100644
  
      var body: some View {
          List {
-@@ -110,51 +108,15 @@ struct AboutView: View {
+@@ -110,51 +128,15 @@ struct AboutView: View {
                  HStack(spacing: 14) {
                      AppLogoMark(size: 60)
                      VStack(alignment: .leading, spacing: 4) {
@@ -15818,7 +15843,7 @@ index 356e159..a5d6b3d 100644
              }
  
              Section {
-@@ -177,40 +139,6 @@ struct AboutView: View {
+@@ -177,40 +159,6 @@ struct AboutView: View {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
  
@@ -15859,7 +15884,7 @@ index 356e159..a5d6b3d 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -231,6 +159,23 @@ struct AboutView: View {
+@@ -231,6 +179,23 @@ struct AboutView: View {
                              .foregroundStyle(probing ? Color.secondary : (statusOK ? Color.primary : Color.orange))
                      }
                  }
@@ -15883,7 +15908,7 @@ index 356e159..a5d6b3d 100644
                  NavigationLink {
                      SandboxTokenView()
                  } label: {
-@@ -249,48 +194,26 @@ struct AboutView: View {
+@@ -249,48 +214,26 @@ struct AboutView: View {
                  }
              }
  
@@ -15915,8 +15940,8 @@ index 356e159..a5d6b3d 100644
          .listStyle(.insetGrouped)
          .scrollEdgeEffectStyle(.soft, for: .vertical)
          .navigationTitle("关于")
-+        .fileImporter(isPresented: $showCarrierPicker, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
-+            if case .success(let urls) = result, let url = urls.first {
++        .sheet(isPresented: $showCarrierPicker) {
++            FolderPicker { url in
 +                let scoped = url.startAccessingSecurityScopedResource()
 +                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
 +                if let data = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) {
@@ -15945,7 +15970,7 @@ index 356e159..a5d6b3d 100644
      }
  
      // MARK: 状态刷新
-@@ -510,7 +433,7 @@ struct InstallGuideView: View {
+@@ -510,7 +453,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -15954,7 +15979,7 @@ index 356e159..a5d6b3d 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +464,33 @@ struct InstallGuideView: View {
+@@ -541,3 +484,33 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -16157,14 +16182,14 @@ index 54d8eb5..18e4268 100644
          }
          return failed == 0
 diff --git a/Sources/Swift/BackupView.swift b/Sources/Swift/BackupView.swift
-index 9807d12..b767953 100644
+index 9807d12..41e3dc9 100644
 --- a/Sources/Swift/BackupView.swift
 +++ b/Sources/Swift/BackupView.swift
 @@ -11,6 +11,8 @@ struct BackupView: View {
      @State private var shareItems: [Any] = []
      @State private var showShare = false
      @State private var showImporter = false
-+    @State private var importerIsFolder = false
++    @State private var showFolderPicker = false
 +    @State private var folderName = BackupStore.chosenFolderName
      @State private var probed = false
  
@@ -16187,15 +16212,14 @@ index 9807d12..b767953 100644
                      .disabled(busy)
                      .onChange(of: mirrorEnabled) { _, on in
                          if on {
-@@ -47,7 +49,26 @@ struct BackupView: View {
+@@ -47,7 +49,25 @@ struct BackupView: View {
                              .foregroundStyle(status.cloudReady ? Color.primary : Color.secondary)
                      }
                  }
 -                LabeledContent("云端位置", value: "iCloud 云盘 / 直板也要玻璃备份")
 +                LabeledContent("备份位置", value: folderName.isEmpty ? "iCloud 云盘 / 69-X备份" : "\(folderName) / 69-X备份")
 +                Button {
-+                    importerIsFolder = true
-+                    showImporter = true
++                    showFolderPicker = true
 +                } label: {
 +                    Label("选择文件夹", systemImage: "folder")
 +                }
@@ -16215,7 +16239,7 @@ index 9807d12..b767953 100644
                  if status.cloudReady || !status.lastSync.isEmpty {
                      LabeledContent("云端备份", value: "\(status.cloudFiles) 个")
                      if !status.lastSync.isEmpty {
-@@ -68,13 +89,13 @@ struct BackupView: View {
+@@ -68,13 +88,13 @@ struct BackupView: View {
                  Button {
                      runAsync { BackupStore.restoreMissingFromCloud() }
                  } label: {
@@ -16232,33 +16256,17 @@ index 9807d12..b767953 100644
              }
  
              Section {
-@@ -85,6 +106,7 @@ struct BackupView: View {
-                 }
-                 .disabled(busy || status.localFiles == 0)
-                 Button {
-+                    importerIsFolder = false
-                     showImporter = true
-                 } label: {
-                     Label("导入备份包", systemImage: "square.and.arrow.down")
-@@ -128,11 +150,15 @@ struct BackupView: View {
+@@ -128,6 +148,9 @@ struct BackupView: View {
          .sheet(isPresented: $showShare) {
              ShareSheet(items: shareItems)
          }
--        .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
-+        .fileImporter(isPresented: $showImporter, allowedContentTypes: importerIsFolder ? [.folder] : [.data], allowsMultipleSelection: false) { result in
++        .sheet(isPresented: $showFolderPicker) {
++            FolderPicker { url in chooseFolder(url) }
++        }
+         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
              switch result {
              case .success(let urls):
-                 guard let url = urls.first else { return }
--                importArchive(from: url)
-+                if importerIsFolder {
-+                    chooseFolder(url)
-+                } else {
-+                    importArchive(from: url)
-+                }
-             case .failure(let err):
-                 resultOK = false
-                 resultText = "选择文件失败：\(err.localizedDescription)"
-@@ -191,6 +217,22 @@ struct BackupView: View {
+@@ -191,6 +214,22 @@ struct BackupView: View {
          }
      }
  
