@@ -44397,7 +44397,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..59d3f75 100644
+index 7bd226e..5b2b77f 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -44421,7 +44421,7 @@ index 7bd226e..59d3f75 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,188 @@ struct ModuleIcon: View {
+@@ -31,136 +31,194 @@ struct ModuleIcon: View {
      }
  }
  
@@ -44432,7 +44432,12 @@ index 7bd226e..59d3f75 100644
 -    @State private var showAbout = false
 -    @State private var selecting = false
 -    @State private var selectedIDs: Set<String> = []
--
++    @State private var tab = 0
++    @State private var path: [AppModule] = []
++    @State private var overrides: [String: Bool] = [:]
++    @State private var pendingXHS = false
++    @State private var connected: Bool? = nil
+ 
 -    private func moduleRow(_ module: AppModule) -> some View {
 -        HStack(spacing: 14) {
 -            ModuleIcon(module: module, size: 40)
@@ -44447,13 +44452,6 @@ index 7bd226e..59d3f75 100644
 -            }
 -        }
 -        .padding(.vertical, 3)
-+    @State private var tab = 0
-+    @State private var path: [AppModule] = []
-+    @State private var overrides: [String: Bool] = [:]
-+    @State private var pendingXHS = false
-+    @State private var connected: Bool? = nil
-+    @State private var pulse = false
-+
 +    private func isOn(_ module: AppModule) -> Bool {
 +        return overrides[module.id] ?? state.enabledStates[module.id]
 +            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
@@ -44543,7 +44541,7 @@ index 7bd226e..59d3f75 100644
 +                .overlay {
 +                    RoundedRectangle(cornerRadius: 20, style: .continuous)
 +                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
-+                }
+                 }
 +        }
 +    }
 +
@@ -44554,14 +44552,19 @@ index 7bd226e..59d3f75 100644
 +            Circle()
 +                .fill(color)
 +                .frame(width: 8, height: 8)
-+                .opacity(pulse ? 0.25 : 1)
-+                .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulse)
++                .phaseAnimator([1.0, 0.25]) { content, phase in
++                    content.opacity(phase)
++                } animation: { _ in
++                    .easeInOut(duration: 0.8)
++                }
++                .frame(width: 10, height: 10)
 +            Text(connected == nil ? "检测中…" : (ok ? "已连接" : "未连接"))
 +                .font(.system(size: 13, weight: .medium))
 +                .foregroundStyle(color)
++                .frame(width: 52, alignment: .leading)
 +        }
++        .frame(width: 92, height: 20)
 +        .frame(maxWidth: .infinity)
-+        .onAppear { pulse = true }
 +    }
 +
 +    private func refreshConnection() {
@@ -44573,18 +44576,14 @@ index 7bd226e..59d3f75 100644
 +    }
 +
 +    private func moduleCard(_ module: AppModule) -> some View {
-+        HStack(spacing: 8) {
-+            NavigationLink(value: module) {
-+                HStack(spacing: 8) {
-+                    ModuleIcon(module: module, size: 40)
-+                    Text(module.title)
-+                        .font(.system(size: 15, weight: .semibold))
-+                        .lineLimit(1)
-+                        .minimumScaleFactor(0.8)
-+                        .foregroundStyle(.primary)
-+                    Spacer(minLength: 0)
-                 }
-+                .contentShape(Rectangle())
++        VStack(alignment: .leading, spacing: 12) {
++            HStack(alignment: .center) {
++                ModuleIcon(module: module, size: 52)
++                Spacer(minLength: 0)
++                Toggle("", isOn: toggleBinding(module))
++                    .labelsHidden()
++                    .tint(.orange)
++                    .disabled(state.isRunning(module))
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
@@ -44612,15 +44611,21 @@ index 7bd226e..59d3f75 100644
 -                            Label("批量操作", systemImage: "checkmark.circle")
 -                                .labelStyle(.iconOnly)
 -                        }
-+            .buttonStyle(.plain)
-+            Toggle("", isOn: toggleBinding(module))
-+                .labelsHidden()
-+                .tint(.orange)
-+                .disabled(state.isRunning(module))
++            Text(module.title)
++                .font(.system(size: 18, weight: .bold))
++                .lineLimit(1)
++                .foregroundStyle(.primary)
++                .frame(maxWidth: .infinity, alignment: .leading)
 +        }
-+        .padding(.horizontal, 12)
-+        .padding(.vertical, 12)
++        .padding(16)
++        .frame(maxWidth: .infinity, minHeight: 122, alignment: .topLeading)
 +        .background { glassCardBackground() }
++        .overlay {
++            NavigationLink(value: module) { Color.clear }
++                .buttonStyle(.plain)
++                .padding(.trailing, 72)
++                .padding(.bottom, 8)
++        }
 +    }
 +
 +    private var home: some View {
@@ -44663,7 +44668,7 @@ index 7bd226e..59d3f75 100644
 -            .navigationDestination(for: AppModule.self) { module in
 -                ModuleDetailView(module: module)
 +            .padding(.horizontal, 18)
-+            .padding(.bottom, 24)
++            .padding(.bottom, 96)
 +        }
 +        .scrollEdgeEffectStyle(.soft, for: .vertical)
 +        .navigationBarHidden(true)
@@ -44694,7 +44699,7 @@ index 7bd226e..59d3f75 100644
 -            .fullScreenCover(isPresented: $state.showStartupNotice) {
 -                StartupNoticeView()
 -                    .interactiveDismissDisabled()
-+            Tab("备份", systemImage: "externaldrive.badge.icloud", value: 1) {
++            Tab("备份", systemImage: "externaldrive", value: 1) {
 +                NavigationStack { BackupTabView() }
              }
 -            .sheet(isPresented: $state.showWhatsNew) {
@@ -44720,7 +44725,7 @@ index 7bd226e..59d3f75 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +222,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +228,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
