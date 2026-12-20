@@ -54328,7 +54328,7 @@ index 3009b73..0d85b65 100644
      ]
  }
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
-index c6bf043..d39cbd0 100644
+index c6bf043..3d4ae63 100644
 --- a/Sources/Swift/Models.swift
 +++ b/Sources/Swift/Models.swift
 @@ -72,6 +72,20 @@ struct AppModule: Identifiable, Hashable {
@@ -54398,7 +54398,7 @@ index c6bf043..d39cbd0 100644
 -    /// 当前界面启用的模块：哔哩哔哩（国内版）、bilibili（国际版）、大众点评、微信、企业微信、QQ、小红书、淘宝、TikTok、微博、京东，以及按 X 12.52 反汇编结果适配的 X。
 -    static let all: [AppModule] = allModules
 +    /// 定制版：界面只保留微信、微信2、企业微信、X、小红书、TikTok、QQ、闲鱼八个模块。
-+    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "tiktok", "bili", "biliIntl", "jd", "weibo"].compactMap { id in
++    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "tiktok", "bili", "biliIntl", "jd", "weibo", "taobao"].compactMap { id in
 +        allModules.first { $0.id == id }
 +    }
  }
@@ -54491,7 +54491,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..e68b9a9 100644
+index 7bd226e..6136d98 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -54515,7 +54515,7 @@ index 7bd226e..e68b9a9 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,263 @@ struct ModuleIcon: View {
+@@ -31,136 +31,258 @@ struct ModuleIcon: View {
      }
  }
  
@@ -54545,7 +54545,7 @@ index 7bd226e..e68b9a9 100644
 +    var body: some View {
 +        ZStack {
 +            glassBase
-+            // 发光光晕+字同侧：开启绿光+「开」在左，关闭橙光+「关」在右，点按时一起滑过去
++            // 发光光晕（无字）：开启绿光在右，关闭橙光在左，点按时带弹簧滑过去
 +            Ellipse()
 +                .fill(RadialGradient(colors: isOn
 +                                        ? [.green, Color.green.opacity(0.55), .clear]
@@ -54553,19 +54553,14 @@ index 7bd226e..e68b9a9 100644
 +                                     center: .center,
 +                                     startRadius: 2,
 +                                     endRadius: 24))
-+                .frame(width: 46, height: 28)
++                .frame(width: 40, height: 26)
 +                .blur(radius: 7)
-+                .offset(x: isOn ? -17 : 17)
-+                .scaleEffect(pressed ? 1.25 : 1)
-+            Text(isOn ? "开" : "关")
-+                .font(.system(size: 15, weight: .bold))
-+                .foregroundStyle(.white)
-+                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
-+                .offset(x: isOn ? -17 : 17)
++                .offset(x: isOn ? 15 : -15)
++                .scaleEffect(pressed ? 1.3 : 1)
 +        }
-+        .frame(width: 72, height: 32)
++        .frame(width: 64, height: 30)
 +        .clipShape(Capsule(style: .continuous))
-+        .scaleEffect(pressed ? 1.12 : 1)
++        .scaleEffect(pressed ? 1.15 : 1)
 +        .animation(.spring(response: 0.32, dampingFraction: 0.55), value: pressed)
 +        .animation(.spring(response: 0.45, dampingFraction: 0.72), value: isOn)
 +        .contentShape(Capsule(style: .continuous))
@@ -54742,7 +54737,7 @@ index 7bd226e..e68b9a9 100644
 +            HStack(alignment: .center, spacing: 10) {
 +                ModuleIcon(module: module, size: 40)
 +                Spacer(minLength: 0)
-+                Color.clear.frame(width: 72, height: 32)
++                Color.clear.frame(width: 64, height: 30)
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
@@ -54888,7 +54883,7 @@ index 7bd226e..e68b9a9 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +297,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +292,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -54968,7 +54963,7 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..ced9a76 100755
+index b6fd1cb..b355b49 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -54994,7 +54989,7 @@ index b6fd1cb..ced9a76 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -48,21 +51,47 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,28 +51,56 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
@@ -55044,3 +55039,14 @@ index b6fd1cb..ced9a76 100755
    --target-device iphone --minimum-deployment-target 26.0 --app-icon AppIcon \
    --output-partial-info-plist "$BUILD/IconInfo.plist"
  test -s "$APP/Assets.car"
+ /usr/libexec/PlistBuddy -c "Delete :CFBundleIcons" "$APP/Info.plist"
+ /usr/libexec/PlistBuddy -c "Merge '$BUILD/IconInfo.plist'" "$APP/Info.plist"
+-cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180.png "$APP/AppIcon60x60@3x.png"
+-cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png "$APP/AppIcon1024.png"
++# 松散 AppIcon png 用深色版：全能签等重签工具可能拿它覆盖桌面图标，浅色版会让深色样式也显示浅色
++cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120-dark.png "$APP/AppIcon60x60@2x.png"
++cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180-dark.png "$APP/AppIcon60x60@3x.png"
++cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png "$APP/AppIcon1024.png"
+ cp Resources/XHS-activation-profile.json "$APP/XHS-activation-profile.json"
+ cp Resources/XHS-phone-profile.json "$APP/XHS-phone-profile.json"
+ cp Resources/AnimationManifest.json "$APP/AnimationManifest.json"
