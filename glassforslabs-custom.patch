@@ -57643,7 +57643,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..7dcea93 100644
+index 7bd226e..bb1e87a 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -57672,7 +57672,7 @@ index 7bd226e..7dcea93 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,294 @@ struct ModuleIcon: View {
+@@ -31,136 +32,297 @@ struct ModuleIcon: View {
      }
  }
  
@@ -57784,12 +57784,9 @@ index 7bd226e..7dcea93 100644
 +    private func tabIcon(_ name: String) -> some View {
 +        Group {
 +            if let path = Bundle.main.path(forResource: "TabIcon_\(name)", ofType: "png"),
-+               let ui = UIImage(contentsOfFile: path) {
-+                Image(uiImage: ui)
++               let raw = UIImage(contentsOfFile: path) {
++                Image(uiImage: Self.sizedTabIcon(raw))
 +                    .renderingMode(.original)
-+                    .resizable()
-+                    .scaledToFit()
-+                    .frame(width: 32, height: 32)
 +            } else {
 +                Image(systemName: "circle")
              }
@@ -57802,9 +57799,11 @@ index 7bd226e..7dcea93 100644
 -        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
 -        guard !modules.isEmpty else { return }
 -        state.setToggleBatch(modules, on: on)
-+    private func isOn(_ module: AppModule) -> Bool {
-+        return overrides[module.id] ?? state.enabledStates[module.id]
-+            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
++    private static func sizedTabIcon(_ raw: UIImage) -> UIImage {
++        let size = CGSize(width: 34, height: 34)
++        let renderer = UIGraphicsImageRenderer(size: size)
++        return renderer.image { _ in raw.draw(in: CGRect(origin: .zero, size: size)) }
++            .withRenderingMode(.alwaysOriginal)
      }
  
 -    var body: some View {
@@ -57828,6 +57827,11 @@ index 7bd226e..7dcea93 100644
 -                        .foregroundStyle(.orange)
 -                        .fixedSize(horizontal: false, vertical: true)
 -                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
++    private func isOn(_ module: AppModule) -> Bool {
++        return overrides[module.id] ?? state.enabledStates[module.id]
++            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
++    }
++
 +    private func performToggle(_ module: AppModule, on: Bool) {
 +        overrides[module.id] = on
 +        state.setToggle(module, on: on, option: module.kind == .xhs && on ? 1 : 0) { ok in
@@ -58058,7 +58062,6 @@ index 7bd226e..7dcea93 100644
 +                Label { Text("关于") } icon: { tabIcon("about") }
              }
          }
-+        .tint(.primary)
 +        .padding(.bottom, 2)
 +        .ignoresSafeArea(.container, edges: .bottom)
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
@@ -58074,7 +58077,7 @@ index 7bd226e..7dcea93 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +329,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +332,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -58154,17 +58157,17 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/Sources/Swift/ZhiBanGlassApp.swift b/Sources/Swift/ZhiBanGlassApp.swift
-index 4e0087d..69376b0 100644
+index 4e0087d..6afaa29 100644
 --- a/Sources/Swift/ZhiBanGlassApp.swift
 +++ b/Sources/Swift/ZhiBanGlassApp.swift
-@@ -9,6 +9,33 @@ struct ZhiBanGlassApp: App {
+@@ -9,6 +9,30 @@ struct ZhiBanGlassApp: App {
          WindowGroup {
              RootView()
                  .environmentObject(state)
 +                .modifier(AppIconSyncModifier())
-+        }
-+    }
-+}
+         }
+     }
+ }
 +
 +// 桌面图标深浅自切换：系统 luminosity dark 变体真机不生效，
 +// 改为 App 按当前 colorScheme 用 setAlternateIconName 切对应图标。
@@ -58175,22 +58178,19 @@ index 4e0087d..69376b0 100644
 +
 +    func body(content: Content) -> some View {
 +        content
-+            .onAppear { sync(colorScheme) }
-+            .onChange(of: colorScheme) { _, newValue in sync(newValue) }
++            // 只在退到后台时切图标：前台切会弹系统弹窗，后台切不弹
 +            .onChange(of: scenePhase) { _, phase in
-+                if phase == .active { sync(colorScheme) }
++                if phase == .background { sync(colorScheme) }
 +            }
 +    }
 +
 +    private func sync(_ scheme: ColorScheme) {
 +        let target = scheme == .dark ? "AppIconDark" : "AppIconLight"
-+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-+            let app = UIApplication.shared
-+            guard app.supportsAlternateIcons, app.alternateIconName != target else { return }
-+            app.setAlternateIconName(target) { _ in }
-         }
-     }
- }
++        let app = UIApplication.shared
++        guard app.supportsAlternateIcons, app.alternateIconName != target else { return }
++        app.setAlternateIconName(target) { _ in }
++    }
++}
 diff --git a/scripts/build.sh b/scripts/build.sh
 index b6fd1cb..85c11cf 100755
 --- a/scripts/build.sh
