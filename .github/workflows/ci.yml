@@ -30,4 +30,4 @@ jobs:
           IPA=$(ls ../*.ipa | head -1)
           echo "IPA: $IPA"
           cp "$IPA" "GlassForSlabs-1.0-custom.ipa"
-          gh release create custom-v1.0-home6 "GlassForSlabs-1.0-custom.ipa" --title "GlassForSlabs 1.0 custom" --notes "Custom build" || gh release upload custom-v1.0-home6 "GlassForSlabs-1.0-custom.ipa" --clobber
+          gh release create custom-v1.0-home7 "GlassForSlabs-1.0-custom.ipa" --title "GlassForSlabs 1.0 custom" --notes "Custom build" || gh release upload custom-v1.0-home7 "GlassForSlabs-1.0-custom.ipa" --clobber
