@@ -43704,7 +43704,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..070982e 100644
+index 356e159..6a0d5b2 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,6 @@
@@ -43763,7 +43763,7 @@ index 356e159..070982e 100644
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,20 +112,15 @@ struct CoolapkIconView: View {
+@@ -89,7 +112,6 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
@@ -43771,9 +43771,7 @@ index 356e159..070982e 100644
      @State private var statusOK = false
      @State private var statusDetail = ""
      @State private var probing = true
-+    @State private var showCarrierPicker = false
-+    @State private var carrierName = UserDefaults.standard.string(forKey: "ZBCarrierFolderName") ?? ""
- 
+@@ -97,12 +119,6 @@ struct AboutView: View {
      private var appVersion: String { UpdateVersion.current() }
      private var appBuild: String { UpdateVersion.currentBuild() }
  
@@ -43786,7 +43784,7 @@ index 356e159..070982e 100644
  
      var body: some View {
          List {
-@@ -110,51 +128,15 @@ struct AboutView: View {
+@@ -110,51 +126,15 @@ struct AboutView: View {
                  HStack(spacing: 14) {
                      AppLogoMark(size: 60)
                      VStack(alignment: .leading, spacing: 4) {
@@ -43841,7 +43839,7 @@ index 356e159..070982e 100644
              }
  
              Section {
-@@ -177,40 +159,6 @@ struct AboutView: View {
+@@ -177,40 +157,6 @@ struct AboutView: View {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
  
@@ -43882,31 +43880,7 @@ index 356e159..070982e 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -231,6 +179,23 @@ struct AboutView: View {
-                             .foregroundStyle(probing ? Color.secondary : (statusOK ? Color.primary : Color.orange))
-                     }
-                 }
-+                LabeledContent("载体文件夹", value: carrierName.isEmpty ? "iCloud 云盘（默认）" : carrierName)
-+                Button {
-+                    showCarrierPicker = true
-+                } label: {
-+                    Label("选择载体文件夹", systemImage: "folder")
-+                }
-+                if !carrierName.isEmpty {
-+                    Button(role: .destructive) {
-+                        UserDefaults.standard.removeObject(forKey: "ZBCarrierFolderBookmark")
-+                        UserDefaults.standard.removeObject(forKey: "ZBCarrierFolderName")
-+                        carrierName = ""
-+                        ZBBackend.shared().resetGrantCache()
-+                        refreshStatus()
-+                    } label: {
-+                        Label("恢复默认 iCloud 云盘载体", systemImage: "icloud")
-+                    }
-+                }
-                 NavigationLink {
-                     SandboxTokenView()
-                 } label: {
-@@ -249,48 +214,26 @@ struct AboutView: View {
+@@ -249,30 +195,6 @@ struct AboutView: View {
                  }
              }
  
@@ -43937,20 +43911,7 @@ index 356e159..070982e 100644
          }
          .listStyle(.insetGrouped)
          .scrollEdgeEffectStyle(.soft, for: .vertical)
-         .navigationTitle("关于")
-+        .sheet(isPresented: $showCarrierPicker) {
-+            FolderPicker { url in
-+                let scoped = url.startAccessingSecurityScopedResource()
-+                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-+                if let data = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) {
-+                    UserDefaults.standard.set(data, forKey: "ZBCarrierFolderBookmark")
-+                    UserDefaults.standard.set(url.lastPathComponent, forKey: "ZBCarrierFolderName")
-+                    carrierName = url.lastPathComponent
-+                    ZBBackend.shared().resetGrantCache()
-+                    refreshStatus()
-+                }
-+            }
-+        }
+@@ -280,17 +202,6 @@ struct AboutView: View {
          .task {
              refreshStatus()
          }
@@ -43968,7 +43929,7 @@ index 356e159..070982e 100644
      }
  
      // MARK: 状态刷新
-@@ -510,7 +453,7 @@ struct InstallGuideView: View {
+@@ -510,7 +421,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -43977,7 +43938,7 @@ index 356e159..070982e 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +484,33 @@ struct InstallGuideView: View {
+@@ -541,3 +452,33 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -44180,19 +44141,18 @@ index 54d8eb5..18e4268 100644
          }
          return failed == 0
 diff --git a/Sources/Swift/BackupView.swift b/Sources/Swift/BackupView.swift
-index 9807d12..41e3dc9 100644
+index 9807d12..aef93da 100644
 --- a/Sources/Swift/BackupView.swift
 +++ b/Sources/Swift/BackupView.swift
-@@ -11,6 +11,8 @@ struct BackupView: View {
+@@ -11,6 +11,7 @@ struct BackupView: View {
      @State private var shareItems: [Any] = []
      @State private var showShare = false
      @State private var showImporter = false
-+    @State private var showFolderPicker = false
 +    @State private var folderName = BackupStore.chosenFolderName
      @State private var probed = false
  
      var body: some View {
-@@ -20,7 +22,7 @@ struct BackupView: View {
+@@ -20,7 +21,7 @@ struct BackupView: View {
                  Text("Documents/Backups")
                      .font(.footnote.monospaced())
                      .foregroundStyle(.secondary)
@@ -44201,7 +44161,7 @@ index 9807d12..41e3dc9 100644
                      .font(.footnote)
                      .foregroundStyle(.secondary)
              } header: {
-@@ -28,7 +30,7 @@ struct BackupView: View {
+@@ -28,7 +29,7 @@ struct BackupView: View {
              }
  
              Section {
@@ -44210,34 +44170,16 @@ index 9807d12..41e3dc9 100644
                      .disabled(busy)
                      .onChange(of: mirrorEnabled) { _, on in
                          if on {
-@@ -47,7 +49,25 @@ struct BackupView: View {
+@@ -47,7 +48,7 @@ struct BackupView: View {
                              .foregroundStyle(status.cloudReady ? Color.primary : Color.secondary)
                      }
                  }
 -                LabeledContent("云端位置", value: "iCloud 云盘 / 直板也要玻璃备份")
 +                LabeledContent("备份位置", value: folderName.isEmpty ? "iCloud 云盘 / 69-X备份" : "\(folderName) / 69-X备份")
-+                Button {
-+                    showFolderPicker = true
-+                } label: {
-+                    Label("选择文件夹", systemImage: "folder")
-+                }
-+                .disabled(busy)
-+                if !folderName.isEmpty {
-+                    Button(role: .destructive) {
-+                        BackupStore.clearChosenFolder()
-+                        folderName = ""
-+                        resultOK = true
-+                        resultText = "已恢复默认 iCloud 云盘位置"
-+                        reloadStatus()
-+                    } label: {
-+                        Label("恢复默认 iCloud 云盘", systemImage: "icloud")
-+                    }
-+                    .disabled(busy)
-+                }
                  if status.cloudReady || !status.lastSync.isEmpty {
                      LabeledContent("云端备份", value: "\(status.cloudFiles) 个")
                      if !status.lastSync.isEmpty {
-@@ -68,13 +88,13 @@ struct BackupView: View {
+@@ -68,13 +69,13 @@ struct BackupView: View {
                  Button {
                      runAsync { BackupStore.restoreMissingFromCloud() }
                  } label: {
@@ -44250,43 +44192,10 @@ index 9807d12..41e3dc9 100644
 +                Text("文件夹镜像")
              } footer: {
 -                Text("开启后会把本机 Documents/Backups 镜像到你自己 iCloud 云盘的「直板也要玻璃备份/Backups」。卸载本工具或更换签名后重新安装，首次连接云端时会自动把云端备份恢复到本机。备份只保存在你的 iCloud 云盘中，不会发送给开发者；使用前需在系统设置中开启 iCloud 云盘。")
-+                Text("点「选择文件夹」可任选 iPhone「文件」里的文件夹（我的 iPhone、iCloud 云盘或第三方云盘），备份会镜像到该文件夹下的「69-X备份/Backups」，不会动文件夹里的其他文件。不选则默认 iCloud 云盘。卸载本工具或更换签名后，重新选同一个文件夹即可恢复。")
++                Text("备份会镜像到 iCloud 云盘「69-X备份/Backups」，不会动云盘里的其他文件。")
              }
  
              Section {
-@@ -128,6 +148,9 @@ struct BackupView: View {
-         .sheet(isPresented: $showShare) {
-             ShareSheet(items: shareItems)
-         }
-+        .sheet(isPresented: $showFolderPicker) {
-+            FolderPicker { url in chooseFolder(url) }
-+        }
-         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
-             switch result {
-             case .success(let urls):
-@@ -191,6 +214,22 @@ struct BackupView: View {
-         }
-     }
- 
-+    private func chooseFolder(_ url: URL) {
-+        guard !busy else { return }
-+        busy = true
-+        DispatchQueue.global(qos: .userInitiated).async {
-+            let r = BackupStore.setChosenFolder(url)
-+            DispatchQueue.main.async {
-+                busy = false
-+                resultOK = r.ok
-+                resultText = r.message
-+                folderName = BackupStore.chosenFolderName
-+                mirrorEnabled = true
-+                reloadStatus()
-+            }
-+        }
-+    }
-+
-     private func importArchive(from url: URL) {
-         guard !busy else { return }
-         busy = true
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
 index 0ce0a53..ce43b88 100644
 --- a/Sources/Swift/Diagnostics.swift
@@ -44488,7 +44397,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..0afd42b 100644
+index 7bd226e..59d3f75 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -44512,7 +44421,7 @@ index 7bd226e..0afd42b 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,127 @@ struct ModuleIcon: View {
+@@ -31,136 +31,188 @@ struct ModuleIcon: View {
      }
  }
  
@@ -44523,11 +44432,7 @@ index 7bd226e..0afd42b 100644
 -    @State private var showAbout = false
 -    @State private var selecting = false
 -    @State private var selectedIDs: Set<String> = []
-+    @State private var tab = 0
-+    @State private var path: [AppModule] = []
-+    @State private var overrides: [String: Bool] = [:]
-+    @State private var pendingXHS = false
- 
+-
 -    private func moduleRow(_ module: AppModule) -> some View {
 -        HStack(spacing: 14) {
 -            ModuleIcon(module: module, size: 40)
@@ -44542,6 +44447,13 @@ index 7bd226e..0afd42b 100644
 -            }
 -        }
 -        .padding(.vertical, 3)
++    @State private var tab = 0
++    @State private var path: [AppModule] = []
++    @State private var overrides: [String: Bool] = [:]
++    @State private var pendingXHS = false
++    @State private var connected: Bool? = nil
++    @State private var pulse = false
++
 +    private func isOn(_ module: AppModule) -> Bool {
 +        return overrides[module.id] ?? state.enabledStates[module.id]
 +            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
@@ -44616,13 +44528,59 @@ index 7bd226e..0afd42b 100644
 +        )
 +    }
 +
++
++    private var enabledCount: Int {
++        AppModule.all.filter { isOn($0) }.count
++    }
++
++    @ViewBuilder
++    private func glassCardBackground() -> some View {
++        if #available(iOS 26.0, *) {
++            Color.clear.glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
++        } else {
++            RoundedRectangle(cornerRadius: 20, style: .continuous)
++                .fill(.ultraThinMaterial)
++                .overlay {
++                    RoundedRectangle(cornerRadius: 20, style: .continuous)
++                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
++                }
++        }
++    }
++
++    private var connectionRow: some View {
++        let ok = connected == true
++        let color: Color = connected == nil ? .secondary : (ok ? .green : .gray)
++        return HStack(spacing: 6) {
++            Circle()
++                .fill(color)
++                .frame(width: 8, height: 8)
++                .opacity(pulse ? 0.25 : 1)
++                .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulse)
++            Text(connected == nil ? "检测中…" : (ok ? "已连接" : "未连接"))
++                .font(.system(size: 13, weight: .medium))
++                .foregroundStyle(color)
++        }
++        .frame(maxWidth: .infinity)
++        .onAppear { pulse = true }
++    }
++
++    private func refreshConnection() {
++        DispatchQueue.global(qos: .userInitiated).async {
++            let info = ZBBackend.shared().probeSandboxStatus() as NSDictionary
++            let ok = (info["ok"] as? NSNumber)?.boolValue ?? false
++            DispatchQueue.main.async { connected = ok }
++        }
++    }
++
 +    private func moduleCard(_ module: AppModule) -> some View {
-+        HStack(spacing: 14) {
++        HStack(spacing: 8) {
 +            NavigationLink(value: module) {
-+                HStack(spacing: 14) {
-+                    ModuleIcon(module: module, size: 44)
++                HStack(spacing: 8) {
++                    ModuleIcon(module: module, size: 40)
 +                    Text(module.title)
-+                        .font(.system(size: 16, weight: .semibold))
++                        .font(.system(size: 15, weight: .semibold))
++                        .lineLimit(1)
++                        .minimumScaleFactor(0.8)
 +                        .foregroundStyle(.primary)
 +                    Spacer(minLength: 0)
                  }
@@ -44654,44 +44612,53 @@ index 7bd226e..0afd42b 100644
 -                            Label("批量操作", systemImage: "checkmark.circle")
 -                                .labelStyle(.iconOnly)
 -                        }
--                    }
++            .buttonStyle(.plain)
++            Toggle("", isOn: toggleBinding(module))
++                .labelsHidden()
++                .tint(.orange)
++                .disabled(state.isRunning(module))
++        }
++        .padding(.horizontal, 12)
++        .padding(.vertical, 12)
++        .background { glassCardBackground() }
++    }
++
++    private var home: some View {
++        ScrollView {
++            VStack(spacing: 8) {
++                Text("69-X")
++                    .font(.system(size: 34, weight: .bold))
++                    .frame(maxWidth: .infinity)
++                    .padding(.top, 8)
++                Text("液态玻璃开关 · 已开启 \(enabledCount)/\(AppModule.all.count)")
++                    .font(.system(size: 14))
++                    .foregroundStyle(.secondary)
++                    .frame(maxWidth: .infinity)
++                connectionRow
++                Text("⚠ 操作前，请先完全退出目标应用")
++                    .font(.system(size: 12, weight: .semibold))
++                    .foregroundStyle(.orange)
++                    .multilineTextAlignment(.center)
++                    .padding(.horizontal, 14)
++                    .padding(.vertical, 6)
++                    .background(Color.orange.opacity(0.07),
++                                in: RoundedRectangle(cornerRadius: 999, style: .continuous))
++                    .overlay {
++                        RoundedRectangle(cornerRadius: 999, style: .continuous)
++                            .strokeBorder(Color.orange.opacity(0.35), lineWidth: 0.5)
+                     }
 -                    ToolbarItem(placement: .topBarTrailing) {
 -                        Button {
 -                            showAbout = true
 -                        } label: {
 -                            Label("关于", systemImage: "info.circle")
 -                        }
--                    }
-+            .buttonStyle(.plain)
-+            Toggle("", isOn: toggleBinding(module))
-+                .labelsHidden()
-+                .tint(.green)
-+                .disabled(state.isRunning(module))
-+        }
-+        .padding(.horizontal, 16)
-+        .padding(.vertical, 14)
-+        .background(Color.primary.opacity(0.07),
-+                    in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-+    }
-+
-+    private var home: some View {
-+        ScrollView {
-+            VStack(spacing: 14) {
-+                Text("69-X")
-+                    .font(.system(size: 30, weight: .bold))
-+                    .frame(maxWidth: .infinity)
-+                    .padding(.top, 8)
-+                Text("⚠ 操作前，请先完全退出目标应用")
-+                    .font(.system(size: 12, weight: .semibold))
-+                    .foregroundStyle(.orange)
-+                    .multilineTextAlignment(.center)
-+                    .frame(maxWidth: .infinity)
-+                    .padding(.vertical, 7)
-+                    .background(Color.orange.opacity(0.07),
-+                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-+                ForEach(AppModule.all) { module in
-+                    moduleCard(module)
++                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
++                    ForEach(AppModule.all) { module in
++                        moduleCard(module)
+                     }
                  }
++                .padding(.top, 4)
              }
 -            .navigationDestination(for: AppModule.self) { module in
 -                ModuleDetailView(module: module)
@@ -44704,6 +44671,7 @@ index 7bd226e..0afd42b 100644
 +            ModuleDetailView(module: module)
 +                .toolbar(.hidden, for: .tabBar)
 +        }
++        .task { refreshConnection() }
 +        .alert("请先断网并完全退出小红书", isPresented: $pendingXHS) {
 +            Button("取消", role: .cancel) {}
 +            Button("已断网并退出，继续开启") {
@@ -44736,6 +44704,7 @@ index 7bd226e..0afd42b 100644
 +                NavigationStack { AboutView() }
              }
          }
++        .tint(.orange)
 +        .padding(.bottom, 2)
 +        .ignoresSafeArea(.container, edges: .bottom)
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
@@ -44751,7 +44720,7 @@ index 7bd226e..0afd42b 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +161,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +222,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
