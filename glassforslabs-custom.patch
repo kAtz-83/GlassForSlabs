@@ -54600,7 +54600,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..217ff9f 100644
+index 7bd226e..5c91f61 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -54655,7 +54655,7 @@ index 7bd226e..217ff9f 100644
 +                .font(.system(size: 15, weight: .bold))
 +                .foregroundStyle(.orange)
 +        }
-+        .frame(width: 64, height: 34)
++        .frame(width: 52, height: 28)
 +        .scaleEffect(pressed ? 1.18 : 1)
 +        .animation(.spring(response: 0.32, dampingFraction: 0.55), value: pressed)
 +        .animation(.spring(response: 0.32, dampingFraction: 0.7), value: isOn)
@@ -54829,7 +54829,7 @@ index 7bd226e..217ff9f 100644
 +            HStack(alignment: .center, spacing: 10) {
 +                ModuleIcon(module: module, size: 40)
 +                Spacer(minLength: 0)
-+                Color.clear.frame(width: 64, height: 34)
++                Color.clear.frame(width: 52, height: 28)
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
