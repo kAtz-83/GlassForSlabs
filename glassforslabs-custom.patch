@@ -61616,7 +61616,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..e6fccd5 100644
+index 7bd226e..7efb69f 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -61645,7 +61645,7 @@ index 7bd226e..e6fccd5 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,305 @@ struct ModuleIcon: View {
+@@ -31,136 +32,306 @@ struct ModuleIcon: View {
      }
  }
  
@@ -61897,7 +61897,7 @@ index 7bd226e..e6fccd5 100644
 +    private func moduleCard(_ module: AppModule) -> some View {
 +        NavigationLink(value: module) {
 +            HStack(alignment: .center, spacing: 10) {
-+                ModuleIcon(module: module, size: 58)
++                ModuleIcon(module: module, size: 52)
 +                Spacer(minLength: 0)
 +                Color.clear.frame(width: 56, height: 26)
              }
@@ -61918,8 +61918,9 @@ index 7bd226e..e6fccd5 100644
 -                                selectedIDs = []
 -                            }
 -                        }
-+            .padding(12)
-+            .frame(maxWidth: .infinity, minHeight: 88, alignment: .center)
++            .padding(.horizontal, 12)
++            .padding(.vertical, 6)
++            .frame(maxWidth: .infinity, minHeight: 65, alignment: .center)
 +            .background { glassCardBackground() }
 +            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 +        }
@@ -62058,7 +62059,7 @@ index 7bd226e..e6fccd5 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +340,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +341,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
