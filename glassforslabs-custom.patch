@@ -42824,7 +42824,7 @@ index 20aa562..7dc5015 100644
  
  @end
 diff --git a/Sources/ObjC/ZBTikTokStore.m b/Sources/ObjC/ZBTikTokStore.m
-index 459e6c9..b8d1523 100644
+index 459e6c9..20023a1 100644
 --- a/Sources/ObjC/ZBTikTokStore.m
 +++ b/Sources/ObjC/ZBTikTokStore.m
 @@ -2,8 +2,8 @@
@@ -43243,7 +43243,7 @@ index 459e6c9..b8d1523 100644
      for (NSArray *job in chunkJobs) {
          NSString *rel = job[0], *bkName = job[1], *label = job[2];
          NSString *bk = [backupDir stringByAppendingPathComponent:bkName];
-@@ -482,4 +460,371 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
+@@ -482,4 +460,430 @@ static BOOL TTFileIsRegular(NSString *path, unsigned long long *sizeOut) {
      return ZBRes(YES, @"已恢复 TikTok 原始配置，请完全退出 TikTok 后重新打开", log, @{@"enabled": @NO, @"restored": @(restoredCount)});
  }
  
@@ -43380,22 +43380,81 @@ index 459e6c9..b8d1523 100644
 +}
 +
 +/// INSERT 一行 AB 数据（调用前须已删锁定触发器）。回读校验。
++/// UNIFYTABLE 可能有 DOMAIN/KEY/DATA 之外的 NOT NULL 列，只插三列会失败；
++/// 故先 PRAGMA table_info 拿全部列，复制 persistDataKey 源行、只换 DOMAIN/KEY/DATA。
++/// 整数主键列不复制（交给自增，避免主键冲突）；无其他列或源行不存在时退回三列 INSERT。
 ++ (BOOL)insertRow:(NSString *)key data:(NSData *)data container:(NSString *)container log:(NSMutableString *)log {
 +    NSString *dbPath = [self dbPathForContainer:container];
 +    sqlite3 *db = [self openDB:dbPath];
 +    if (!db) { [log appendFormat:@"AB[%@]: INSERT 打开数据库失败\n", key]; return NO; }
-+    BOOL ok = NO;
++
++    // 全部列名（跳过整数主键列）
++    NSMutableArray<NSString *> *cols = [NSMutableArray array];
 +    sqlite3_stmt *st = NULL;
-+    if (sqlite3_prepare_v2(db, "INSERT INTO UNIFYTABLE (DOMAIN, KEY, DATA) VALUES (?1, ?2, ?3)", -1, &st, NULL) == SQLITE_OK) {
++    if (sqlite3_prepare_v2(db, "PRAGMA table_info(UNIFYTABLE)", -1, &st, NULL) == SQLITE_OK) {
++        while (sqlite3_step(st) == SQLITE_ROW) {
++            const unsigned char *name = sqlite3_column_text(st, 1);
++            const unsigned char *type = sqlite3_column_text(st, 2);
++            int pk = sqlite3_column_int(st, 5);
++            if (!name) continue;
++            NSString *col = [NSString stringWithUTF8String:(const char *)name];
++            NSString *colType = type ? [[NSString stringWithUTF8String:(const char *)type] uppercaseString] : @"";
++            BOOL isIntPK = pk > 0 && [colType containsString:@"INT"] &&
++                           [col caseInsensitiveCompare:@"DOMAIN"] != NSOrderedSame &&
++                           [col caseInsensitiveCompare:@"KEY"] != NSOrderedSame &&
++                           [col caseInsensitiveCompare:@"DATA"] != NSOrderedSame;
++            if (!isIntPK) [cols addObject:col];
++        }
++    }
++    sqlite3_finalize(st); st = NULL;
++    [log appendFormat:@"AB[%@]: UNIFYTABLE 列=%@\n", key, [cols componentsJoinedByString:@","]];
++
++    BOOL hasExtra = NO;
++    for (NSString *col in cols) {
++        if ([col caseInsensitiveCompare:@"DOMAIN"] != NSOrderedSame &&
++            [col caseInsensitiveCompare:@"KEY"] != NSOrderedSame &&
++            [col caseInsensitiveCompare:@"DATA"] != NSOrderedSame) { hasExtra = YES; break; }
++    }
++    BOOL hasSource = [self readRow:db key:kTTRowKeyPersist] != nil;
++
++    BOOL ok = NO;
++    NSString *sql = nil;
++    if (hasExtra && hasSource && cols.count >= 3) {
++        NSMutableArray<NSString *> *quoted = [NSMutableArray array];
++        NSMutableArray<NSString *> *exprs = [NSMutableArray array];
++        for (NSString *col in cols) {
++            NSString *q = [NSString stringWithFormat:@"\"%@\"", [col stringByReplacingOccurrencesOfString:@"\"" withString:@"\"\""]];
++            [quoted addObject:q];
++            if ([col caseInsensitiveCompare:@"DOMAIN"] == NSOrderedSame) [exprs addObject:@"?1"];
++            else if ([col caseInsensitiveCompare:@"KEY"] == NSOrderedSame) [exprs addObject:@"?2"];
++            else if ([col caseInsensitiveCompare:@"DATA"] == NSOrderedSame) [exprs addObject:@"?3"];
++            else [exprs addObject:q];
++        }
++        sql = [NSString stringWithFormat:
++               @"INSERT INTO UNIFYTABLE (%@) SELECT %@ FROM UNIFYTABLE WHERE DOMAIN=?4 AND KEY=?5 LIMIT 1",
++               [quoted componentsJoinedByString:@", "], [exprs componentsJoinedByString:@", "]];
++    } else {
++        sql = @"INSERT INTO UNIFYTABLE (DOMAIN, KEY, DATA) VALUES (?1, ?2, ?3)";
++    }
++    if (sqlite3_prepare_v2(db, sql.UTF8String, -1, &st, NULL) == SQLITE_OK) {
 +        sqlite3_bind_text(st, 1, kTTABDomain.UTF8String, -1, TT_SQLITE_TRANSIENT);
 +        sqlite3_bind_text(st, 2, key.UTF8String, -1, TT_SQLITE_TRANSIENT);
 +        sqlite3_bind_blob(st, 3, data.bytes, (int)data.length, TT_SQLITE_TRANSIENT);
-+        ok = (sqlite3_step(st) == SQLITE_DONE && sqlite3_changes(db) > 0);
++        if (sqlite3_bind_parameter_count(st) >= 5) {
++            sqlite3_bind_text(st, 4, kTTABDomain.UTF8String, -1, TT_SQLITE_TRANSIENT);
++            sqlite3_bind_text(st, 5, kTTRowKeyPersist.UTF8String, -1, TT_SQLITE_TRANSIENT);
++        }
++        int rc = sqlite3_step(st);
++        ok = (rc == SQLITE_DONE && sqlite3_changes(db) > 0);
++        if (!ok) [log appendFormat:@"AB[%@]: INSERT step rc=%d err=%s\n", key, rc, sqlite3_errmsg(db)];
++    } else {
++        [log appendFormat:@"AB[%@]: INSERT prepare 失败 err=%s sql=%@\n", key, sqlite3_errmsg(db), sql];
 +    }
 +    sqlite3_finalize(st);
 +    if (ok) {
 +        NSData *back = [self readRow:db key:key];
 +        ok = back && [back isEqualToData:data];
++        if (!ok) [log appendFormat:@"AB[%@]: INSERT 回读校验失败 err=%s\n", key, sqlite3_errmsg(db)];
 +        sqlite3_exec(db, "PRAGMA wal_checkpoint(TRUNCATE)", NULL, NULL, NULL);
 +    }
 +    [log appendFormat:@"AB[%@]: INSERT %@（%lu 字节）\n", key, ok ? @"成功" : @"失败", (unsigned long)data.length];
