@@ -27576,21 +27576,21 @@ HcmV?d00001
 
 diff --git a/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
 new file mode 100644
-index 0000000..852f946
+index 0000000..d2a4b97
 --- /dev/null
 +++ b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
 @@ -0,0 +1,332 @@
 +{
 +  "images": [
 +    {
-+      "filename": "icon-40-light.png",
++      "filename": "icon-40-dark.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27601,14 +27601,14 @@ index 0000000..852f946
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-60-light.png",
++      "filename": "icon-60-dark.png",
 +      "idiom": "iphone",
 +      "scale": "3x",
 +      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27619,14 +27619,14 @@ index 0000000..852f946
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-58-light.png",
++      "filename": "icon-58-dark.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27637,14 +27637,14 @@ index 0000000..852f946
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-87-light.png",
++      "filename": "icon-87-dark.png",
 +      "idiom": "iphone",
 +      "scale": "3x",
 +      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27655,14 +27655,14 @@ index 0000000..852f946
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-80-light.png",
++      "filename": "icon-80-dark.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27673,14 +27673,14 @@ index 0000000..852f946
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-120-light.png",
++      "filename": "icon-120-dark.png",
 +      "idiom": "iphone",
 +      "scale": "3x",
 +      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27691,14 +27691,14 @@ index 0000000..852f946
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-120-light.png",
++      "filename": "icon-120-dark.png",
 +      "idiom": "iphone",
 +      "scale": "2x",
 +      "size": "60x60",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27709,14 +27709,14 @@ index 0000000..852f946
 +      "size": "60x60"
 +    },
 +    {
-+      "filename": "icon-180-light.png",
++      "filename": "icon-180-dark.png",
 +      "idiom": "iphone",
 +      "scale": "3x",
 +      "size": "60x60",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27727,14 +27727,14 @@ index 0000000..852f946
 +      "size": "60x60"
 +    },
 +    {
-+      "filename": "icon-20-light.png",
++      "filename": "icon-20-dark.png",
 +      "idiom": "ipad",
 +      "scale": "1x",
 +      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27745,14 +27745,14 @@ index 0000000..852f946
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-40-light.png",
++      "filename": "icon-40-dark.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "20x20",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27763,14 +27763,14 @@ index 0000000..852f946
 +      "size": "20x20"
 +    },
 +    {
-+      "filename": "icon-29-light.png",
++      "filename": "icon-29-dark.png",
 +      "idiom": "ipad",
 +      "scale": "1x",
 +      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27781,14 +27781,14 @@ index 0000000..852f946
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-58-light.png",
++      "filename": "icon-58-dark.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "29x29",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27799,14 +27799,14 @@ index 0000000..852f946
 +      "size": "29x29"
 +    },
 +    {
-+      "filename": "icon-40-light.png",
++      "filename": "icon-40-dark.png",
 +      "idiom": "ipad",
 +      "scale": "1x",
 +      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27817,14 +27817,14 @@ index 0000000..852f946
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-80-light.png",
++      "filename": "icon-80-dark.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "40x40",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27835,14 +27835,14 @@ index 0000000..852f946
 +      "size": "40x40"
 +    },
 +    {
-+      "filename": "icon-76-light.png",
++      "filename": "icon-76-dark.png",
 +      "idiom": "ipad",
 +      "scale": "1x",
 +      "size": "76x76",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27853,14 +27853,14 @@ index 0000000..852f946
 +      "size": "76x76"
 +    },
 +    {
-+      "filename": "icon-152-light.png",
++      "filename": "icon-152-dark.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "76x76",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27871,14 +27871,14 @@ index 0000000..852f946
 +      "size": "76x76"
 +    },
 +    {
-+      "filename": "icon-167-light.png",
++      "filename": "icon-167-dark.png",
 +      "idiom": "ipad",
 +      "scale": "2x",
 +      "size": "83.5x83.5",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27889,14 +27889,14 @@ index 0000000..852f946
 +      "size": "83.5x83.5"
 +    },
 +    {
-+      "filename": "icon-1024-light.png",
++      "filename": "icon-1024-dark.png",
 +      "idiom": "ios-marketing",
 +      "scale": "1x",
 +      "size": "1024x1024",
 +      "appearances": [
 +        {
 +          "appearance": "luminosity",
-+          "value": "light"
++          "value": "dark"
 +        }
 +      ]
 +    },
@@ -27912,7 +27912,6 @@ index 0000000..852f946
 +    "version": 1
 +  }
 +}
-\ No newline at end of file
 diff --git a/Resources/Assets.xcassets/Contents.json b/Resources/Assets.xcassets/Contents.json
 new file mode 100644
 index 0000000..c47b5f2
@@ -54492,7 +54491,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..872e003 100644
+index 7bd226e..e68b9a9 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -54516,7 +54515,7 @@ index 7bd226e..872e003 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,259 @@ struct ModuleIcon: View {
+@@ -31,136 +31,263 @@ struct ModuleIcon: View {
      }
  }
  
@@ -54546,7 +54545,7 @@ index 7bd226e..872e003 100644
 +    var body: some View {
 +        ZStack {
 +            glassBase
-+            // 发光光晕：开启绿色在左，关闭橙色在右，点按时滑过去
++            // 发光光晕+字同侧：开启绿光+「开」在左，关闭橙光+「关」在右，点按时一起滑过去
 +            Ellipse()
 +                .fill(RadialGradient(colors: isOn
 +                                        ? [.green, Color.green.opacity(0.55), .clear]
@@ -54554,17 +54553,17 @@ index 7bd226e..872e003 100644
 +                                     center: .center,
 +                                     startRadius: 2,
 +                                     endRadius: 24))
-+                .frame(width: 46, height: 30)
++                .frame(width: 46, height: 28)
 +                .blur(radius: 7)
-+                .offset(x: isOn ? -16 : 16)
++                .offset(x: isOn ? -17 : 17)
 +                .scaleEffect(pressed ? 1.25 : 1)
 +            Text(isOn ? "开" : "关")
 +                .font(.system(size: 15, weight: .bold))
 +                .foregroundStyle(.white)
 +                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
-+                .offset(x: isOn ? 17 : -17)
++                .offset(x: isOn ? -17 : 17)
 +        }
-+        .frame(width: 72, height: 36)
++        .frame(width: 72, height: 32)
 +        .clipShape(Capsule(style: .continuous))
 +        .scaleEffect(pressed ? 1.12 : 1)
 +        .animation(.spring(response: 0.32, dampingFraction: 0.55), value: pressed)
@@ -54578,7 +54577,11 @@ index 7bd226e..872e003 100644
 +                    pressed = false
 +                    guard !disabled else { return }
 +                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-+                    isOn.toggle()
++                    // 显式动画事务：状态经 Binding 落到 overrides 字典，
++                    // 只靠 .animation(value:) 在真机上没滑感，必须 withAnimation 包住切换
++                    withAnimation(.spring(response: 0.5, dampingFraction: 0.68)) {
++                        isOn.toggle()
++                    }
 +                }
 +        )
 +        .accessibilityAddTraits(.isButton)
@@ -54700,7 +54703,7 @@ index 7bd226e..872e003 100644
 +                .overlay {
 +                    RoundedRectangle(cornerRadius: 20, style: .continuous)
 +                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
-+                }
+                 }
 +        }
 +    }
 +
@@ -54715,7 +54718,7 @@ index 7bd226e..872e003 100644
 +                    content.opacity(phase)
 +                } animation: { _ in
 +                    .easeInOut(duration: 0.8)
-                 }
++                }
 +                .frame(width: 10, height: 10)
 +            Text(connected == nil ? "检测中…" : (ok ? "已连接" : "未连接"))
 +                .font(.system(size: 13, weight: .medium))
@@ -54739,7 +54742,7 @@ index 7bd226e..872e003 100644
 +            HStack(alignment: .center, spacing: 10) {
 +                ModuleIcon(module: module, size: 40)
 +                Spacer(minLength: 0)
-+                Color.clear.frame(width: 72, height: 36)
++                Color.clear.frame(width: 72, height: 32)
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
@@ -54885,7 +54888,7 @@ index 7bd226e..872e003 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +293,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +297,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -54965,7 +54968,7 @@ index 170f338..ed79f2d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..a2e0c85 100755
+index b6fd1cb..ced9a76 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -54991,7 +54994,7 @@ index b6fd1cb..a2e0c85 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -48,21 +51,46 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,21 +51,47 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
@@ -55005,11 +55008,12 @@ index b6fd1cb..a2e0c85 100755
 +  done
 +  cp "$ROOT/69x-icon.png" "$ROOT/Resources/AppLogo.png"
 +fi
-+# 深浅图标：浅色为主图标，深色为 luminosity dark 变体
++# 深浅图标：iOS 默认（浅色/默认模式）用无 appearance 的主图标，深色模式用 luminosity dark 变体。
++# 所以主图标 icon-N.png 必须是浅色版，icon-N-dark.png 是深色版（反过来默认模式会显示深色）。
 +if [ -f "$ROOT/69x-icon-light.png" ]; then
 +  for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do
-+    sips -z $n $n "$ROOT/69x-icon.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
-+    sips -z $n $n "$ROOT/69x-icon-light.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n-light.png" >/dev/null
++    sips -z $n $n "$ROOT/69x-icon-light.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
++    sips -z $n $n "$ROOT/69x-icon.png" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n-dark.png" >/dev/null
 +  done
 +  cp "$ROOT/69x-icon-light.png" "$ROOT/Resources/AppLogoLight.png"
 +  cp "$ROOT/69x-icon.png" "$ROOT/Resources/AppLogoDark.png"
