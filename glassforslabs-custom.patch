@@ -27926,7 +27926,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..986f714 100644
+index 0626c48..2545474 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -27938,7 +27938,34 @@ index 0626c48..986f714 100644
  	<key>CFBundleExecutable</key>
  	<string>ZhiBanGlass</string>
  	<key>CFBundleIcons</key>
-@@ -23,17 +23,17 @@
+@@ -17,23 +17,44 @@
+ 				<string>AppIcon60x60</string>
+ 			</array>
+ 		</dict>
++		<key>CFBundleAlternateIcons</key>
++		<dict>
++			<key>AppIconDark</key>
++			<dict>
++				<key>CFBundleIconFiles</key>
++				<array>
++					<string>AppIconDark60x60</string>
++				</array>
++				<key>UIPrerenderedIcon</key>
++				<false/>
++			</dict>
++			<key>AppIconLight</key>
++			<dict>
++				<key>CFBundleIconFiles</key>
++				<array>
++					<string>AppIconLight60x60</string>
++				</array>
++				<key>UIPrerenderedIcon</key>
++				<false/>
++			</dict>
++		</dict>
+ 	</dict>
+ 	<key>CFBundleIdentifier</key>
+ 	<string>com.vct.glassforslabs</string>
  	<key>CFBundleInfoDictionaryVersion</key>
  	<string>6.0</string>
  	<key>CFBundleName</key>
@@ -54491,7 +54518,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..6136d98 100644
+index 7bd226e..a7a4613 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -5,17 +5,17 @@ import SwiftUI
@@ -54515,79 +54542,12 @@ index 7bd226e..6136d98 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +31,258 @@ struct ModuleIcon: View {
+@@ -31,136 +31,272 @@ struct ModuleIcon: View {
      }
  }
  
-+
-+// MARK: - 液态玻璃开关
-+
-+struct LiquidGlassSwitch: View {
-+    @Binding var isOn: Bool
-+    var disabled: Bool = false
-+    @State private var pressed = false
-+
-+    @ViewBuilder
-+    private var glassBase: some View {
-+        if #available(iOS 26.0, *) {
-+            Color.clear
-+                .glassEffect(.regular.interactive(), in: Capsule(style: .continuous))
-+        } else {
-+            Capsule(style: .continuous)
-+                .fill(.ultraThinMaterial)
-+                .overlay {
-+                    Capsule(style: .continuous)
-+                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
-+                }
-+        }
-+    }
-+
-+    var body: some View {
-+        ZStack {
-+            glassBase
-+            // 发光光晕（无字）：开启绿光在右，关闭橙光在左，点按时带弹簧滑过去
-+            Ellipse()
-+                .fill(RadialGradient(colors: isOn
-+                                        ? [.green, Color.green.opacity(0.55), .clear]
-+                                        : [.yellow, .orange, .clear],
-+                                     center: .center,
-+                                     startRadius: 2,
-+                                     endRadius: 24))
-+                .frame(width: 40, height: 26)
-+                .blur(radius: 7)
-+                .offset(x: isOn ? 15 : -15)
-+                .scaleEffect(pressed ? 1.3 : 1)
-+        }
-+        .frame(width: 64, height: 30)
-+        .clipShape(Capsule(style: .continuous))
-+        .scaleEffect(pressed ? 1.15 : 1)
-+        .animation(.spring(response: 0.32, dampingFraction: 0.55), value: pressed)
-+        .animation(.spring(response: 0.45, dampingFraction: 0.72), value: isOn)
-+        .contentShape(Capsule(style: .continuous))
-+        .opacity(disabled ? 0.45 : 1)
-+        .gesture(
-+            DragGesture(minimumDistance: 0)
-+                .onChanged { _ in if !disabled { pressed = true } }
-+                .onEnded { _ in
-+                    pressed = false
-+                    guard !disabled else { return }
-+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-+                    // 显式动画事务：状态经 Binding 落到 overrides 字典，
-+                    // 只靠 .animation(value:) 在真机上没滑感，必须 withAnimation 包住切换
-+                    withAnimation(.spring(response: 0.5, dampingFraction: 0.68)) {
-+                        isOn.toggle()
-+                    }
-+                }
-+        )
-+        .accessibilityAddTraits(.isButton)
-+        .accessibilityValue(isOn ? "开" : "关")
-+    }
-+}
-+
-+// MARK: - 主页
-+
- struct RootView: View {
-     @EnvironmentObject private var state: AppState
+-struct RootView: View {
+-    @EnvironmentObject private var state: AppState
 -    @State private var showAbout = false
 -    @State private var selecting = false
 -    @State private var selectedIDs: Set<String> = []
@@ -54606,30 +54566,41 @@ index 7bd226e..6136d98 100644
 -            }
 -        }
 -        .padding(.vertical, 3)
-+    @State private var tab = 0
-+    @State private var path: [AppModule] = []
-+    @State private var overrides: [String: Bool] = [:]
-+    @State private var pendingXHS = false
-+    @State private var connected: Bool? = nil
-+
-+    private func isOn(_ module: AppModule) -> Bool {
-+        return overrides[module.id] ?? state.enabledStates[module.id]
-+            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
-     }
+-    }
  
 -    /// 批量操作：按列表顺序对已选应用依次执行现有的开关逻辑。
 -    private func applyBatch(on: Bool) {
 -        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
 -        guard !modules.isEmpty else { return }
 -        state.setToggleBatch(modules, on: on)
-+    private func performToggle(_ module: AppModule, on: Bool) {
-+        overrides[module.id] = on
-+        state.setToggle(module, on: on, option: module.kind == .xhs && on ? 1 : 0) { ok in
-+            if !ok { overrides[module.id] = nil }
++// MARK: - 液态玻璃开关
++
++struct LiquidGlassSwitch: View {
++    @Binding var isOn: Bool
++    var disabled: Bool = false
++    @State private var pressed = false
++    @State private var dragX: CGFloat? = nil
++
++    // 胶囊 56×26，光晕静止偏移 ±13；拖动时光晕跟手，松手吸附
++    private var restX: CGFloat { isOn ? 13 : -13 }
++    private var glowX: CGFloat { dragX ?? restX }
++
++    @ViewBuilder
++    private var glassBase: some View {
++        if #available(iOS 26.0, *) {
++            Color.clear
++                .glassEffect(.regular.interactive(), in: Capsule(style: .continuous))
++        } else {
++            Capsule(style: .continuous)
++                .fill(.ultraThinMaterial)
++                .overlay {
++                    Capsule(style: .continuous)
++                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
++                }
 +        }
      }
  
--    var body: some View {
+     var body: some View {
 -        NavigationStack {
 -            List(selection: selecting ? $selectedIDs : nil) {
 -                Section {
@@ -54642,14 +54613,84 @@ index 7bd226e..6136d98 100644
 -                            NavigationLink(value: module) {
 -                                moduleRow(module)
 -                            }
--                        }
--                    }
++        ZStack {
++            glassBase
++            // 发光光晕（无字）：开启绿光在右，关闭橙光在左；可按住拖动跟手滑
++            Ellipse()
++                .fill(RadialGradient(colors: glowX >= 0
++                                        ? [.green, Color.green.opacity(0.55), .clear]
++                                        : [.yellow, .orange, .clear],
++                                     center: .center,
++                                     startRadius: 2,
++                                     endRadius: 21))
++                .frame(width: 36, height: 22)
++                .blur(radius: 6)
++                .offset(x: glowX)
++                .scaleEffect(pressed ? 1.35 : 1)
++        }
++        .frame(width: 56, height: 26)
++        .clipShape(Capsule(style: .continuous))
++        .scaleEffect(pressed ? 1.18 : 1)
++        .animation(.spring(response: 0.32, dampingFraction: 0.55), value: pressed)
++        .animation(.spring(response: 0.45, dampingFraction: 0.72), value: isOn)
++        .contentShape(Capsule(style: .continuous))
++        .opacity(disabled ? 0.45 : 1)
++        .highPriorityGesture(
++            DragGesture(minimumDistance: 0)
++                .onChanged { value in
++                    guard !disabled else { return }
++                    pressed = true
++                    // 光晕跟手：以静止位置为起点加拖动位移，夹在左右两端之间
++                    dragX = min(13, max(-13, restX + value.translation.width))
++                }
++                .onEnded { value in
++                    pressed = false
++                    guard !disabled else { dragX = nil; return }
++                    let moved = abs(value.translation.width)
++                    // 轻点=切换；拖动=按松手位置吸附到开/关
++                    let target = moved < 6 ? !isOn : (glowX >= 0)
++                    dragX = nil
++                    if target != isOn {
++                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
++                        withAnimation(.spring(response: 0.5, dampingFraction: 0.68)) {
++                            isOn = target
+                         }
+                     }
 -                } header: {
 -                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
 -                        .font(.subheadline.bold())
 -                        .foregroundStyle(.orange)
 -                        .fixedSize(horizontal: false, vertical: true)
 -                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
+                 }
++        )
++        .accessibilityAddTraits(.isButton)
++        .accessibilityValue(isOn ? "开" : "关")
++    }
++}
++
++// MARK: - 主页
++
++struct RootView: View {
++    @EnvironmentObject private var state: AppState
++    @State private var tab = 0
++    @State private var path: [AppModule] = []
++    @State private var overrides: [String: Bool] = [:]
++    @State private var pendingXHS = false
++    @State private var connected: Bool? = nil
++
++    private func isOn(_ module: AppModule) -> Bool {
++        return overrides[module.id] ?? state.enabledStates[module.id]
++            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
++    }
++
++    private func performToggle(_ module: AppModule, on: Bool) {
++        overrides[module.id] = on
++        state.setToggle(module, on: on, option: module.kind == .xhs && on ? 1 : 0) { ok in
++            if !ok { overrides[module.id] = nil }
++        }
++    }
++
 +    private func toggleBinding(_ module: AppModule) -> Binding<Bool> {
 +        Binding(
 +            get: { isOn(module) },
@@ -54657,7 +54698,7 @@ index 7bd226e..6136d98 100644
 +                if on && module.kind == .xhs && !isOn(module) {
 +                    pendingXHS = true
 +                    return
-                 }
++                }
 +                performToggle(module, on: on)
              }
 -            .scrollEdgeEffectStyle(.soft, for: .vertical)
@@ -54698,7 +54739,7 @@ index 7bd226e..6136d98 100644
 +                .overlay {
 +                    RoundedRectangle(cornerRadius: 20, style: .continuous)
 +                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
-                 }
++                }
 +        }
 +    }
 +
@@ -54713,7 +54754,7 @@ index 7bd226e..6136d98 100644
 +                    content.opacity(phase)
 +                } animation: { _ in
 +                    .easeInOut(duration: 0.8)
-+                }
+                 }
 +                .frame(width: 10, height: 10)
 +            Text(connected == nil ? "检测中…" : (ok ? "已连接" : "未连接"))
 +                .font(.system(size: 13, weight: .medium))
@@ -54735,9 +54776,9 @@ index 7bd226e..6136d98 100644
 +    private func moduleCard(_ module: AppModule) -> some View {
 +        NavigationLink(value: module) {
 +            HStack(alignment: .center, spacing: 10) {
-+                ModuleIcon(module: module, size: 40)
++                ModuleIcon(module: module, size: 48)
 +                Spacer(minLength: 0)
-+                Color.clear.frame(width: 64, height: 30)
++                Color.clear.frame(width: 56, height: 26)
              }
 -            .environment(\.editMode, .constant(selecting ? .active : .inactive))
 -            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
@@ -54757,7 +54798,7 @@ index 7bd226e..6136d98 100644
 -                            }
 -                        }
 +            .padding(12)
-+            .frame(maxWidth: .infinity, minHeight: 72, alignment: .center)
++            .frame(maxWidth: .infinity, minHeight: 80, alignment: .center)
 +            .background { glassCardBackground() }
 +            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 +        }
@@ -54883,7 +54924,7 @@ index 7bd226e..6136d98 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +292,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +306,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -54962,8 +55003,40 @@ index 170f338..ed79f2d 100644
                  .font(.subheadline)
                  .fixedSize(horizontal: false, vertical: true)
          }
+diff --git a/Sources/Swift/ZhiBanGlassApp.swift b/Sources/Swift/ZhiBanGlassApp.swift
+index 4e0087d..c026eb6 100644
+--- a/Sources/Swift/ZhiBanGlassApp.swift
++++ b/Sources/Swift/ZhiBanGlassApp.swift
+@@ -9,6 +9,27 @@ struct ZhiBanGlassApp: App {
+         WindowGroup {
+             RootView()
+                 .environmentObject(state)
++                .modifier(AppIconSyncModifier())
+         }
+     }
+ }
++
++// 桌面图标深浅自切换：系统 luminosity dark 变体真机不生效，
++// 改为 App 按当前 colorScheme 用 setAlternateIconName 切对应图标。
++// 已是目标图标则不切，只在深浅变化时切一次，避免频繁弹窗。
++struct AppIconSyncModifier: ViewModifier {
++    @Environment(\.colorScheme) private var colorScheme
++
++    func body(content: Content) -> some View {
++        content
++            .onAppear { sync(colorScheme) }
++            .onChange(of: colorScheme) { _, newValue in sync(newValue) }
++    }
++
++    private func sync(_ scheme: ColorScheme) {
++        let target = scheme == .dark ? "AppIconDark" : "AppIconLight"
++        let app = UIApplication.shared
++        guard app.supportsAlternateIcons, app.alternateIconName != target else { return }
++        app.setAlternateIconName(target) { _ in }
++    }
++}
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..b355b49 100755
+index b6fd1cb..59ee31c 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -54989,7 +55062,7 @@ index b6fd1cb..b355b49 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -48,28 +51,56 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,28 +51,83 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
@@ -55047,6 +55120,33 @@ index b6fd1cb..b355b49 100755
 +cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120-dark.png "$APP/AppIcon60x60@2x.png"
 +cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180-dark.png "$APP/AppIcon60x60@3x.png"
 +cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png "$APP/AppIcon1024.png"
++# 桌面图标深浅自切换（setAlternateIconName）：松散 alternate 图标文件
++# 深色版源 69x-icon.png、浅色版源 69x-icon-light.png；缺源图时回退 appiconset 生成图
++if [ -f "$ROOT/69x-icon.png" ]; then
++  sips -z 120 120 "$ROOT/69x-icon.png" --out "$APP/AppIconDark60x60@2x.png" >/dev/null
++  sips -z 180 180 "$ROOT/69x-icon.png" --out "$APP/AppIconDark60x60@3x.png" >/dev/null
++else
++  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120-dark.png "$APP/AppIconDark60x60@2x.png"
++  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180-dark.png "$APP/AppIconDark60x60@3x.png"
++fi
++if [ -f "$ROOT/69x-icon-light.png" ]; then
++  sips -z 120 120 "$ROOT/69x-icon-light.png" --out "$APP/AppIconLight60x60@2x.png" >/dev/null
++  sips -z 180 180 "$ROOT/69x-icon-light.png" --out "$APP/AppIconLight60x60@3x.png" >/dev/null
++else
++  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120.png "$APP/AppIconLight60x60@2x.png"
++  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180.png "$APP/AppIconLight60x60@3x.png"
++fi
++# 上面 Delete+Merge 会冲掉 Resources/Info.plist 里的 CFBundleAlternateIcons，合并后补回
++PB=/usr/libexec/PlistBuddy
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons dict" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconDark dict" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconDark:CFBundleIconFiles array" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconDark:CFBundleIconFiles:0 string AppIconDark60x60" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconDark:UIPrerenderedIcon bool false" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconLight dict" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconLight:CFBundleIconFiles array" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconLight:CFBundleIconFiles:0 string AppIconLight60x60" "$APP/Info.plist"
++$PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:AppIconLight:UIPrerenderedIcon bool false" "$APP/Info.plist"
  cp Resources/XHS-activation-profile.json "$APP/XHS-activation-profile.json"
  cp Resources/XHS-phone-profile.json "$APP/XHS-phone-profile.json"
  cp Resources/AnimationManifest.json "$APP/AnimationManifest.json"
