@@ -61616,7 +61616,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..7efb69f 100644
+index 7bd226e..d1d3e3f 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -62017,7 +62017,7 @@ index 7bd226e..7efb69f 100644
 +            Tab(value: 0) {
 +                NavigationStack(path: $path) { home }
 +            } label: {
-+                Label { Text("开关") } icon: { tabIcon("switch") }
++                Label("开关", systemImage: "switch.2")
              }
 -            .fullScreenCover(isPresented: $state.showStartupNotice) {
 -                StartupNoticeView()
@@ -62025,7 +62025,7 @@ index 7bd226e..7efb69f 100644
 +            Tab(value: 1) {
 +                NavigationStack { BackupTabView() }
 +            } label: {
-+                Label { Text("备份") } icon: { tabIcon("backup") }
++                Label("备份", systemImage: "clock.arrow.circlepath")
              }
 -            .sheet(isPresented: $state.showWhatsNew) {
 -                WhatsNewView()
@@ -62033,7 +62033,7 @@ index 7bd226e..7efb69f 100644
 +            Tab(value: 2) {
 +                NavigationStack { AboutView() }
 +            } label: {
-+                Label { Text("关于") } icon: { tabIcon("about") }
++                Label("关于", systemImage: "info.circle")
              }
          }
 +        .tint(.orange)
