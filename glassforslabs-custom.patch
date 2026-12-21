@@ -60914,7 +60914,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..6a0d5b2 100644
+index 356e159..2f0c47d 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,6 @@
@@ -60981,7 +60981,7 @@ index 356e159..6a0d5b2 100644
      @State private var statusOK = false
      @State private var statusDetail = ""
      @State private var probing = true
-@@ -97,12 +119,6 @@ struct AboutView: View {
+@@ -97,64 +119,18 @@ struct AboutView: View {
      private var appVersion: String { UpdateVersion.current() }
      private var appBuild: String { UpdateVersion.currentBuild() }
  
@@ -60994,17 +60994,17 @@ index 356e159..6a0d5b2 100644
  
      var body: some View {
          List {
-@@ -110,51 +126,15 @@ struct AboutView: View {
+             Section {
                  HStack(spacing: 14) {
                      AppLogoMark(size: 60)
-                     VStack(alignment: .leading, spacing: 4) {
+-                    VStack(alignment: .leading, spacing: 4) {
 -                        Text("直板也要玻璃").font(.headline)
 -                        Text("版本 \(appVersion)（\(appBuild)）")
-+                        Text("69-X").font(.headline)
-+                        Text("版本 \(appVersion)")
-                             .font(.subheadline)
-                             .foregroundStyle(.secondary)
-                     }
+-                            .font(.subheadline)
+-                            .foregroundStyle(.secondary)
+-                    }
++                    Text("版本 \(appVersion)")
++                        .font(.headline)
                      Spacer(minLength: 0)
                  }
 -                Link(destination: UpdateChecker.repoURL) {
@@ -61049,7 +61049,7 @@ index 356e159..6a0d5b2 100644
              }
  
              Section {
-@@ -177,40 +157,6 @@ struct AboutView: View {
+@@ -177,40 +153,6 @@ struct AboutView: View {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
  
@@ -61090,7 +61090,7 @@ index 356e159..6a0d5b2 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -249,30 +195,6 @@ struct AboutView: View {
+@@ -249,30 +191,6 @@ struct AboutView: View {
                  }
              }
  
@@ -61121,7 +61121,7 @@ index 356e159..6a0d5b2 100644
          }
          .listStyle(.insetGrouped)
          .scrollEdgeEffectStyle(.soft, for: .vertical)
-@@ -280,17 +202,6 @@ struct AboutView: View {
+@@ -280,17 +198,6 @@ struct AboutView: View {
          .task {
              refreshStatus()
          }
@@ -61139,7 +61139,7 @@ index 356e159..6a0d5b2 100644
      }
  
      // MARK: 状态刷新
-@@ -510,7 +421,7 @@ struct InstallGuideView: View {
+@@ -510,7 +417,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -61148,7 +61148,7 @@ index 356e159..6a0d5b2 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +452,33 @@ struct InstallGuideView: View {
+@@ -541,3 +448,33 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
