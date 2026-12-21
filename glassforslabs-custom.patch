@@ -60914,7 +60914,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..2f0c47d 100644
+index 356e159..7a4fece 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,6 @@
@@ -60981,7 +60981,7 @@ index 356e159..2f0c47d 100644
      @State private var statusOK = false
      @State private var statusDetail = ""
      @State private var probing = true
-@@ -97,64 +119,18 @@ struct AboutView: View {
+@@ -97,64 +119,20 @@ struct AboutView: View {
      private var appVersion: String { UpdateVersion.current() }
      private var appBuild: String { UpdateVersion.currentBuild() }
  
@@ -60995,7 +60995,8 @@ index 356e159..2f0c47d 100644
      var body: some View {
          List {
              Section {
-                 HStack(spacing: 14) {
+-                HStack(spacing: 14) {
++                HStack(alignment: .bottom, spacing: 14) {
                      AppLogoMark(size: 60)
 -                    VStack(alignment: .leading, spacing: 4) {
 -                        Text("直板也要玻璃").font(.headline)
@@ -61004,7 +61005,9 @@ index 356e159..2f0c47d 100644
 -                            .foregroundStyle(.secondary)
 -                    }
 +                    Text("版本 \(appVersion)")
-+                        .font(.headline)
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                        .padding(.bottom, 4)
                      Spacer(minLength: 0)
                  }
 -                Link(destination: UpdateChecker.repoURL) {
@@ -61049,7 +61052,7 @@ index 356e159..2f0c47d 100644
              }
  
              Section {
-@@ -177,40 +153,6 @@ struct AboutView: View {
+@@ -177,40 +155,6 @@ struct AboutView: View {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
  
@@ -61090,7 +61093,7 @@ index 356e159..2f0c47d 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -249,30 +191,6 @@ struct AboutView: View {
+@@ -249,30 +193,6 @@ struct AboutView: View {
                  }
              }
  
@@ -61121,7 +61124,7 @@ index 356e159..2f0c47d 100644
          }
          .listStyle(.insetGrouped)
          .scrollEdgeEffectStyle(.soft, for: .vertical)
-@@ -280,17 +198,6 @@ struct AboutView: View {
+@@ -280,17 +200,6 @@ struct AboutView: View {
          .task {
              refreshStatus()
          }
@@ -61139,7 +61142,7 @@ index 356e159..2f0c47d 100644
      }
  
      // MARK: 状态刷新
-@@ -510,7 +417,7 @@ struct InstallGuideView: View {
+@@ -510,7 +419,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -61148,7 +61151,7 @@ index 356e159..2f0c47d 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +448,33 @@ struct InstallGuideView: View {
+@@ -541,3 +450,33 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -61616,7 +61619,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..d1d3e3f 100644
+index 7bd226e..ce6676a 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -61645,10 +61648,28 @@ index 7bd226e..d1d3e3f 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,306 @@ struct ModuleIcon: View {
+@@ -31,136 +32,418 @@ struct ModuleIcon: View {
      }
  }
  
+-struct RootView: View {
+-    @EnvironmentObject private var state: AppState
+-    @State private var showAbout = false
+-    @State private var selecting = false
+-    @State private var selectedIDs: Set<String> = []
+-
+-    private func moduleRow(_ module: AppModule) -> some View {
+-        HStack(spacing: 14) {
+-            ModuleIcon(module: module, size: 40)
+-            Text(module.title)
+-            Spacer(minLength: 0)
+-            if let result = state.outcomes[module.id] {
+-                Label(result.ok ? "成功" : "失败",
+-                      systemImage: result.ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+-                    .labelStyle(.iconOnly)
+-                    .foregroundStyle(result.ok ? Color.green : Color.orange)
+-                    .accessibilityLabel(result.ok ? "最近操作成功" : "最近操作失败")
+-            }
 +
 +// MARK: - 液态玻璃开关
 +
@@ -61657,10 +61678,16 @@ index 7bd226e..d1d3e3f 100644
 +    var disabled: Bool = false
 +    @State private var pressed = false
 +    @State private var dragX: CGFloat? = nil
++    @State private var stretch: CGFloat = 0
++    @State private var lastSide: Bool? = nil
 +
-+    // 胶囊 56×26，光晕静止偏移 ±13；拖动时光晕跟手，松手吸附
++    // 胶囊 56×26，光晕静止偏移 ±13。
++    // 拖动按原生 Dock/开关的手感做：整条胶囊不动，按住时光晕处浮起一块玻璃透镜，
++    // 移动越快透镜横向拉得越长，拖过两端有橡皮筋回弹，松手按甩动方向吸附。
 +    private var restX: CGFloat { isOn ? 13 : -13 }
 +    private var glowX: CGFloat { dragX ?? restX }
++    // 0=关（橙）…1=开（绿），颜色随位置渐变，不再过中线硬切
++    private var progress: CGFloat { min(1, max(0, (glowX + 13) / 26)) }
 +
 +    @ViewBuilder
 +    private var glassBase: some View {
@@ -61677,92 +61704,19 @@ index 7bd226e..d1d3e3f 100644
 +        }
 +    }
 +
-+    var body: some View {
-+        ZStack {
-+            glassBase
-+            // 发光光晕（无字）：开启绿光在右，关闭橙光在左；可按住拖动跟手滑
-+            Ellipse()
-+                .fill(RadialGradient(colors: glowX >= 0
-+                                        ? [.green, Color.green.opacity(0.55), .clear]
-+                                        : [.yellow, .orange, .clear],
-+                                     center: .center,
-+                                     startRadius: 2,
-+                                     endRadius: 21))
-+                .frame(width: 36, height: 22)
-+                .blur(radius: 6)
-+                .offset(x: glowX)
-+                .scaleEffect(pressed ? 1.35 : 1)
-+        }
-+        .frame(width: 56, height: 26)
-+        .clipShape(Capsule(style: .continuous))
-+        .scaleEffect(pressed ? 1.18 : 1)
-+        .animation(.spring(response: 0.32, dampingFraction: 0.55), value: pressed)
-+        .animation(.spring(response: 0.45, dampingFraction: 0.72), value: isOn)
-+        .contentShape(Capsule(style: .continuous))
-+        .opacity(disabled ? 0.45 : 1)
-+        .highPriorityGesture(
-+            DragGesture(minimumDistance: 0)
-+                .onChanged { value in
-+                    guard !disabled else { return }
-+                    pressed = true
-+                    // 光晕跟手：以静止位置为起点加拖动位移，夹在左右两端之间
-+                    dragX = min(13, max(-13, restX + value.translation.width))
++    // 按住时浮起的玻璃透镜：静止时不存在，不改变原来的无字发光样子
++    @ViewBuilder
++    private var dragLens: some View {
++        if #available(iOS 26.0, *) {
++            Color.clear
++                .glassEffect(.regular.interactive(), in: Capsule(style: .continuous))
++        } else {
++            Capsule(style: .continuous)
++                .fill(.ultraThinMaterial)
++                .overlay {
++                    Capsule(style: .continuous)
++                        .strokeBorder(Color.white.opacity(0.35), lineWidth: 0.5)
 +                }
-+                .onEnded { value in
-+                    pressed = false
-+                    guard !disabled else { dragX = nil; return }
-+                    let moved = abs(value.translation.width)
-+                    // 轻点=切换；拖动=按松手位置吸附到开/关
-+                    let target = moved < 6 ? !isOn : (glowX >= 0)
-+                    dragX = nil
-+                    if target != isOn {
-+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.68)) {
-+                            isOn = target
-+                        }
-+                    }
-+                }
-+        )
-+        .accessibilityAddTraits(.isButton)
-+        .accessibilityValue(isOn ? "开" : "关")
-+    }
-+}
-+
-+// MARK: - 主页
-+
- struct RootView: View {
-     @EnvironmentObject private var state: AppState
--    @State private var showAbout = false
--    @State private var selecting = false
--    @State private var selectedIDs: Set<String> = []
--
--    private func moduleRow(_ module: AppModule) -> some View {
--        HStack(spacing: 14) {
--            ModuleIcon(module: module, size: 40)
--            Text(module.title)
--            Spacer(minLength: 0)
--            if let result = state.outcomes[module.id] {
--                Label(result.ok ? "成功" : "失败",
--                      systemImage: result.ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
--                    .labelStyle(.iconOnly)
--                    .foregroundStyle(result.ok ? Color.green : Color.orange)
--                    .accessibilityLabel(result.ok ? "最近操作成功" : "最近操作失败")
-+    @State private var tab = 0
-+    @State private var path: [AppModule] = []
-+    @State private var overrides: [String: Bool] = [:]
-+    @State private var pendingXHS = false
-+    @State private var connected: Bool? = nil
-+
-+    // 底栏毛玻璃叠层图标（原图裁切、透明底），比原生标签图标大一号
-+    private func tabIcon(_ name: String) -> some View {
-+        Group {
-+            if let path = Bundle.main.path(forResource: "TabIcon_\(name)", ofType: "png"),
-+               let raw = UIImage(contentsOfFile: path) {
-+                Image(uiImage: Self.sizedTabIcon(raw))
-+                    .renderingMode(.original)
-+            } else {
-+                Image(systemName: "circle")
-             }
          }
 -        .padding(.vertical, 3)
      }
@@ -61772,14 +61726,20 @@ index 7bd226e..d1d3e3f 100644
 -        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
 -        guard !modules.isEmpty else { return }
 -        state.setToggleBatch(modules, on: on)
-+    private static func sizedTabIcon(_ raw: UIImage) -> UIImage {
-+        let size = CGSize(width: 28, height: 28)
-+        let renderer = UIGraphicsImageRenderer(size: size)
-+        return renderer.image { _ in raw.draw(in: CGRect(origin: .zero, size: size)) }
-+            .withRenderingMode(.alwaysOriginal)
++    private func glow(colors: [Color], opacity: CGFloat) -> some View {
++        Ellipse()
++            .fill(RadialGradient(colors: colors,
++                                 center: .center,
++                                 startRadius: 2,
++                                 endRadius: 21))
++            .frame(width: 36, height: 22)
++            .blur(radius: 6)
++            .opacity(opacity)
++            .offset(x: glowX)
++            .scaleEffect(pressed ? 1.3 : 1)
      }
  
--    var body: some View {
+     var body: some View {
 -        NavigationStack {
 -            List(selection: selecting ? $selectedIDs : nil) {
 -                Section {
@@ -61793,13 +61753,206 @@ index 7bd226e..d1d3e3f 100644
 -                                moduleRow(module)
 -                            }
 -                        }
--                    }
++        ZStack {
++            glassBase
++            // 发光光晕（无字）：开启绿光在右，关闭橙光在左；拖动中两色交叉渐变
++            glow(colors: [.yellow, .orange, .clear], opacity: 1 - progress)
++            glow(colors: [.green, Color.green.opacity(0.55), .clear], opacity: progress)
++            // 玻璃透镜只在按住/拖动时出现，宽度随移动速度拉长、高度略压扁
++            dragLens
++                .frame(width: 30 + stretch, height: 22 - stretch * 0.12)
++                .offset(x: glowX)
++                .opacity(pressed ? 1 : 0)
++                .scaleEffect(pressed ? 1 : 0.7)
++        }
++        .frame(width: 56, height: 26)
++        .clipShape(Capsule(style: .continuous))
++        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: pressed)
++        .animation(.spring(response: 0.45, dampingFraction: 0.72), value: isOn)
++        .contentShape(Capsule(style: .continuous))
++        .opacity(disabled ? 0.45 : 1)
++        .highPriorityGesture(
++            DragGesture(minimumDistance: 0)
++                .onChanged { value in
++                    guard !disabled else { return }
++                    pressed = true
++                    // 橡皮筋：两端以内跟手，超出部分只走 35%，不再硬停
++                    let raw = restX + value.translation.width
++                    let target: CGFloat
++                    if raw > 13 {
++                        target = min(18, 13 + (raw - 13) * 0.35)
++                    } else if raw < -13 {
++                        target = max(-18, -13 + (raw + 13) * 0.35)
++                    } else {
++                        target = raw
+                     }
 -                } header: {
 -                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
 -                        .font(.subheadline.bold())
 -                        .foregroundStyle(.orange)
 -                        .fixedSize(horizontal: false, vertical: true)
 -                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
++                    // predictedEnd 与当前位置的差近似甩动速度，用来拉长透镜
++                    let fling = abs(value.predictedEndTranslation.width
++                                    - value.translation.width)
++                    // 交互弹簧让光晕略落后于手指，形成液态拖尾感
++                    withAnimation(.interactiveSpring(response: 0.26,
++                                                     dampingFraction: 0.82)) {
++                        dragX = target
++                        stretch = min(14, fling * 0.22)
++                    }
++                    // 拖过中线给一次轻震，像 Dock 切标签
++                    let side = target >= 0
++                    if let last = lastSide, last != side,
++                       abs(value.translation.width) >= 6 {
++                        UISelectionFeedbackGenerator().selectionChanged()
++                    }
++                    lastSide = side
+                 }
+-            }
+-            .scrollEdgeEffectStyle(.soft, for: .vertical)
+-            .listStyle(.insetGrouped)
+-            .safeAreaBar(edge: .bottom) {
+-                if selecting {
+-                    VStack(spacing: 8) {
+-                        Text("将按列表顺序依次对已选应用执行开关，请先完全退出目标应用。")
+-                            .font(.footnote)
+-                            .foregroundStyle(.secondary)
+-                            .multilineTextAlignment(.center)
+-                        HStack(spacing: 12) {
+-                            Button { applyBatch(on: true) } label: {
+-                                Text("批量启用").frame(maxWidth: .infinity)
+-                            }
+-                            .buttonStyle(.glassProminent)
+-                            Button { applyBatch(on: false) } label: {
+-                                Text("批量关闭").frame(maxWidth: .infinity)
+-                            }
+-                            .buttonStyle(.glass)
++                .onEnded { value in
++                    pressed = false
++                    lastSide = nil
++                    guard !disabled else { dragX = nil; stretch = 0; return }
++                    let moved = abs(value.translation.width)
++                    // 轻点=切换；拖动=按松手时甩向的位置吸附（快甩可越过中线判定）
++                    let predictedX = restX + value.predictedEndTranslation.width
++                    let target = moved < 6 ? !isOn : (predictedX >= 0)
++                    let changed = target != isOn
++                    withAnimation(.spring(response: 0.48, dampingFraction: 0.66)) {
++                        dragX = nil
++                        stretch = 0
++                        if changed {
++                            isOn = target
+                         }
+-                        .controlSize(.large)
+                     }
+-                    .padding(.horizontal)
+-                    .padding(.bottom, 8)
++                    if changed {
++                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
++                    }
+                 }
++        )
++        .accessibilityAddTraits(.isButton)
++        .accessibilityValue(isOn ? "开" : "关")
++    }
++}
++
++// MARK: - 主页
++
++// MARK: - 竖向三档主题开关（浅/暗/跟随系统）
++
++struct ThemeSwitch: View {
++    @AppStorage("ZBAppearance") private var appearance = 2 // 0浅 1暗 2跟随系统
++    @State private var dragY: CGFloat? = nil
++    private let icons = ["sun.max.fill", "moon.fill", "circle.lefthalf.filled"]
++    private var thumbY: CGFloat { dragY ?? CGFloat(appearance) * 44 }
++    var body: some View {
++        ZStack(alignment: .top) {
++            if #available(iOS 26.0, *) {
++                Color.clear.glassEffect(.regular.interactive(), in: Capsule(style: .continuous))
++            } else {
++                Capsule(style: .continuous).fill(.ultraThinMaterial)
+             }
+-            .environment(\.editMode, .constant(selecting ? .active : .inactive))
+-            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
+-            .toolbar {
+-                if selecting {
+-                    ToolbarItem(placement: .topBarLeading) {
+-                        let allSelected = selectedIDs.count == AppModule.all.count
+-                        Button(allSelected ? "取消全选" : "全选") {
+-                            selectedIDs = allSelected ? [] : Set(AppModule.all.map(\.id))
+-                        }
++            RoundedRectangle(cornerRadius: 14, style: .continuous)
++                .fill(Color.black.opacity(0.85))
++                .frame(width: 44, height: 44)
++                .offset(y: 6 + thumbY)
++            VStack(spacing: 0) {
++                ForEach(0..<3, id: \.self) { i in
++                    Image(systemName: icons[i])
++                        .font(.system(size: 17, weight: .semibold))
++                        .foregroundStyle(appearance == i ? Color.orange : Color.primary.opacity(0.75))
++                        .frame(width: 44, height: 44)
++                }
++            }
++            .padding(.top, 6)
++        }
++        .frame(width: 56, height: 140)
++        .clipShape(Capsule(style: .continuous))
++        .contentShape(Capsule(style: .continuous))
++        .animation(.spring(response: 0.35, dampingFraction: 0.7), value: appearance)
++        .highPriorityGesture(
++            DragGesture(minimumDistance: 0)
++                .onChanged { v in
++                    let y = min(88, max(0, v.location.y - 28))
++                    dragY = y
++                    let idx = min(2, max(0, Int((y + 22) / 44)))
++                    if idx != appearance {
++                        appearance = idx
++                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                     }
+-                    ToolbarItem(placement: .confirmationAction) {
+-                        Button("完成") {
+-                            withAnimation {
+-                                selecting = false
+-                                selectedIDs = []
+-                            }
+-                        }
++                }
++                .onEnded { _ in dragY = nil }
++        )
++        .accessibilityLabel("外观")
++    }
++}
++
++struct RootView: View {
++    @EnvironmentObject private var state: AppState
++    @State private var tab = 0
++    @State private var path: [AppModule] = []
++    @State private var overrides: [String: Bool] = [:]
++    @State private var pendingXHS = false
++    @State private var connected: Bool? = nil
++    @AppStorage("ZBAppearance") private var appearance = 2
++
++    // 底栏毛玻璃叠层图标（原图裁切、透明底），比原生标签图标大一号
++    private func tabIcon(_ name: String) -> some View {
++        Group {
++            if let path = Bundle.main.path(forResource: "TabIcon_\(name)", ofType: "png"),
++               let raw = UIImage(contentsOfFile: path) {
++                Image(uiImage: Self.sizedTabIcon(raw))
++                    .renderingMode(.original)
++            } else {
++                Image(systemName: "circle")
++            }
++        }
++    }
++
++    private static func sizedTabIcon(_ raw: UIImage) -> UIImage {
++        let size = CGSize(width: 28, height: 28)
++        let renderer = UIGraphicsImageRenderer(size: size)
++        return renderer.image { _ in raw.draw(in: CGRect(origin: .zero, size: size)) }
++            .withRenderingMode(.alwaysOriginal)
++    }
++
 +    private func isOn(_ module: AppModule) -> Bool {
 +        return overrides[module.id] ?? state.enabledStates[module.id]
 +            ?? UserDefaults.standard.bool(forKey: "ZBEnabled_\(module.id)")
@@ -61819,32 +61972,9 @@ index 7bd226e..d1d3e3f 100644
 +                if on && module.kind == .xhs && !isOn(module) {
 +                    pendingXHS = true
 +                    return
-                 }
++                }
 +                performToggle(module, on: on)
-             }
--            .scrollEdgeEffectStyle(.soft, for: .vertical)
--            .listStyle(.insetGrouped)
--            .safeAreaBar(edge: .bottom) {
--                if selecting {
--                    VStack(spacing: 8) {
--                        Text("将按列表顺序依次对已选应用执行开关，请先完全退出目标应用。")
--                            .font(.footnote)
--                            .foregroundStyle(.secondary)
--                            .multilineTextAlignment(.center)
--                        HStack(spacing: 12) {
--                            Button { applyBatch(on: true) } label: {
--                                Text("批量启用").frame(maxWidth: .infinity)
--                            }
--                            .buttonStyle(.glassProminent)
--                            Button { applyBatch(on: false) } label: {
--                                Text("批量关闭").frame(maxWidth: .infinity)
--                            }
--                            .buttonStyle(.glass)
--                        }
--                        .controlSize(.large)
--                    }
--                    .padding(.horizontal)
--                    .padding(.bottom, 8)
++            }
 +        )
 +    }
 +
@@ -61875,7 +62005,7 @@ index 7bd226e..d1d3e3f 100644
 +                    content.opacity(phase)
 +                } animation: { _ in
 +                    .easeInOut(duration: 0.8)
-                 }
++                }
 +                .frame(width: 10, height: 10)
 +            Text(connected == nil ? "检测中…" : (ok ? "已连接" : "未连接"))
 +                .font(.system(size: 13, weight: .medium))
@@ -61900,24 +62030,7 @@ index 7bd226e..d1d3e3f 100644
 +                ModuleIcon(module: module, size: 52)
 +                Spacer(minLength: 0)
 +                Color.clear.frame(width: 56, height: 26)
-             }
--            .environment(\.editMode, .constant(selecting ? .active : .inactive))
--            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
--            .toolbar {
--                if selecting {
--                    ToolbarItem(placement: .topBarLeading) {
--                        let allSelected = selectedIDs.count == AppModule.all.count
--                        Button(allSelected ? "取消全选" : "全选") {
--                            selectedIDs = allSelected ? [] : Set(AppModule.all.map(\.id))
--                        }
--                    }
--                    ToolbarItem(placement: .confirmationAction) {
--                        Button("完成") {
--                            withAnimation {
--                                selecting = false
--                                selectedIDs = []
--                            }
--                        }
++            }
 +            .padding(.horizontal, 12)
 +            .padding(.vertical, 6)
 +            .frame(maxWidth: .infinity, minHeight: 65, alignment: .center)
@@ -61936,7 +62049,7 @@ index 7bd226e..d1d3e3f 100644
 +    private var home: some View {
 +        ScrollView {
 +            VStack(spacing: 8) {
-+                Group {
++                HStack(alignment: .center, spacing: 14) {
 +                    if let ui = UIImage(named: "69xRect") {
 +                        Image(uiImage: ui)
 +                            .resizable()
@@ -61956,10 +62069,10 @@ index 7bd226e..d1d3e3f 100644
 -                            Label("批量操作", systemImage: "checkmark.circle")
 -                                .labelStyle(.iconOnly)
 -                        }
++                    ThemeSwitch()
 +                }
 +                .frame(maxWidth: .infinity)
 +                .padding(.top, 8)
-+                .accessibilityHidden(true)
 +                connectionRow
 +                Text("⚠ 操作前，请先完全退出目标应用")
 +                    .font(.system(size: 12, weight: .semibold))
@@ -62037,6 +62150,7 @@ index 7bd226e..d1d3e3f 100644
              }
          }
 +        .tint(.orange)
++        .preferredColorScheme(appearance == 0 ? .light : (appearance == 1 ? .dark : nil))
 +        .padding(.bottom, 2)
 +        .ignoresSafeArea(.container, edges: .bottom)
 +        .onAppear {
@@ -62059,7 +62173,7 @@ index 7bd226e..d1d3e3f 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +341,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +453,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
