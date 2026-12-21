@@ -37900,7 +37900,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..2545474 100644
+index 0626c48..952f269 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -37960,6 +37960,55 @@ index 0626c48..2545474 100644
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
+@@ -60,5 +81,48 @@
+ 	<array>
+ 		<string>UIInterfaceOrientationPortrait</string>
+ 	</array>
++	<key>LSApplicationQueriesSchemes</key>
++	<array>
++		<string>weixin</string>
++		<string>xhsdiscover</string>
++		<string>mqq</string>
++		<string>alipay</string>
++		<string>taobao</string>
++		<string>openapp.jdmobile</string>
++		<string>sinaweibo</string>
++		<string>bilibili</string>
++		<string>snssdk1128</string>
++		<string>snssdk1233</string>
++		<string>twitter</string>
++		<string>instagram</string>
++		<string>fb</string>
++		<string>barcelona</string>
++		<string>whatsapp</string>
++		<string>spotify</string>
++		<string>youtube</string>
++		<string>fleamarket</string>
++		<string>wxwork</string>
++		<string>itms-apps</string>
++		<string>prefs</string>
++		<string>weather</string>
++		<string>calshow</string>
++		<string>clock-alarm</string>
++		<string>photos-redirect</string>
++		<string>maps</string>
++		<string>mailto</string>
++		<string>sms</string>
++		<string>tel</string>
++		<string>shareddocuments</string>
++		<string>x-apple-health</string>
++		<string>mobilenotes</string>
++		<string>x-apple-reminder</string>
++		<string>calculator</string>
++		<string>compass</string>
++		<string>contacts</string>
++		<string>facetime</string>
++		<string>home</string>
++		<string>music</string>
++		<string>shoebox</string>
++	</array>
+ </dict>
+ </plist>
 diff --git a/Resources/TabIcons/about.png b/Resources/TabIcons/about.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..0f01b7c8fbeabb680652d1e20a10755c11f30e23
@@ -40829,6 +40878,88 @@ s$0z%Edt2T_w1zS3TeG?@{v8_sFT@FtQP(|px&QzG07*qoM6N<$f>Ug<^Z)<=
 literal 0
 HcmV?d00001
 
+diff --git a/Resources/Widget.entitlements b/Resources/Widget.entitlements
+new file mode 100644
+index 0000000..3390aca
+--- /dev/null
++++ b/Resources/Widget.entitlements
+@@ -0,0 +1,12 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<!-- 与主 App 共用 App Group 同步小组件配置。重签时主 App 与扩展须带同一个组，
++     否则桌面小组件只显示默认收纳（不影响主 App 液态开关）。 -->
++<dict>
++	<key>com.apple.security.application-groups</key>
++	<array>
++		<string>group.com.vct.glassforslabs</string>
++	</array>
++</dict>
++</plist>
+diff --git a/Resources/WidgetInfo.plist b/Resources/WidgetInfo.plist
+new file mode 100644
+index 0000000..2fba1be
+--- /dev/null
++++ b/Resources/WidgetInfo.plist
+@@ -0,0 +1,35 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++	<key>CFBundleDevelopmentRegion</key>
++	<string>zh-Hans</string>
++	<key>CFBundleDisplayName</key>
++	<string>69-X 小组件</string>
++	<key>CFBundleExecutable</key>
++	<string>ZhiBanGlassWidget</string>
++	<key>CFBundleIdentifier</key>
++	<string>com.vct.glassforslabs.widget</string>
++	<key>CFBundleInfoDictionaryVersion</key>
++	<string>6.0</string>
++	<key>CFBundleName</key>
++	<string>ZhiBanGlassWidget</string>
++	<key>CFBundlePackageType</key>
++	<string>XPC!</string>
++	<key>CFBundleShortVersionString</key>
++	<string>1.0</string>
++	<key>CFBundleSupportedPlatforms</key>
++	<array>
++		<string>iPhoneOS</string>
++	</array>
++	<key>CFBundleVersion</key>
++	<string>31</string>
++	<key>MinimumOSVersion</key>
++	<string>26.0</string>
++	<key>NSExtension</key>
++	<dict>
++		<key>NSExtensionPointIdentifier</key>
++		<string>com.apple.widgetkit-extension</string>
++	</dict>
++</dict>
++</plist>
+diff --git a/Resources/ZhiBanGlass.entitlements b/Resources/ZhiBanGlass.entitlements
+index 3f27d58..315a311 100644
+--- a/Resources/ZhiBanGlass.entitlements
++++ b/Resources/ZhiBanGlass.entitlements
+@@ -1,7 +1,15 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+-<!-- 默认不声明任何 entitlement。App Groups 与免费重签的描述文件冲突会导致启动白屏/黑屏/闪退；
+-     hotd0g 路线不需要 App Group。需要 worse_query 的高级签名请通过 ZB_ENTITLEMENTS 注入自己的 entitlements。 -->
+-<dict/>
++<!-- 仅声明小组件同步用的 App Group（与 Widget 扩展同组）。
++     历史上 App Groups 与免费重签描述文件冲突会导致白屏；用户证书 AppGroups
++     通配、工具原 ID 全权限签名，故声明此组。若重签后白屏/装不上，
++     把本文件改回空 dict 并删扩展即可回退（液态开关不受影响）。
++     需要 worse_query 的高级签名仍可用 ZB_ENTITLEMENTS 注入自己的 entitlements。 -->
++<dict>
++	<key>com.apple.security.application-groups</key>
++	<array>
++		<string>group.com.vct.glassforslabs</string>
++	</array>
++</dict>
+ </plist>
 diff --git a/Sources/ObjC/Hotd0gShim.m b/Sources/ObjC/Hotd0gShim.m
 index a314cc8..469e1ef 100644
 --- a/Sources/ObjC/Hotd0gShim.m
@@ -66960,6 +67091,383 @@ index 2e14c6c..fb81c6e 100644
      NSUInteger okCount = 0, failCount = 0, skipCount = 0;
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
+diff --git a/Sources/Shared/WidgetConfig.swift b/Sources/Shared/WidgetConfig.swift
+new file mode 100644
+index 0000000..37424e9
+--- /dev/null
++++ b/Sources/Shared/WidgetConfig.swift
+@@ -0,0 +1,202 @@
++import Foundation
++import SwiftUI
++import UIKit
++
++// MARK: - 小组件配置（主 App 与 Widget 扩展共用）
++// 配置经 App Group 的 UserDefaults 同步；签名未带 App Group 时回退到各自
++// 的 standard defaults（编辑页预览仍可用，桌面小组件显示默认收纳）。
++// 透明背景的壁纸裁切图存 App Group 容器文件，回退存 Documents。
++
++enum ZBWidgetShape: String, Codable, CaseIterable {
++    case rounded = "默认"
++    case circle = "圆形"
++    case bloom = "绽放"
++}
++
++enum ZBWidgetIconStyle: String, Codable, CaseIterable {
++    case nativeDark = "原生深色"
++    case neon = "Neon 霓虹"
++}
++
++enum ZBWidgetBackground: String, Codable, CaseIterable {
++    case system = "默认"
++    case image = "图片"
++    case gradient = "渐变"
++    case solid = "纯色"
++    case transparent = "透明"
++}
++
++enum ZBWidgetFontStyle: String, Codable, CaseIterable {
++    case `default` = "Default"
++    case bold = "粗体"
++    case light = "细体"
++    case rounded = "圆体"
++
++    var weekdayFont: Font {
++        switch self {
++        case .default: return .system(size: 34, weight: .semibold, design: .default)
++        case .bold: return .system(size: 34, weight: .heavy, design: .default)
++        case .light: return .system(size: 34, weight: .light, design: .default)
++        case .rounded: return .system(size: 34, weight: .bold, design: .rounded)
++        }
++    }
++}
++
++struct ZBWidgetConfig: Codable, Equatable {
++    var appIDs: [String] = ["wechat", "xhs", "alipay", "taobao",
++                             "bili", "spotify", "youtube", "threads"]
++    var shape: ZBWidgetShape = .bloom
++    var iconStyle: ZBWidgetIconStyle = .nativeDark
++    var glow: Bool = true
++    var background: ZBWidgetBackground = .system
++    var solidHex: String = "1C1C22"
++    var gradientIndex: Int = 0
++    var fontStyle: ZBWidgetFontStyle = .default
++    var showWeekday: Bool = true
++    // 透明背景对齐：壁纸截图里小组件所在位置（行从 1 起，小尺寸分左右列）
++    var transparentSize: String = "medium" // small / medium / large
++    var transparentRow: Int = 1
++    var transparentColumn: Int = 0 // 0 左 1 右（仅 small）
++
++    static let gradients: [[String]] = [
++        ["2B2B33", "101014"], ["3A2E4F", "14101F"], ["0F3B3A", "0A1414"],
++        ["4F2E1F", "1F120C"], ["1F3A5F", "0C1626"], ["5F1F3A", "260C18"],
++    ]
++}
++
++struct ZBMiniApp: Identifiable, Hashable {
++    let id: String
++    let name: String
++    let scheme: String // 点图标直达的 URL
++    let symbol: String // Neon 风格 / 无图标时的 SF Symbol
++    let neonHex: String
++    let iconName: String? // 包内 ModuleIcon_<id>Dark 图（有才填）
++    let isSystem: Bool
++
++    var url: URL? { URL(string: scheme) }
++}
++
++enum ZBMiniAppCatalog {
++    static let all: [ZBMiniApp] = [
++        // 我的应用（常用第三方）
++        .init(id: "wechat", name: "微信", scheme: "weixin://", symbol: "message.fill", neonHex: "2EE66B", iconName: "wechat", isSystem: false),
++        .init(id: "xhs", name: "小红书", scheme: "xhsdiscover://", symbol: "book.fill", neonHex: "FF3B5C", iconName: "xhs", isSystem: false),
++        .init(id: "qq", name: "QQ", scheme: "mqq://", symbol: "bubble.left.fill", neonHex: "3BA7FF", iconName: "qq", isSystem: false),
++        .init(id: "alipay", name: "支付宝", scheme: "alipay://", symbol: "yensign.circle.fill", neonHex: "4DA3FF", iconName: nil, isSystem: false),
++        .init(id: "taobao", name: "淘宝", scheme: "taobao://", symbol: "bag.fill", neonHex: "FF7A29", iconName: "taobao", isSystem: false),
++        .init(id: "jd", name: "京东", scheme: "openapp.jdmobile://", symbol: "cart.fill", neonHex: "FF4040", iconName: "jd", isSystem: false),
++        .init(id: "weibo", name: "微博", scheme: "sinaweibo://", symbol: "eye.fill", neonHex: "FFB020", iconName: "weibo", isSystem: false),
++        .init(id: "bili", name: "哔哩哔哩", scheme: "bilibili://", symbol: "play.tv.fill", neonHex: "FF7EB6", iconName: "bili", isSystem: false),
++        .init(id: "douyin", name: "抖音", scheme: "snssdk1128://", symbol: "music.note", neonHex: "E8E8FF", iconName: nil, isSystem: false),
++        .init(id: "tiktok", name: "TikTok", scheme: "snssdk1233://", symbol: "music.note", neonHex: "4DE8E0", iconName: "tiktok", isSystem: false),
++        .init(id: "x", name: "X", scheme: "twitter://", symbol: "xmark", neonHex: "FFFFFF", iconName: "x", isSystem: false),
++        .init(id: "instagram", name: "Instagram", scheme: "instagram://", symbol: "camera.fill", neonHex: "FF5CA8", iconName: "instagram", isSystem: false),
++        .init(id: "facebook", name: "Facebook", scheme: "fb://", symbol: "f.circle.fill", neonHex: "4D8DFF", iconName: "facebook", isSystem: false),
++        .init(id: "threads", name: "Threads", scheme: "barcelona://", symbol: "at", neonHex: "D8D8FF", iconName: nil, isSystem: false),
++        .init(id: "whatsapp", name: "WhatsApp", scheme: "whatsapp://", symbol: "phone.bubble.fill", neonHex: "2EE66B", iconName: nil, isSystem: false),
++        .init(id: "spotify", name: "Spotify", scheme: "spotify://", symbol: "music.note.list", neonHex: "1ED760", iconName: nil, isSystem: false),
++        .init(id: "youtube", name: "YouTube", scheme: "youtube://", symbol: "play.rectangle.fill", neonHex: "FF4040", iconName: nil, isSystem: false),
++        .init(id: "xianyu", name: "闲鱼", scheme: "fleamarket://", symbol: "fish.fill", neonHex: "FFD23F", iconName: "xianyu", isSystem: false),
++        .init(id: "wecom", name: "企业微信", scheme: "wxwork://", symbol: "briefcase.fill", neonHex: "3BA7FF", iconName: "wecom", isSystem: false),
++        // 系统应用
++        .init(id: "appstore", name: "App Store", scheme: "itms-apps://", symbol: "a.circle.fill", neonHex: "3BA7FF", iconName: nil, isSystem: true),
++        .init(id: "settings", name: "设置", scheme: "prefs:root=", symbol: "gearshape.fill", neonHex: "C8C8D8", iconName: nil, isSystem: true),
++        .init(id: "weather", name: "天气", scheme: "weather://", symbol: "cloud.sun.fill", neonHex: "FFD23F", iconName: nil, isSystem: true),
++        .init(id: "calendar", name: "日历", scheme: "calshow://", symbol: "calendar", neonHex: "FF5C5C", iconName: nil, isSystem: true),
++        .init(id: "clock", name: "时钟", scheme: "clock-alarm://", symbol: "clock.fill", neonHex: "FFFFFF", iconName: nil, isSystem: true),
++        .init(id: "photos", name: "照片", scheme: "photos-redirect://", symbol: "photo.fill", neonHex: "FFB020", iconName: nil, isSystem: true),
++        .init(id: "maps", name: "地图", scheme: "maps://", symbol: "map.fill", neonHex: "2EE66B", iconName: nil, isSystem: true),
++        .init(id: "mail", name: "邮件", scheme: "mailto:", symbol: "envelope.fill", neonHex: "4DA3FF", iconName: nil, isSystem: true),
++        .init(id: "messages", name: "信息", scheme: "sms:", symbol: "message.fill", neonHex: "2EE66B", iconName: nil, isSystem: true),
++        .init(id: "phone", name: "电话", scheme: "tel:", symbol: "phone.fill", neonHex: "2EE66B", iconName: nil, isSystem: true),
++        .init(id: "safari", name: "Safari", scheme: "https://", symbol: "safari.fill", neonHex: "3BA7FF", iconName: nil, isSystem: true),
++        .init(id: "files", name: "文件", scheme: "shareddocuments://", symbol: "folder.fill", neonHex: "4DA3FF", iconName: nil, isSystem: true),
++        .init(id: "health", name: "健康", scheme: "x-apple-health://", symbol: "heart.fill", neonHex: "FF5C7A", iconName: nil, isSystem: true),
++        .init(id: "notes", name: "备忘录", scheme: "mobilenotes://", symbol: "note.text", neonHex: "FFD23F", iconName: nil, isSystem: true),
++        .init(id: "reminders", name: "提醒事项", scheme: "x-apple-reminder://", symbol: "list.bullet.circle.fill", neonHex: "FF9F2E", iconName: nil, isSystem: true),
++        .init(id: "calculator", name: "计算器", scheme: "calculator://", symbol: "plus.forwardslash.minus", neonHex: "FF9F2E", iconName: nil, isSystem: true),
++        .init(id: "compass", name: "指南针", scheme: "compass://", symbol: "location.north.fill", neonHex: "FF5C5C", iconName: nil, isSystem: true),
++        .init(id: "contacts", name: "通讯录", scheme: "contacts://", symbol: "person.crop.circle.fill", neonHex: "C8C8D8", iconName: nil, isSystem: true),
++        .init(id: "facetime", name: "FaceTime", scheme: "facetime://", symbol: "video.fill", neonHex: "2EE66B", iconName: nil, isSystem: true),
++        .init(id: "home", name: "家庭", scheme: "home://", symbol: "house.fill", neonHex: "FFB020", iconName: nil, isSystem: true),
++        .init(id: "music", name: "音乐", scheme: "music://", symbol: "music.note", neonHex: "FF5C7A", iconName: nil, isSystem: true),
++        .init(id: "wallet", name: "钱包", scheme: "shoebox://", symbol: "wallet.pass.fill", neonHex: "FFFFFF", iconName: nil, isSystem: true),
++    ]
++
++    static func app(_ id: String) -> ZBMiniApp? { all.first { $0.id == id } }
++    static var mine: [ZBMiniApp] { all.filter { !$0.isSystem } }
++    static var system: [ZBMiniApp] { all.filter { $0.isSystem } }
++}
++
++enum ZBWidgetStore {
++    static let groupID = "group.com.vct.glassforslabs"
++    private static let key = "ZBWidgetConfigV1"
++
++    static var defaults: UserDefaults {
++        UserDefaults(suiteName: groupID) ?? .standard
++    }
++
++    static var containerURL: URL? {
++        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID)
++    }
++
++    static func load() -> ZBWidgetConfig {
++        guard let data = defaults.data(forKey: key),
++              let cfg = try? JSONDecoder().decode(ZBWidgetConfig.self, from: data)
++        else { return ZBWidgetConfig() }
++        return cfg
++    }
++
++    static func save(_ cfg: ZBWidgetConfig) {
++        if let data = try? JSONEncoder().encode(cfg) {
++            defaults.set(data, forKey: key)
++        }
++    }
++
++    static func reset() { defaults.removeObject(forKey: key) }
++
++    // 背景图（图片背景 / 透明壁纸裁切）共用一张落盘图
++    static var backgroundImageURL: URL {
++        if let dir = containerURL {
++            return dir.appendingPathComponent("ZBWidgetBackground.png")
++        }
++        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
++        return docs.appendingPathComponent("ZBWidgetBackground.png")
++    }
++
++    static func saveBackgroundImage(_ image: UIImage) {
++        if let data = image.pngData() {
++            try? data.write(to: backgroundImageURL, options: .atomic)
++        }
++    }
++
++    static func loadBackgroundImage() -> UIImage? {
++        UIImage(contentsOfFile: backgroundImageURL.path)
++    }
++
++    static func clearBackgroundImage() {
++        try? FileManager.default.removeItem(at: backgroundImageURL)
++    }
++}
++
++extension Color {
++    init(zbHex hex: String) {
++        var v: UInt64 = 0
++        Scanner(string: hex).scanHexInt64(&v)
++        self.init(red: Double((v >> 16) & 0xFF) / 255,
++                  green: Double((v >> 8) & 0xFF) / 255,
++                  blue: Double(v & 0xFF) / 255)
++    }
++}
++
++// 中文星期（替代 MON/TUE 英文显示）
++func zbChineseWeekday(_ date: Date) -> String {
++    let names = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
++    let idx = Calendar.current.component(.weekday, from: date) - 1
++    return names[max(0, min(6, idx))]
++}
++
++func zbChineseDate(_ date: Date) -> String {
++    let c = Calendar.current.dateComponents([.month, .day], from: date)
++    return "\(c.month ?? 1)月\(c.day ?? 1)日"
++}
+diff --git a/Sources/Shared/WidgetRenderView.swift b/Sources/Shared/WidgetRenderView.swift
+new file mode 100644
+index 0000000..03e984e
+--- /dev/null
++++ b/Sources/Shared/WidgetRenderView.swift
+@@ -0,0 +1,163 @@
++import SwiftUI
++import UIKit
++
++// 小组件本体渲染（桌面 Widget 与 App 内预览共用同一份，保证左右玻璃边对称：
++// 高光描边用左右镜像的水平渐变，内容区左右 padding 恒等）。
++
++struct ZBBloomShape: Shape {
++    var petals: Int = 9
++    var depth: CGFloat = 0.055
++    func path(in rect: CGRect) -> Path {
++        var p = Path()
++        let c = CGPoint(x: rect.midX, y: rect.midY)
++        let base = min(rect.width, rect.height) / 2
++        let steps = 180
++        for i in 0...steps {
++            let t = CGFloat(i) / CGFloat(steps) * 2 * .pi
++            let r = base * (1 - depth + depth * cos(CGFloat(petals) * t))
++            let pt = CGPoint(x: c.x + r * cos(t), y: c.y + r * sin(t))
++            if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
++        }
++        p.closeSubpath()
++        return p
++    }
++}
++
++struct ZBWidgetRenderView: View {
++    var config: ZBWidgetConfig
++    var date: Date = Date()
++    var maxApps: Int = 8
++    var interactive: Bool = true // 桌面小组件里用 Link 直达；预览里同样可点
++    var backgroundImage: UIImage? = nil
++
++    private var apps: [ZBMiniApp] {
++        Array(config.appIDs.compactMap { ZBMiniAppCatalog.app($0) }.prefix(maxApps))
++    }
++    private var columns: Int { maxApps <= 4 ? 2 : 4 }
++
++    var body: some View {
++        ZStack {
++            backgroundLayer
++            VStack(spacing: 8) {
++                if config.showWeekday {
++                    VStack(spacing: 2) {
++                        Text(zbChineseWeekday(date))
++                            .font(maxApps <= 4
++                                  ? .system(size: 20, weight: .bold)
++                                  : config.fontStyle.weekdayFont)
++                            .foregroundStyle(.white)
++                        if maxApps > 4 {
++                            Text(zbChineseDate(date))
++                                .font(.system(size: 13, weight: .medium))
++                                .foregroundStyle(.white.opacity(0.75))
++                        }
++                    }
++                }
++                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10),
++                                         count: columns),
++                          spacing: 10) {
++                    ForEach(apps) { app in iconCell(app) }
++                }
++            }
++            .padding(.horizontal, 16) // 左右等距
++            .padding(.vertical, 14)
++        }
++        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
++        .overlay { symmetricGlassEdge }
++    }
++
++    // 左右对称玻璃边：水平渐变左右同亮、中间渐隐，上下同理叠一层
++    private var symmetricGlassEdge: some View {
++        RoundedRectangle(cornerRadius: 24, style: .continuous)
++            .strokeBorder(
++                LinearGradient(colors: [.white.opacity(0.45), .white.opacity(0.06),
++                                        .white.opacity(0.06), .white.opacity(0.45)],
++                               startPoint: .leading, endPoint: .trailing),
++                lineWidth: 1)
++            .overlay {
++                RoundedRectangle(cornerRadius: 24, style: .continuous)
++                    .strokeBorder(
++                        LinearGradient(colors: [.white.opacity(0.35), .clear,
++                                                .clear, .white.opacity(0.18)],
++                                       startPoint: .top, endPoint: .bottom),
++                        lineWidth: 1)
++            }
++            .allowsHitTesting(false)
++    }
++
++    @ViewBuilder
++    private var backgroundLayer: some View {
++        switch config.background {
++        case .system:
++            Color(red: 0.11, green: 0.11, blue: 0.13)
++        case .solid:
++            Color(zbHex: config.solidHex)
++        case .gradient:
++            let pair = ZBWidgetConfig.gradients[
++                max(0, min(ZBWidgetConfig.gradients.count - 1, config.gradientIndex))]
++            LinearGradient(colors: [Color(zbHex: pair[0]), Color(zbHex: pair[1])],
++                           startPoint: .topLeading, endPoint: .bottomTrailing)
++        case .image, .transparent:
++            if let img = backgroundImage ?? ZBWidgetStore.loadBackgroundImage() {
++                Image(uiImage: img).resizable().scaledToFill()
++            } else {
++                Color(red: 0.11, green: 0.11, blue: 0.13)
++            }
++        }
++    }
++
++    @ViewBuilder
++    private func iconCell(_ app: ZBMiniApp) -> some View {
++        let cell = iconImage(app)
++            .frame(width: 46, height: 46)
++            .accessibilityLabel(app.name)
++        if interactive, let url = app.url {
++            Link(destination: url) { cell }
++        } else {
++            cell
++        }
++    }
++
++    @ViewBuilder
++    private func iconImage(_ app: ZBMiniApp) -> some View {
++        switch config.iconStyle {
++        case .neon:
++            let color = Color(zbHex: app.neonHex)
++            Image(systemName: app.symbol)
++                .font(.system(size: 26, weight: .regular))
++                .foregroundStyle(color)
++                .shadow(color: config.glow ? color.opacity(0.9) : .clear,
++                        radius: config.glow ? 7 : 0)
++                .shadow(color: config.glow ? color.opacity(0.45) : .clear,
++                        radius: config.glow ? 16 : 0)
++                .frame(width: 46, height: 46)
++        case .nativeDark:
++            Group {
++                if let name = app.iconName,
++                   let ui = UIImage(named: "ModuleIcon_\(name)Dark")
++                        ?? UIImage(named: "ModuleIcon_\(name)") {
++                    Image(uiImage: ui).resizable().interpolation(.high).scaledToFill()
++                } else {
++                    ZStack {
++                        Color.black.opacity(0.55)
++                        Image(systemName: app.symbol)
++                            .font(.system(size: 22, weight: .semibold))
++                            .foregroundStyle(Color(zbHex: app.neonHex))
++                    }
++                }
++            }
++            .frame(width: 46, height: 46)
++            .clipShape(shapeClip)
++            .shadow(color: config.glow ? Color(zbHex: app.neonHex).opacity(0.35) : .clear,
++                    radius: config.glow ? 6 : 0)
++        }
++    }
++
++    private var shapeClip: AnyShape {
++        switch config.shape {
++        case .rounded: return AnyShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
++        case .circle: return AnyShape(Circle())
++        case .bloom: return AnyShape(ZBBloomShape())
++        }
++    }
++}
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
 index 356e159..7a4fece 100644
 --- a/Sources/Swift/AboutView.swift
@@ -67710,7 +68218,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..51c583b 100644
+index 7bd226e..dd4698f 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -67739,7 +68247,7 @@ index 7bd226e..51c583b 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,431 @@ struct ModuleIcon: View {
+@@ -31,136 +32,436 @@ struct ModuleIcon: View {
      }
  }
  
@@ -67941,7 +68449,7 @@ index 7bd226e..51c583b 100644
 +                    if changed {
 +                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
 +                    }
-                 }
++                }
 +        )
 +        .accessibilityAddTraits(.isButton)
 +        .accessibilityValue(isOn ? "开" : "关")
@@ -67965,16 +68473,7 @@ index 7bd226e..51c583b 100644
 +                Color.clear.glassEffect(.regular.interactive(), in: Capsule(style: .continuous))
 +            } else {
 +                Capsule(style: .continuous).fill(.ultraThinMaterial)
-             }
--            .environment(\.editMode, .constant(selecting ? .active : .inactive))
--            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
--            .toolbar {
--                if selecting {
--                    ToolbarItem(placement: .topBarLeading) {
--                        let allSelected = selectedIDs.count == AppModule.all.count
--                        Button(allSelected ? "取消全选" : "全选") {
--                            selectedIDs = allSelected ? [] : Set(AppModule.all.map(\.id))
--                        }
++            }
 +            // 选中发光：浅=暖光，深=暖白光
 +            Ellipse()
 +                .fill(RadialGradient(colors: sel == 0 ? [Color(red: 1, green: 0.8, blue: 0.45), Color(red: 1, green: 0.65, blue: 0.25).opacity(0.6), .clear]
@@ -67994,8 +68493,17 @@ index 7bd226e..51c583b 100644
 +                        .font(.system(size: 12, weight: .semibold))
 +                        .foregroundStyle(sel == i ? Color.primary : Color.primary.opacity(0.55))
 +                        .frame(width: 28, height: 23)
-+                }
-+            }
+                 }
+             }
+-            .environment(\.editMode, .constant(selecting ? .active : .inactive))
+-            .navigationTitle(selecting ? "已选 \(selectedIDs.count) 个应用" : "直板也要玻璃")
+-            .toolbar {
+-                if selecting {
+-                    ToolbarItem(placement: .topBarLeading) {
+-                        let allSelected = selectedIDs.count == AppModule.all.count
+-                        Button(allSelected ? "取消全选" : "全选") {
+-                            selectedIDs = allSelected ? [] : Set(AppModule.all.map(\.id))
+-                        }
 +            .padding(.top, 3)
 +        }
 +        .frame(width: 32, height: 53)
@@ -68247,11 +68755,16 @@ index 7bd226e..51c583b 100644
 -                WhatsNewView()
 -                    .interactiveDismissDisabled()
 +            Tab(value: 2) {
++                NavigationStack { WidgetTabView() }
++            } label: {
++                Label("小组件", systemImage: "square.grid.2x2")
+             }
++            Tab(value: 3) {
 +                NavigationStack { AboutView() }
 +            } label: {
 +                Label("关于", systemImage: "info.circle")
-             }
-         }
++            }
++        }
 +        .tint(.orange)
 +        .background(appearance == 0 ? Color(red: 230/255, green: 232/255, blue: 233/255) : Color.black)
 +        .preferredColorScheme(appearance == 0 ? .light : .dark)
@@ -68271,13 +68784,13 @@ index 7bd226e..51c583b 100644
 +        .sheet(isPresented: $state.showWhatsNew) {
 +            WhatsNewView()
 +                .interactiveDismissDisabled()
-+        }
+         }
      }
 -
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +466,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +471,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -68356,6 +68869,446 @@ index 170f338..ed79f2d 100644
                  .font(.subheadline)
                  .fixedSize(horizontal: false, vertical: true)
          }
+diff --git a/Sources/Swift/WidgetTabView.swift b/Sources/Swift/WidgetTabView.swift
+new file mode 100644
+index 0000000..af18c21
+--- /dev/null
++++ b/Sources/Swift/WidgetTabView.swift
+@@ -0,0 +1,434 @@
++import SwiftUI
++import PhotosUI
++import WidgetKit
++
++// 「小组件」页：照 Koco 编辑页做——顶部预览、迷你应用、形状、图标风格、
++// 辉光、背景（默认/图片/渐变/纯色/透明）、字体样式，底部删除/保存。
++// 保存后写 App Group 并刷新桌面小组件；点桌面图标经 URL scheme 直达。
++
++struct WidgetTabView: View {
++    @State private var config = ZBWidgetStore.load()
++    @State private var savedConfig = ZBWidgetStore.load()
++    @State private var showPicker = false
++    @State private var showStyles = false
++    @State private var photoItem: PhotosPickerItem? = nil
++    @State private var bgImage: UIImage? = ZBWidgetStore.loadBackgroundImage()
++    @State private var offsetX: Double = 0
++    @State private var offsetY: Double = 0
++    @State private var toast: String? = nil
++
++    var body: some View {
++        ScrollView {
++            VStack(spacing: 18) {
++                ZBWidgetRenderView(config: config, maxApps: 8,
++                                   interactive: false, backgroundImage: bgImage)
++                    .frame(height: config.showWeekday ? 240 : 170)
++                    .padding(.horizontal, 4)
++
++                section("迷你应用") {
++                    HStack(spacing: 10) {
++                        Button { showPicker = true } label: {
++                            HStack(spacing: -6) {
++                                ForEach(Array(config.appIDs.prefix(5)), id: \.self) { id in
++                                    if let app = ZBMiniAppCatalog.app(id) {
++                                        miniGlyph(app)
++                                    }
++                                }
++                                Text("···").foregroundStyle(.secondary)
++                                    .padding(.leading, 10)
++                                Spacer()
++                            }
++                            .padding(.horizontal, 14)
++                            .frame(height: 52)
++                            .background(cardBG)
++                        }
++                        .buttonStyle(.plain)
++                        Button { showStyles = true } label: {
++                            Label(config.iconStyle.rawValue, systemImage: "paintbrush.pointed.fill")
++                                .font(.system(size: 14, weight: .medium))
++                                .padding(.horizontal, 14)
++                                .frame(height: 52)
++                                .background(cardBG)
++                        }
++                        .buttonStyle(.plain)
++                    }
++                    segmented(ZBWidgetShape.allCases, selection: $config.shape) { $0.rawValue }
++                    if config.iconStyle == .neon {
++                        Toggle("辉光效果", isOn: $config.glow)
++                            .padding(.horizontal, 14)
++                            .frame(height: 52)
++                            .background(cardBG)
++                    }
++                }
++
++                section("背景") {
++                    segmented(ZBWidgetBackground.allCases, selection: $config.background) { $0.rawValue }
++                    backgroundOptions
++                }
++
++                section("字体样式") {
++                    HStack {
++                        Image(systemName: "textformat")
++                        Toggle("显示中文星期", isOn: $config.showWeekday)
++                    }
++                    .padding(.horizontal, 14)
++                    .frame(height: 52)
++                    .background(cardBG)
++                    segmented(ZBWidgetFontStyle.allCases, selection: $config.fontStyle) { $0.rawValue }
++                }
++
++                HStack(spacing: 12) {
++                    Button(role: .destructive) {
++                        config = ZBWidgetConfig()
++                        ZBWidgetStore.reset()
++                        ZBWidgetStore.clearBackgroundImage()
++                        bgImage = nil
++                        savedConfig = config
++                        WidgetCenter.shared.reloadAllTimelines()
++                        toast = "已删除，恢复默认收纳"
++                    } label: {
++                        Text("删除").frame(maxWidth: .infinity).frame(height: 52)
++                            .background(cardBG)
++                    }
++                    .buttonStyle(.plain)
++                    Button {
++                        ZBWidgetStore.save(config)
++                        savedConfig = config
++                        WidgetCenter.shared.reloadAllTimelines()
++                        toast = "已保存，去桌面添加 69-X 小组件"
++                    } label: {
++                        Text("保存").fontWeight(.semibold)
++                            .foregroundStyle(Color.black)
++                            .frame(maxWidth: .infinity).frame(height: 52)
++                            .background(Color.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
++                    }
++                    .buttonStyle(.plain)
++                }
++                if let toast {
++                    Text(toast).font(.footnote).foregroundStyle(.secondary)
++                }
++                Text("桌面长按空白处 → 编辑 → 添加小组件 → 选 69-X。点图标直接打开对应应用；没装的应用点了没反应。")
++                    .font(.footnote).foregroundStyle(.secondary)
++                    .multilineTextAlignment(.center)
++            }
++            .padding(.horizontal, 18)
++            .padding(.top, 12)
++            .padding(.bottom, 96)
++        }
++        .navigationTitle("小组件")
++        .sheet(isPresented: $showPicker) {
++            MiniAppPickerView(selected: $config.appIDs)
++        }
++        .sheet(isPresented: $showStyles) {
++            IconStylePickerView(selection: $config.iconStyle)
++        }
++        .onChange(of: photoItem) { _, item in
++            guard let item else { return }
++            Task {
++                if let data = try? await item.loadTransferable(type: Data.self),
++                   let img = UIImage(data: data) {
++                    await MainActor.run { applyPickedImage(img) }
++                }
++            }
++        }
++    }
++
++    private var cardBG: some View {
++        RoundedRectangle(cornerRadius: 16, style: .continuous)
++            .fill(Color.primary.opacity(0.08))
++    }
++
++    private func section<Content: View>(_ title: String,
++                                        @ViewBuilder content: () -> Content) -> some View {
++        VStack(alignment: .leading, spacing: 10) {
++            Text(title).font(.headline)
++            content()
++        }
++        .frame(maxWidth: .infinity, alignment: .leading)
++    }
++
++    private func segmented<T: Hashable>(_ options: [T], selection: Binding<T>,
++                                        label: @escaping (T) -> String) -> some View {
++        HStack(spacing: 4) {
++            ForEach(options, id: \.self) { opt in
++                Button { selection.wrappedValue = opt } label: {
++                    Text(label(opt))
++                        .font(.system(size: 14, weight: .medium))
++                        .foregroundStyle(selection.wrappedValue == opt
++                                         ? Color.primary : Color.secondary)
++                        .frame(maxWidth: .infinity).frame(height: 44)
++                        .background(selection.wrappedValue == opt
++                                    ? Color.primary.opacity(0.16) : Color.clear,
++                                    in: RoundedRectangle(cornerRadius: 12, style: .continuous))
++                }
++                .buttonStyle(.plain)
++            }
++        }
++        .padding(4)
++        .background(cardBG)
++    }
++
++    private func miniGlyph(_ app: ZBMiniApp) -> some View {
++        Group {
++            if config.iconStyle == .nativeDark, let name = app.iconName,
++               let ui = UIImage(named: "ModuleIcon_\(name)Dark") {
++                Image(uiImage: ui).resizable().scaledToFill()
++            } else {
++                Image(systemName: app.symbol)
++                    .foregroundStyle(Color(zbHex: app.neonHex))
++                    .frame(width: 30, height: 30)
++                    .background(Color.black.opacity(0.5))
++            }
++        }
++        .frame(width: 30, height: 30)
++        .clipShape(Circle())
++        .overlay { Circle().strokeBorder(Color.black.opacity(0.4), lineWidth: 1) }
++    }
++
++    @ViewBuilder
++    private var backgroundOptions: some View {
++        switch config.background {
++        case .system:
++            EmptyView()
++        case .solid:
++            HStack(spacing: 10) {
++                ForEach(["1C1C22", "000000", "2E2A26", "1F2A24", "26203A", "3A2020"],
++                        id: \.self) { hex in
++                    Button { config.solidHex = hex } label: {
++                        Circle().fill(Color(zbHex: hex)).frame(width: 36, height: 36)
++                            .overlay {
++                                Circle().strokeBorder(
++                                    config.solidHex == hex ? Color.orange : Color.white.opacity(0.25),
++                                    lineWidth: 2)
++                            }
++                    }
++                    .buttonStyle(.plain)
++                }
++                Spacer()
++            }
++            .padding(.horizontal, 14).frame(height: 52).background(cardBG)
++        case .gradient:
++            HStack(spacing: 10) {
++                ForEach(Array(ZBWidgetConfig.gradients.enumerated()), id: \.offset) { i, pair in
++                    Button { config.gradientIndex = i } label: {
++                        RoundedRectangle(cornerRadius: 10, style: .continuous)
++                            .fill(LinearGradient(colors: [Color(zbHex: pair[0]), Color(zbHex: pair[1])],
++                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
++                            .frame(width: 44, height: 36)
++                            .overlay {
++                                RoundedRectangle(cornerRadius: 10, style: .continuous)
++                                    .strokeBorder(config.gradientIndex == i
++                                                  ? Color.orange : Color.white.opacity(0.25),
++                                                  lineWidth: 2)
++                            }
++                    }
++                    .buttonStyle(.plain)
++                }
++                Spacer()
++            }
++            .padding(.horizontal, 14).frame(height: 52).background(cardBG)
++        case .image:
++            PhotosPicker(selection: $photoItem, matching: .images) {
++                Label(bgImage == nil ? "选一张背景图" : "换一张背景图",
++                      systemImage: "photo")
++                    .frame(maxWidth: .infinity).frame(height: 52).background(cardBG)
++            }
++        case .transparent:
++            VStack(alignment: .leading, spacing: 10) {
++                Text("先在桌面空白页截图（长按空白处进编辑状态截一张空桌面），再选进来；按小组件将放的位置裁切对齐，看起来就是透明的。")
++                    .font(.footnote).foregroundStyle(.secondary)
++                segmented(["small", "medium", "large"],
++                          selection: $config.transparentSize) {
++                    $0 == "small" ? "小" : ($0 == "medium" ? "中" : "大")
++                }
++                Stepper("第 \(config.transparentRow) 行", value: $config.transparentRow, in: 1...6)
++                    .padding(.horizontal, 14).frame(height: 48).background(cardBG)
++                if config.transparentSize == "small" {
++                    segmented([0, 1], selection: $config.transparentColumn) {
++                        $0 == 0 ? "左列" : "右列"
++                    }
++                }
++                HStack {
++                    Text("微调").font(.footnote).foregroundStyle(.secondary)
++                    Slider(value: $offsetX, in: -40...40)
++                    Slider(value: $offsetY, in: -40...40)
++                }
++                PhotosPicker(selection: $photoItem, matching: .images) {
++                    Label("选壁纸截图并对齐", systemImage: "rectangle.dashed")
++                        .frame(maxWidth: .infinity).frame(height: 52).background(cardBG)
++                }
++            }
++        }
++    }
++
++    private func applyPickedImage(_ img: UIImage) {
++        let out: UIImage
++        if config.background == .transparent {
++            out = Self.cropWallpaper(img, config: config,
++                                     offsetX: CGFloat(offsetX), offsetY: CGFloat(offsetY)) ?? img
++        } else {
++            out = img
++        }
++        bgImage = out
++        ZBWidgetStore.saveBackgroundImage(out)
++        toast = config.background == .transparent
++            ? "已按位置裁切，保存后桌面上核对对齐" : "背景图已选，记得保存"
++    }
++
++    // 按桌面网格估算裁切：以截图宽为基准换算 pt（Air 420pt 宽为参考），
++    // 小组件尺寸 小 170×170 / 中 364×170 / 大 364×382，左右边距各 24，
++    // 首行顶部约 96pt，行距 188pt。真机网格有偏差时用微调滑杆修正。
++    static func cropWallpaper(_ img: UIImage, config: ZBWidgetConfig,
++                              offsetX: CGFloat, offsetY: CGFloat) -> UIImage? {
++        guard let cg = img.cgImage else { return nil }
++        let pxW = CGFloat(cg.width), pxH = CGFloat(cg.height)
++        let scale = pxW / 420.0
++        let sizePt: CGSize
++        switch config.transparentSize {
++        case "small": sizePt = CGSize(width: 170, height: 170)
++        case "large": sizePt = CGSize(width: 364, height: 382)
++        default: sizePt = CGSize(width: 364, height: 170)
++        }
++        var xPt: CGFloat = 24
++        if config.transparentSize == "small" && config.transparentColumn == 1 {
++            xPt = 420 - 24 - 170
++        }
++        let yPt: CGFloat = 96 + CGFloat(max(1, config.transparentRow) - 1) * 188
++        let rect = CGRect(x: (xPt + offsetX) * scale,
++                          y: (yPt + offsetY) * scale,
++                          width: sizePt.width * scale,
++                          height: sizePt.height * scale)
++            .intersection(CGRect(x: 0, y: 0, width: pxW, height: pxH))
++        guard rect.width > 10, rect.height > 10,
++              let cropped = cg.cropping(to: rect) else { return nil }
++        return UIImage(cgImage: cropped, scale: img.scale, orientation: .up)
++    }
++}
++
++// MARK: - 选应用（我的应用 / 系统应用）
++
++struct MiniAppPickerView: View {
++    @Binding var selected: [String]
++    @Environment(\.dismiss) private var dismiss
++    @State private var tab = 0
++
++    var body: some View {
++        NavigationStack {
++            VStack(spacing: 12) {
++                Picker("", selection: $tab) {
++                    Text("我的应用").tag(0)
++                    Text("系统应用").tag(1)
++                }
++                .pickerStyle(.segmented)
++                .padding(.horizontal, 18)
++                ScrollView {
++                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12),
++                                             count: 4), spacing: 18) {
++                        ForEach(tab == 0 ? ZBMiniAppCatalog.mine : ZBMiniAppCatalog.system) { app in
++                            cell(app)
++                        }
++                    }
++                    .padding(.horizontal, 18)
++                    .padding(.bottom, 24)
++                }
++                Text("已选 \(selected.count) 个（最多 12 个，桌面按尺寸显示前 4/8/12 个）")
++                    .font(.footnote).foregroundStyle(.secondary)
++            }
++            .navigationTitle("迷你应用")
++            .navigationBarTitleDisplayMode(.inline)
++            .toolbar {
++                ToolbarItem(placement: .confirmationAction) {
++                    Button("完成") { dismiss() }
++                }
++            }
++        }
++    }
++
++    private func cell(_ app: ZBMiniApp) -> some View {
++        let on = selected.contains(app.id)
++        return Button {
++            if on {
++                selected.removeAll { $0 == app.id }
++            } else if selected.count < 12 {
++                selected.append(app.id)
++            }
++        } label: {
++            VStack(spacing: 6) {
++                ZStack(alignment: .topTrailing) {
++                    Group {
++                        if let name = app.iconName,
++                           let ui = UIImage(named: "ModuleIcon_\(name)Dark") {
++                            Image(uiImage: ui).resizable().scaledToFill()
++                        } else {
++                            ZStack {
++                                Color.black.opacity(0.55)
++                                Image(systemName: app.symbol)
++                                    .font(.system(size: 24, weight: .semibold))
++                                    .foregroundStyle(Color(zbHex: app.neonHex))
++                            }
++                        }
++                    }
++                    .frame(width: 56, height: 56)
++                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
++                    if on {
++                        Image(systemName: "checkmark.circle.fill")
++                            .foregroundStyle(.orange)
++                            .background(Circle().fill(Color.black))
++                            .offset(x: 6, y: -6)
++                    }
++                }
++                Text(app.name).font(.system(size: 12))
++                    .foregroundStyle(on ? Color.primary : Color.secondary)
++                    .lineLimit(1)
++            }
++        }
++        .buttonStyle(.plain)
++    }
++}
++
++// MARK: - 图标风格（先做原生深色 + Neon 霓虹）
++
++struct IconStylePickerView: View {
++    @Binding var selection: ZBWidgetIconStyle
++    @Environment(\.dismiss) private var dismiss
++
++    var body: some View {
++        NavigationStack {
++            VStack(spacing: 14) {
++                styleCard(.nativeDark, title: "原生深色",
++                          desc: "应用原图标深色版，形状可选默认/圆形/绽放")
++                styleCard(.neon, title: "Neon 霓虹",
++                          desc: "线条图标霓虹发光，可开关辉光效果")
++                Spacer()
++            }
++            .padding(18)
++            .navigationTitle("选取图标风格")
++            .navigationBarTitleDisplayMode(.inline)
++            .toolbar {
++                ToolbarItem(placement: .confirmationAction) {
++                    Button("完成") { dismiss() }
++                }
++            }
++        }
++        .presentationDetents([.medium])
++    }
++
++    private func styleCard(_ style: ZBWidgetIconStyle, title: String, desc: String) -> some View {
++        Button { selection = style } label: {
++            HStack(spacing: 12) {
++                VStack(alignment: .leading, spacing: 4) {
++                    Text(title).font(.headline).foregroundStyle(Color.primary)
++                    Text(desc).font(.footnote).foregroundStyle(.secondary)
++                }
++                Spacer()
++                if selection == style {
++                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.orange)
++                }
++            }
++            .padding(16)
++            .background(Color.primary.opacity(0.08),
++                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
++        }
++        .buttonStyle(.plain)
++    }
++}
 diff --git a/Sources/Swift/ZhiBanGlassApp.swift b/Sources/Swift/ZhiBanGlassApp.swift
 index 4e0087d..e55be1f 100644
 --- a/Sources/Swift/ZhiBanGlassApp.swift
@@ -68392,8 +69345,87 @@ index 4e0087d..e55be1f 100644
 +        app.setAlternateIconName(target) { _ in }
 +    }
 +}
+diff --git a/Sources/Widget/ZhiBanGlassWidget.swift b/Sources/Widget/ZhiBanGlassWidget.swift
+new file mode 100644
+index 0000000..da29c9f
+--- /dev/null
++++ b/Sources/Widget/ZhiBanGlassWidget.swift
+@@ -0,0 +1,73 @@
++import WidgetKit
++import SwiftUI
++
++// 桌面收纳小组件：点图标经 URL scheme 直达应用（Link，无二次跳转）。
++// 配置由主 App「小组件」页写入 App Group，保存时 reloadAllTimelines。
++
++struct ZBWidgetEntry: TimelineEntry {
++    let date: Date
++    let config: ZBWidgetConfig
++}
++
++struct ZBWidgetProvider: TimelineProvider {
++    func placeholder(in context: Context) -> ZBWidgetEntry {
++        ZBWidgetEntry(date: Date(), config: ZBWidgetConfig())
++    }
++
++    func getSnapshot(in context: Context, completion: @escaping (ZBWidgetEntry) -> Void) {
++        completion(ZBWidgetEntry(date: Date(), config: ZBWidgetStore.load()))
++    }
++
++    func getTimeline(in context: Context, completion: @escaping (Timeline<ZBWidgetEntry>) -> Void) {
++        let now = Date()
++        let cfg = ZBWidgetStore.load()
++        // 每小时一条、跨午夜星期自动变中文新一天
++        var entries: [ZBWidgetEntry] = []
++        for h in 0..<12 {
++            if let d = Calendar.current.date(byAdding: .hour, value: h, to: now) {
++                entries.append(ZBWidgetEntry(date: d, config: cfg))
++            }
++        }
++        completion(Timeline(entries: entries, policy: .atEnd))
++    }
++}
++
++struct ZBWidgetEntryView: View {
++    var entry: ZBWidgetEntry
++    @Environment(\.widgetFamily) private var family
++
++    private var maxApps: Int {
++        switch family {
++        case .systemSmall: return 4
++        case .systemLarge: return 12
++        default: return 8
++        }
++    }
++
++    var body: some View {
++        ZBWidgetRenderView(config: entry.config, date: entry.date,
++                           maxApps: maxApps, interactive: true)
++            .containerBackground(for: .widget) { Color.clear }
++    }
++}
++
++struct ZhiBanGlassWidget: Widget {
++    let kind = "69XWidget"
++
++    var body: some WidgetConfiguration {
++        StaticConfiguration(kind: kind, provider: ZBWidgetProvider()) { entry in
++            ZBWidgetEntryView(entry: entry)
++        }
++        .configurationDisplayName("69-X 收纳")
++        .description("迷你应用收纳，点图标直接打开。样式在 69-X 的「小组件」页里改。")
++        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
++        .contentMarginsDisabled()
++    }
++}
++
++@main
++struct ZhiBanGlassWidgetBundle: WidgetBundle {
++    var body: some Widget {
++        ZhiBanGlassWidget()
++    }
++}
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..85c11cf 100755
+index b6fd1cb..61ad2b7 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -68405,7 +69437,7 @@ index b6fd1cb..85c11cf 100755
  
  echo "== 1/5 编译 Objective-C =="
  for f in Sources/ObjC/*.m Sources/ObjC/IoSBosed/*.m; do
-@@ -34,9 +34,12 @@ for f in Sources/ObjC/*.m Sources/ObjC/IoSBosed/*.m; do
+@@ -34,11 +34,14 @@ for f in Sources/ObjC/*.m Sources/ObjC/IoSBosed/*.m; do
      -Wno-deprecated-declarations -Wno-arc-performSelector-leaks -Wno-format \
      -c "$f" -o "$BUILD/obj/$b.o"
  done
@@ -68417,14 +69449,17 @@ index b6fd1cb..85c11cf 100755
 -(cd "$BUILD/swiftobj" && rm -f ./*.o && xcrun swiftc -sdk "$SDK" -target "$TARGET" -parse-as-library -O \
 +(cd "$BUILD/swiftobj" && rm -f ./*.o(N) && xcrun swiftc -sdk "$SDK" -target "$TARGET" -parse-as-library -O \
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
-   -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
+-  -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
++  -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift "$ROOT"/Sources/Shared/*.swift)
  
+ echo "== 3/5 链接 =="
+ APP="$BUILD/Payload/$APPNAME.app"
 @@ -48,28 +51,100 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
 -  -framework FileProvider -framework CoreGraphics -framework Combine -lz -lobjc -Wl,-ObjC
-+  -framework FileProvider -framework CoreGraphics -framework Combine -lz -lsqlite3 -lobjc -Wl,-ObjC
++  -framework FileProvider -framework CoreGraphics -framework Combine -framework WidgetKit -framework PhotosUI -lz -lsqlite3 -lobjc -Wl,-ObjC
  
 +# 69-X 定稿图标：仓库根目录 69x-icon.png 存在时，生成各尺寸覆盖 appiconset
 +if [ -f "$ROOT/69x-icon.png" ]; then
@@ -68524,3 +69559,33 @@ index b6fd1cb..85c11cf 100755
  cp Resources/XHS-activation-profile.json "$APP/XHS-activation-profile.json"
  cp Resources/XHS-phone-profile.json "$APP/XHS-phone-profile.json"
  cp Resources/AnimationManifest.json "$APP/AnimationManifest.json"
+@@ -77,6 +152,29 @@ cp Resources/NativeIconManifest.json "$APP/NativeIconManifest.json"
+ if [ -d Resources/TabbarAnimation ]; then cp -R Resources/TabbarAnimation "$APP/TabbarAnimation"; fi
+ printf 'APPL????' > "$APP/PkgInfo"
+ 
++
++echo "== 4.5/5 编译桌面小组件扩展 =="
++WIDGET="$APP/PlugIns/ZhiBanGlassWidget.appex"
++mkdir -p "$BUILD/widgetobj" "$WIDGET"
++(cd "$BUILD/widgetobj" && rm -f ./*.o(N) && xcrun swiftc -sdk "$SDK" -target "$TARGET" -parse-as-library -O \
++  -application-extension -module-name ZhiBanGlassWidget -Xfrontend -disable-sandbox \
++  -c "$ROOT"/Sources/Shared/*.swift "$ROOT"/Sources/Widget/*.swift)
++xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$WIDGET/ZhiBanGlassWidget" \
++  "$BUILD"/widgetobj/*.o \
++  -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
++  -framework UIKit -framework SwiftUI -framework Foundation -framework WidgetKit -lobjc
++cp Resources/WidgetInfo.plist "$WIDGET/Info.plist"
++for ic in Resources/AppIcons/*.png; do
++  [ -f "$ic" ] || continue
++  cp "$ic" "$WIDGET/ModuleIcon_$(basename "$ic" .png).png"
++done
++for ic in Resources/AppIconsDark/*.png; do
++  [ -f "$ic" ] || continue
++  cp "$ic" "$WIDGET/ModuleIcon_$(basename "$ic" .png)Dark.png"
++done
++printf 'XPC!????' > "$WIDGET/PkgInfo"
++codesign -f -s - --entitlements Resources/Widget.entitlements "$WIDGET"
++
+ echo "== 5/5 签名 + 打包 =="
+ # 默认 entitlements 为空（不含 App Groups），避免免费重签冲突导致白屏/黑屏；
+ # 需要 worse_query 的高级签名可用 ZB_ENTITLEMENTS 指向自己的 entitlements。
