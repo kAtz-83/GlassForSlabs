@@ -85384,10 +85384,10 @@ index 0000000..8545517
 +}
 diff --git a/Sources/Swift/SM_Shim.swift b/Sources/Swift/SM_Shim.swift
 new file mode 100644
-index 0000000..8c94967
+index 0000000..da0c35b
 --- /dev/null
 +++ b/Sources/Swift/SM_Shim.swift
-@@ -0,0 +1,298 @@
+@@ -0,0 +1,320 @@
 +// SM_Shim.swift — 69-X 适配层
 +// Samae 移植模块统一走 Hotd0g.* 访问文件；这里把这套 API 接到 69-X 现有的
 +// iCloud 云盘载体（ZBBackend.grantAccess，hotd0g 优先），不让用户再选文件夹。
@@ -85429,6 +85429,28 @@ index 0000000..8c94967
 +    /// 69-X 载体是 iCloud 云盘，无需发现本地载体文件夹。
 +    @discardableResult
 +    static func autoDiscoverCarrier() -> Bool { true }
++
++    // MARK: - MCM class-7 令牌根登记（SM_MCMExploit 用）
++    private static var tokenRoots: [String] = []
++
++    static func adoptTokenRoot(_ path: String) {
++        withLock {
++            if !tokenRoots.contains(path) { tokenRoots.append(path) }
++        }
++    }
++
++    static func hasTokenCoverage(for path: String) -> Bool {
++        withLock {
++            tokenRoots.contains { path == $0 || path.hasPrefix($0 + "/") }
++        }
++    }
++
++    static func isMCMContainerPath(_ path: String) -> Bool {
++        path.hasPrefix("/var/mobile/Containers/")
++            || path.hasPrefix("/private/var/mobile/Containers/")
++            || path.hasPrefix("/var/containers/")
++            || path.hasPrefix("/private/var/containers/")
++    }
 +
 +    static func grant(_ path: String) throws {
 +        if access(path, W_OK) == 0 { return }
