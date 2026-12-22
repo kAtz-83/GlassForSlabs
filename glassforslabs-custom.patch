@@ -38200,7 +38200,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..8d2075b 100644
+index 0626c48..aea8e3c 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38256,7 +38256,7 @@ index 0626c48..8d2075b 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>33</string>
++	<string>34</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73042,7 +73042,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..26e63b4 100644
+index 356e159..9610e99 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73284,7 +73284,7 @@ index 356e159..26e63b4 100644
              Section {
                  Picker("利用链", selection: $preferWorseQuery) {
                      Text("hotd0g").tag(false)
-@@ -249,50 +259,44 @@ struct AboutView: View {
+@@ -249,50 +259,45 @@ struct AboutView: View {
                  }
              }
  
@@ -73314,6 +73314,7 @@ index 356e159..26e63b4 100644
 -            }
          }
          .listStyle(.insetGrouped)
++        .themedScreenBackground(themeID)
          .scrollEdgeEffectStyle(.soft, for: .vertical)
 -        .navigationTitle("关于")
 +        .navigationTitle("设置")
@@ -73363,7 +73364,7 @@ index 356e159..26e63b4 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -510,7 +514,7 @@ struct InstallGuideView: View {
+@@ -510,7 +515,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -73372,7 +73373,7 @@ index 356e159..26e63b4 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +545,33 @@ struct InstallGuideView: View {
+@@ -541,3 +546,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -73380,6 +73381,7 @@ index 356e159..26e63b4 100644
 +// MARK: - 备份页
 +
 +struct BackupTabView: View {
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    var body: some View {
 +        List {
 +            Section {
@@ -73403,6 +73405,7 @@ index 356e159..26e63b4 100644
 +            }
 +        }
 +        .listStyle(.insetGrouped)
++        .themedScreenBackground(themeID)
 +        .navigationTitle("备份")
 +    }
 +}
@@ -73884,7 +73887,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..7b1f4ae 100644
+index 7bd226e..d7391d8 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -73913,7 +73916,7 @@ index 7bd226e..7b1f4ae 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,387 @@ struct ModuleIcon: View {
+@@ -31,136 +32,392 @@ struct ModuleIcon: View {
      }
  }
  
@@ -74250,13 +74253,17 @@ index 7bd226e..7b1f4ae 100644
 +    private func moduleCard(_ module: AppModule) -> some View {
 +        NavigationLink(value: module) {
 +            HStack(alignment: .center, spacing: 10) {
-+                ModuleIcon(module: module, size: 52)
++                ModuleIcon(module: module, size: 40)
++                Text(module.title)
++                    .font(.system(size: 15, weight: .medium))
++                    .foregroundStyle(.primary)
++                    .lineLimit(1)
 +                Spacer(minLength: 0)
 +                Color.clear.frame(width: 44, height: 24)
 +            }
 +            .padding(.horizontal, 12)
 +            .padding(.vertical, 6)
-+            .frame(maxWidth: .infinity, minHeight: 65, alignment: .center)
++            .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
 +            .background { glassCardBackground() }
 +            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 +        }
@@ -74326,6 +74333,7 @@ index 7bd226e..7b1f4ae 100644
 +            .padding(.horizontal, 18)
 +            .padding(.bottom, 96)
 +        }
++        .background(ThemeBackground(themeID: themeID))
 +        .scrollEdgeEffectStyle(.soft, for: .vertical)
 +        .navigationTitle("液态玻璃开关")
 +        .navigationBarTitleDisplayMode(.inline)
@@ -74408,7 +74416,7 @@ index 7bd226e..7b1f4ae 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +422,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +427,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -74424,7 +74432,7 @@ index 7bd226e..7b1f4ae 100644
                          .font(.largeTitle.bold())
                          .accessibilityAddTraits(.isHeader)
                      Text("为每个应用单独设置液态玻璃效果。")
-@@ -184,7 +434,7 @@ struct StartupNoticeView: View {
+@@ -184,7 +439,7 @@ struct StartupNoticeView: View {
                  .multilineTextAlignment(.center)
                  VStack(alignment: .leading, spacing: 24) {
                      notice("exclamationmark.triangle.fill", "先退出目标应用", "在多任务界面上滑关闭目标应用，设置完成后再打开，以免旧配置被写回。", tint: .orange)
@@ -75142,7 +75150,7 @@ index 0000000..ee0916a
 +}
 diff --git a/Sources/Swift/SM_AppSoundsView.swift b/Sources/Swift/SM_AppSoundsView.swift
 new file mode 100644
-index 0000000..ed5471b
+index 0000000..5a35bce
 --- /dev/null
 +++ b/Sources/Swift/SM_AppSoundsView.swift
 @@ -0,0 +1,273 @@
@@ -75157,7 +75165,7 @@ index 0000000..ed5471b
 +import UniformTypeIdentifiers
 +
 +struct AppSoundsView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @State private var apps: [AppSoundApp] = []
 +    @State private var query = ""
 +    @State private var loading = true
@@ -75226,7 +75234,7 @@ index 0000000..ed5471b
 +
 +struct AppSoundsDetailView: View {
 +    let app: AppSoundApp
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @StateObject private var player = AppSoundPreviewPlayer()
 +    @State private var files: [AppSoundFile] = []
 +    @State private var loading = true
@@ -76012,7 +76020,7 @@ index 0000000..5fb1112
 +#endif
 diff --git a/Sources/Swift/SM_BadgeTool.swift b/Sources/Swift/SM_BadgeTool.swift
 new file mode 100644
-index 0000000..5cb7597
+index 0000000..42b7908
 --- /dev/null
 +++ b/Sources/Swift/SM_BadgeTool.swift
 @@ -0,0 +1,138 @@
@@ -76025,7 +76033,7 @@ index 0000000..5cb7597
 +import SwiftUI
 +
 +struct BadgeTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @EnvironmentObject private var model: BadgeModel
 +    @EnvironmentObject private var app: AppModel
 +    @State private var query = ""
@@ -76769,7 +76777,7 @@ index 0000000..d8b165e
 +}
 diff --git a/Sources/Swift/SM_CleanerView.swift b/Sources/Swift/SM_CleanerView.swift
 new file mode 100644
-index 0000000..b289c3e
+index 0000000..9d2df47
 --- /dev/null
 +++ b/Sources/Swift/SM_CleanerView.swift
 @@ -0,0 +1,238 @@
@@ -76786,7 +76794,7 @@ index 0000000..b289c3e
 +}
 +
 +struct CleanerView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @StateObject private var model = CleanerModel()
 +
 +    var body: some View {
@@ -76854,7 +76862,7 @@ index 0000000..b289c3e
 +}
 +
 +private struct AppCachesView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @ObservedObject var model: CleanerModel
 +
 +    var body: some View {
@@ -77251,7 +77259,7 @@ index 0000000..8ae73d1
 +}
 diff --git a/Sources/Swift/SM_IconBatchView.swift b/Sources/Swift/SM_IconBatchView.swift
 new file mode 100644
-index 0000000..5de5323
+index 0000000..b2a154e
 --- /dev/null
 +++ b/Sources/Swift/SM_IconBatchView.swift
 @@ -0,0 +1,175 @@
@@ -77304,7 +77312,7 @@ index 0000000..5de5323
 +}
 +
 +struct IconBatchView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @Environment(\.dismiss) private var dismiss
 +    @EnvironmentObject private var model: IconThemeModel
 +    @State private var picking = false
@@ -77557,7 +77565,7 @@ index 0000000..8813877
 +}
 diff --git a/Sources/Swift/SM_IconThemeRepoBrowser.swift b/Sources/Swift/SM_IconThemeRepoBrowser.swift
 new file mode 100644
-index 0000000..0d0c94e
+index 0000000..eb2f8d1
 --- /dev/null
 +++ b/Sources/Swift/SM_IconThemeRepoBrowser.swift
 @@ -0,0 +1,509 @@
@@ -77759,7 +77767,7 @@ index 0000000..0d0c94e
 +// MARK: - Generic theme browser (grid / list + saved)
 +
 +struct ThemeRepoBrowser: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    let kind: ThemeKind
 +    var onIcons: (([IconImport]) -> Void)? = nil
 +    var onPasscode: ((URL) -> Void)? = nil
@@ -79017,7 +79025,7 @@ index 0000000..e3ab73b
 +}
 diff --git a/Sources/Swift/SM_IconThemeTool.swift b/Sources/Swift/SM_IconThemeTool.swift
 new file mode 100644
-index 0000000..fe519a4
+index 0000000..bd9eea8
 --- /dev/null
 +++ b/Sources/Swift/SM_IconThemeTool.swift
 @@ -0,0 +1,573 @@
@@ -79032,7 +79040,7 @@ index 0000000..fe519a4
 +import UIKit
 +
 +struct IconThemeTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @EnvironmentObject private var model: IconThemeModel
 +    @EnvironmentObject private var app: AppModel
 +    @State private var showBatch = false
@@ -79290,7 +79298,7 @@ index 0000000..fe519a4
 +}
 +
 +struct IconThumb: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    let data: Data?
 +
 +    var body: some View {
@@ -79315,7 +79323,7 @@ index 0000000..fe519a4
 +// MARK: - Editor & Interactive Square Crop
 +
 +private struct IconThemeEditorSheet: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    let homeApps: [HomeScreenApp]
 +    let onApply: (String, String, Data, Bool) -> Void
 +
@@ -79553,7 +79561,7 @@ index 0000000..fe519a4
 +}
 +
 +private struct HomeScreenAppPickerSheet: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    let apps: [HomeScreenApp]
 +    let onSelect: (HomeScreenApp) -> Void
 +
@@ -79851,7 +79859,7 @@ index 0000000..8436e6d
 +}
 diff --git a/Sources/Swift/SM_LaunchImagesView.swift b/Sources/Swift/SM_LaunchImagesView.swift
 new file mode 100644
-index 0000000..eee09d3
+index 0000000..e311a54
 --- /dev/null
 +++ b/Sources/Swift/SM_LaunchImagesView.swift
 @@ -0,0 +1,355 @@
@@ -79866,7 +79874,7 @@ index 0000000..eee09d3
 +import PhotosUI
 +
 +struct LaunchImagesView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @State private var apps: [LaunchImageApp] = []
 +    @State private var query = ""
 +    @State private var loading = true
@@ -79941,7 +79949,7 @@ index 0000000..eee09d3
 +
 +struct LaunchImagesDetailView: View {
 +    let app: LaunchImageApp
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @State private var slots: [LaunchImageSlot] = []
 +    @State private var loading = true
 +    @State private var loadError: String?
@@ -80390,7 +80398,7 @@ index 0000000..3957cca
 +}
 diff --git a/Sources/Swift/SM_LiquidGlassTool.swift b/Sources/Swift/SM_LiquidGlassTool.swift
 new file mode 100644
-index 0000000..ceca560
+index 0000000..62ad939
 --- /dev/null
 +++ b/Sources/Swift/SM_LiquidGlassTool.swift
 @@ -0,0 +1,205 @@
@@ -80405,7 +80413,7 @@ index 0000000..ceca560
 +import SwiftUI
 +
 +struct LiquidGlassTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @StateObject private var store = GlassStore()
 +    @EnvironmentObject private var sb: SpringBoardModel
 +    @EnvironmentObject private var app: AppModel
@@ -82171,7 +82179,7 @@ index 0000000..3230565
 +}
 diff --git a/Sources/Swift/SM_OTATool.swift b/Sources/Swift/SM_OTATool.swift
 new file mode 100644
-index 0000000..e400da7
+index 0000000..8927373
 --- /dev/null
 +++ b/Sources/Swift/SM_OTATool.swift
 @@ -0,0 +1,147 @@
@@ -82238,7 +82246,7 @@ index 0000000..e400da7
 +}
 +
 +struct OTATool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @StateObject private var model = OTAModel()
 +
 +    var body: some View {
@@ -83299,7 +83307,7 @@ index 0000000..e5f93ef
 +}
 diff --git a/Sources/Swift/SM_PosterTool.swift b/Sources/Swift/SM_PosterTool.swift
 new file mode 100644
-index 0000000..9d8da76
+index 0000000..c40cf25
 --- /dev/null
 +++ b/Sources/Swift/SM_PosterTool.swift
 @@ -0,0 +1,621 @@
@@ -83317,7 +83325,7 @@ index 0000000..9d8da76
 +
 +@MainActor
 +struct PosterTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @StateObject private var imports = PosterImports()
 +    @State private var busy = false
 +    @State private var showImporter = false
@@ -83604,7 +83612,7 @@ index 0000000..9d8da76
 +
 +@MainActor
 +struct TendiesBrowser: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @ObservedObject var imports: PosterImports
 +    @Environment(\.dismiss) private var dismiss
 +    @StateObject private var vm = TendiesVM()
@@ -84194,7 +84202,7 @@ index 0000000..9cdd6c2
 +}
 diff --git a/Sources/Swift/SM_ProfilesTool.swift b/Sources/Swift/SM_ProfilesTool.swift
 new file mode 100644
-index 0000000..bfcee9a
+index 0000000..6259f49
 --- /dev/null
 +++ b/Sources/Swift/SM_ProfilesTool.swift
 @@ -0,0 +1,402 @@
@@ -84207,7 +84215,7 @@ index 0000000..bfcee9a
 +import SwiftUI
 +
 +struct ProfilesTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    var body: some View {
 +        List {
 +            Section {
@@ -84257,7 +84265,7 @@ index 0000000..bfcee9a
 +}
 +
 +private struct ProfileEditor: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    let file: ProfileFile
 +
 +    @State private var options: [ProfileOption] = []
@@ -84487,7 +84495,7 @@ index 0000000..bfcee9a
 +}
 +
 +private struct FootnoteEditor: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @State private var text = ""
 +    @State private var original = ""
 +    @State private var loading = true
@@ -84773,7 +84781,7 @@ index 0000000..6220b00
 +}
 diff --git a/Sources/Swift/SM_ResolutionTool.swift b/Sources/Swift/SM_ResolutionTool.swift
 new file mode 100644
-index 0000000..456c69c
+index 0000000..015ffab
 --- /dev/null
 +++ b/Sources/Swift/SM_ResolutionTool.swift
 @@ -0,0 +1,304 @@
@@ -84787,7 +84795,7 @@ index 0000000..456c69c
 +import SwiftUI
 +
 +struct ResolutionTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @EnvironmentObject private var app: AppModel
 +    @State private var width = ""
 +    @State private var height = ""
@@ -85004,7 +85012,7 @@ index 0000000..456c69c
 +// MARK: - Preset picker (ported from ResSet's DisplayPicker)
 +
 +private struct DisplayPresetPicker: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @Environment(\.dismiss) private var dismiss
 +    @State private var search = ""
 +    @State private var padsExpanded = false
@@ -85083,7 +85091,7 @@ index 0000000..456c69c
 +}
 diff --git a/Sources/Swift/SM_SamaeLog.swift b/Sources/Swift/SM_SamaeLog.swift
 new file mode 100644
-index 0000000..9c65c0a
+index 0000000..8e9521d
 --- /dev/null
 +++ b/Sources/Swift/SM_SamaeLog.swift
 @@ -0,0 +1,130 @@
@@ -85167,7 +85175,7 @@ index 0000000..9c65c0a
 +}
 +
 +struct LogView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @ObservedObject private var log = SamaeLog.shared
 +    @State private var export: TemporaryExport?
 +
@@ -85219,7 +85227,7 @@ index 0000000..9c65c0a
 +}
 diff --git a/Sources/Swift/SM_SettingsTransfer.swift b/Sources/Swift/SM_SettingsTransfer.swift
 new file mode 100644
-index 0000000..8545517
+index 0000000..1537490
 --- /dev/null
 +++ b/Sources/Swift/SM_SettingsTransfer.swift
 @@ -0,0 +1,159 @@
@@ -85252,7 +85260,7 @@ index 0000000..8545517
 +}
 +
 +struct SettingsTransfer: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @EnvironmentObject private var status: StatusBarModel
 +    @EnvironmentObject private var springboard: SpringBoardModel
 +    @State private var document: SettingsFile?
@@ -87512,7 +87520,7 @@ index 0000000..a58c418
 +}
 diff --git a/Sources/Swift/SM_SpringBoardTool.swift b/Sources/Swift/SM_SpringBoardTool.swift
 new file mode 100644
-index 0000000..5053e16
+index 0000000..15cc8d6
 --- /dev/null
 +++ b/Sources/Swift/SM_SpringBoardTool.swift
 @@ -0,0 +1,261 @@
@@ -87525,7 +87533,7 @@ index 0000000..5053e16
 +import UIKit
 +
 +struct SpringBoardTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @EnvironmentObject private var model: SpringBoardModel
 +    @EnvironmentObject private var app: AppModel
 +    var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
@@ -88674,7 +88682,7 @@ index 0000000..9e80036
 +}
 diff --git a/Sources/Swift/SM_StatusBarTool.swift b/Sources/Swift/SM_StatusBarTool.swift
 new file mode 100644
-index 0000000..64df123
+index 0000000..d9bc67a
 --- /dev/null
 +++ b/Sources/Swift/SM_StatusBarTool.swift
 @@ -0,0 +1,150 @@
@@ -88686,7 +88694,7 @@ index 0000000..64df123
 +import SwiftUI
 +
 +struct StatusBarTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "default"
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +    @EnvironmentObject private var model: StatusBarModel
 +    @EnvironmentObject private var app: AppModel
 +
@@ -90284,10 +90292,10 @@ index 53c6256..23db820 100644
                      Label("开源许可", systemImage: "checkmark.seal")
 diff --git a/Sources/Swift/ToolsHome.swift b/Sources/Swift/ToolsHome.swift
 new file mode 100644
-index 0000000..865c582
+index 0000000..166a691
 --- /dev/null
 +++ b/Sources/Swift/ToolsHome.swift
-@@ -0,0 +1,671 @@
+@@ -0,0 +1,672 @@
 +import SwiftUI
 +import UIKit
 +
@@ -90308,6 +90316,7 @@ index 0000000..865c582
 +    @State private var query = ""
 +    @State private var scrollOffset: CGFloat = 0
 +    @State private var confirmRespring = false
++    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
 +
 +    private let beauty: [ToolEntry] = [
 +        .init(id: "glassSwitch", title: "液态玻璃开关", subtitle: "各应用液态玻璃效果开关", symbol: "switch.2", color: .orange),
@@ -90434,7 +90443,7 @@ index 0000000..865c582
 +            }
 +        }
 +        .listStyle(.insetGrouped)
-+        .scrollContentBackground(.hidden)
++        .themedScreenBackground(themeID)
 +        .onScrollGeometryChange(for: CGFloat.self) { geo in
 +            geo.contentOffset.y + geo.contentInsets.top
 +        } action: { _, new in
