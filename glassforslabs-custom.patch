@@ -38200,7 +38200,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..aea8e3c 100644
+index 0626c48..1bdcfb9 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38256,7 +38256,7 @@ index 0626c48..aea8e3c 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>34</string>
++	<string>35</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -38309,6 +38309,62 @@ index 0626c48..aea8e3c 100644
 +	</array>
  </dict>
  </plist>
+diff --git a/Resources/SamaeRes/AirBeepStartSilence.caf b/Resources/SamaeRes/AirBeepStartSilence.caf
+new file mode 100644
+index 0000000000000000000000000000000000000000..027ed06e520c1e9f65ff099e3de3b2dcad2e12b5
+GIT binary patch
+literal 425
+zcmYdJOiN>6WMD{1Ely^D00oEV1z=WwL1{5m3`j8_01`lz3=GK`iFqIz2zVG$AYvd+
+zW?ou8hz0^lAZAR>OU_S8En@IVEK4&p)HByJG%#XFNi0bOD`8+b4x)ej|2Nc8L1K0Z
+T)Ju_2+7Uv3J^<x2FjEQuex%rt
+
+literal 0
+HcmV?d00001
+
+diff --git a/Resources/SamaeRes/AirBeepStartSilence.m4a b/Resources/SamaeRes/AirBeepStartSilence.m4a
+new file mode 100644
+index 0000000000000000000000000000000000000000..471363e7d56ffb8ff0f674f0492f135d692285e8
+GIT binary patch
+literal 1455
+zcmeHH%}N6?5T0yX+k=RRqR1X9)Qdl*m7;iCp$88Nf<K_Bux++Ky6G;Pw4kTHj_70f
+z3SPYlK7e=qX4~3Y1fgd?n#^Rr$;@PuEfLu@a~B?#_Oe74v25x<VQdj4w^R^xh{#u+
+zhJ+kJ;+-hHPJ;M1#E%8cV{2#V`I}}DC9X{5-h#X|w{gzIh+{t*@(v+l<5-?Q^5#5g
+zG(y;(uT4J`BBa-F=6=oAi;_(jTvo~Pvp<zdICT0P@7!!iKkCOI9kg2mo#ipsa^G!9
+z-(w%EtD3DElv%BQ1kK5w-IkHZJcExk-H!ZhPq)h2RD9?++UUV$u+N1GOI#>}*F6ZD
+zWd)@&wmmKRz?A5AyQ^?ZLM}QBY!V-sQjaNEQgfNJH=2Sba22$qP28r~3)4~D9<&V=
+zRM`k{Mjqf;iW6}6&<9{Ur$Jx;$AmqY*QOd^F9SVJUPCVHdMLT^QQ-5d;QJDvpO|f3
+zsfUmQX5@CrZA;^VI#*sS*==R?0prm}ZWwaJZ)`MsUrFx41YCwK-FPzxrUSQA+b-sJ
+n^2GxFF(^}uJP(zeD>%JcOjkh{cfl9QDmXJ@DVzQull9;W38{e7
+
+literal 0
+HcmV?d00001
+
+diff --git a/Resources/SamaeRes/AirBeepStopSilence.caf b/Resources/SamaeRes/AirBeepStopSilence.caf
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c7321533dae04ca6d9a81901123c803dd3e5094
+GIT binary patch
+literal 170021
+zcmeIuK@I^y5Cza0YYSUDClF)7)&X3i(=!tih9Iuu3U1~aMso+7S4pRSb^hw*)OArs
+zH0?FVcV?T{xunB6ABQmdy`lAK#w71jKkUzpqbYyo*!SJ3gox>|tG3UlroF^A-Mdvi
+zU(f5sGMaQtr8Igxe`SjR0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs
+z0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZ
+zfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&U
+zAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C7
+z2oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N
+z0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+
+z009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBly
+zK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF
+z5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk
+z1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs
+z0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZ
+zfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&U
+zAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C7
+z2oNAZfB*pk1PBlyK!5-N0t5&UAV7cs0RjXF5FkK+009C72oNAZfB*pk1PBlyK!5-N
+g0t5&UAV7cs0RjXF5FkK+009C72oNAZfWTh`-pZsCOaK4?
+
+literal 0
+HcmV?d00001
+
 diff --git a/Resources/SamaeRes/Displays.json b/Resources/SamaeRes/Displays.json
 new file mode 100644
 index 0000000..217a1ec
@@ -73042,7 +73098,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..9610e99 100644
+index 356e159..f14fae7 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73102,12 +73158,12 @@ index 356e159..9610e99 100644
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,7 +113,12 @@ struct CoolapkIconView: View {
+@@ -89,72 +113,110 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
 -    @StateObject private var updater = UpdateChecker()
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @AppStorage(AppAppearance.key) private var appearanceRaw = AppAppearance.dark.rawValue
 +    @AppStorage(ThemeStyle.cardColorKey) private var cardHex = ""
 +    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 0.8
@@ -73116,7 +73172,11 @@ index 356e159..9610e99 100644
      @State private var statusOK = false
      @State private var statusDetail = ""
      @State private var probing = true
-@@ -97,64 +126,79 @@ struct AboutView: View {
++    @AppStorage(PlistStore.reassertDefaultsKey) private var reassertWrites = false
++    @State private var accessTestResult: String?
++    @EnvironmentObject private var springBoardModel: SpringBoardModel
++    @EnvironmentObject private var statusBarModel: StatusBarModel
+ 
      private var appVersion: String { UpdateVersion.current() }
      private var appBuild: String { UpdateVersion.currentBuild() }
  
@@ -73177,15 +73237,28 @@ index 356e159..9610e99 100644
 +                                                             startPoint: .topLeading,
 +                                                             endPoint: .bottomTrailing))
 +                                        .frame(width: 52, height: 52)
-+                                        .overlay {
-+                                            if themeID == theme.id {
-+                                                Circle().strokeBorder(Color.primary, lineWidth: 2.5)
-+                                                    .padding(-4)
-+                                            }
++                                        .shadow(color: theme.accent.opacity(AppThemeStore.normalizedID(themeID) == theme.id ? 0.55 : 0.18),
++                                                radius: AppThemeStore.normalizedID(themeID) == theme.id ? 8 : 3, y: 2)
++                                        .overlay(Circle().strokeBorder(AppThemeStore.normalizedID(themeID) == theme.id ? theme.accent : .white.opacity(0.25),
++                                                                       lineWidth: AppThemeStore.normalizedID(themeID) == theme.id ? 3 : 1))
++                                        .overlay(alignment: .topLeading) {
++                                            // 果冻高光点
++                                            Ellipse()
++                                                .fill(LinearGradient(colors: [.white.opacity(0.85), .white.opacity(0.05)],
++                                                                     startPoint: .top, endPoint: .bottom))
++                                                .frame(width: 22, height: 14)
++                                                .rotationEffect(.degrees(-24))
++                                                .offset(x: 7, y: 5)
++                                                .blur(radius: 0.6)
 +                                        }
-+                                    Text(Self.themeName(theme.id))
++                                        .overlay(Image(systemName: "checkmark")
++                                            .font(.system(size: 18, weight: .bold))
++                                            .foregroundStyle(.white)
++                                            .shadow(radius: 1)
++                                            .opacity(AppThemeStore.normalizedID(themeID) == theme.id ? 1 : 0))
++                                    Text(theme.name)
 +                                        .font(.caption)
-+                                        .foregroundStyle(themeID == theme.id ? Color.primary : Color.secondary)
++                                        .foregroundStyle(AppThemeStore.normalizedID(themeID) == theme.id ? Color.primary : Color.secondary)
 +                                }
 +                            }
 +                            .buttonStyle(.plain)
@@ -73193,17 +73266,6 @@ index 356e159..9610e99 100644
                      }
 -                    .contentShape(Rectangle())
 +                    .padding(.vertical, 6)
-+                }
-+                Picker("外观", selection: $appearanceRaw) {
-+                    Text("跟随系统").tag(AppAppearance.system.rawValue)
-+                    Text("浅色").tag(AppAppearance.light.rawValue)
-+                    Text("深色").tag(AppAppearance.dark.rawValue)
-+                }
-+                ColorPicker("卡片颜色", selection: cardColorBinding, supportsOpacity: false)
-+                HStack {
-+                    Text("卡片不透明度")
-+                    Spacer()
-+                    Text("\(Int(cardOpacity * 100))%").monospacedDigit().foregroundStyle(.secondary)
                  }
 -                .accessibilityLabel("GitHub 仓库 VincentGan260/GlassForSlabs")
 -
@@ -73220,6 +73282,18 @@ index 356e159..9610e99 100644
 -                        Image(systemName: "arrow.up.right")
 -                            .font(.footnote)
 -                            .foregroundStyle(.secondary)
++                Picker("外观", selection: $appearanceRaw) {
++                    Text("自动").tag(AppAppearance.system.rawValue)
++                    Text("浅色").tag(AppAppearance.light.rawValue)
++                    Text("深色").tag(AppAppearance.dark.rawValue)
++                }
++                .pickerStyle(.segmented)
++                ColorPicker("卡片颜色", selection: cardColorBinding, supportsOpacity: false)
++                HStack {
++                    Text("卡片不透明度")
++                    Spacer()
++                    Text("\(Int(cardOpacity * 100))%").monospacedDigit().foregroundStyle(.secondary)
++                }
 +                Slider(value: $cardOpacity, in: 0.2...1.0, step: 0.05)
 +                if !cardHex.isEmpty || cardOpacity != 0.8 {
 +                    Button("重置卡片样式") { cardHex = ""; cardOpacity = 0.8 }
@@ -73243,15 +73317,27 @@ index 356e159..9610e99 100644
              }
  
              Section {
-@@ -177,40 +221,6 @@ struct AboutView: View {
-                 Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
+@@ -178,121 +240,157 @@ struct AboutView: View {
              }
  
--            Section {
--                Button {
+             Section {
++                HStack(spacing: 12) {
++                    JellyBadge(symbol: statusOK ? "checkmark.shield.fill" : "folder.badge.plus",
++                               tint: statusOK ? .green : .orange, size: 32)
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text(probing ? "检测中…" : (statusOK ? "访问已链接" : "访问未链接"))
++                            .foregroundStyle(.primary)
++                        Text("iCloud 云盘载体 · hotd0g 通道")
++                            .font(.caption).foregroundStyle(.secondary)
++                    }
++                    Spacer()
++                    if probing { ProgressView().controlSize(.small) }
++                }
+                 Button {
 -                    updater.handleRowTap()
--                } label: {
--                    HStack(spacing: 12) {
++                    testAccess()
+                 } label: {
+                     HStack(spacing: 12) {
 -                        Image(systemName: "arrow.triangle.2.circlepath")
 -                            .foregroundStyle(.tint)
 -                            .frame(width: 24)
@@ -73260,15 +73346,20 @@ index 356e159..9610e99 100644
 -                        Spacer(minLength: 8)
 -                        if updater.checking {
 -                            ProgressView().controlSize(.small)
--                        }
++                        JellyBadge(symbol: "stethoscope", tint: .blue, size: 32)
++                        VStack(alignment: .leading, spacing: 2) {
++                            Text("测试访问").foregroundStyle(.primary)
++                            Text("检查能否访问系统文件夹")
++                                .font(.caption).foregroundStyle(.secondary)
+                         }
 -                        Text(updater.checking ? "正在检查…" : updater.statusText)
 -                            .font(.subheadline)
 -                            .foregroundStyle(updateStatusColor)
 -                            .multilineTextAlignment(.trailing)
--                    }
+                     }
 -                    .contentShape(Rectangle())
--                }
--                .buttonStyle(.plain)
+                 }
+                 .buttonStyle(.plain)
 -                .disabled(updater.checking)
 -                .accessibilityLabel("检查更新")
 -                .accessibilityValue(updater.checking ? "正在检查" : updater.statusText)
@@ -73281,48 +73372,140 @@ index 356e159..9610e99 100644
 -                #endif
 -            }
 -
-             Section {
-                 Picker("利用链", selection: $preferWorseQuery) {
-                     Text("hotd0g").tag(false)
-@@ -249,50 +259,45 @@ struct AboutView: View {
+-            Section {
+-                Picker("利用链", selection: $preferWorseQuery) {
+-                    Text("hotd0g").tag(false)
+-                    Text("worse_query").tag(true)
+-                }
+-                .pickerStyle(.menu)
+-                .onChange(of: preferWorseQuery) { _, _ in
+-                    // 清掉已缓存的路径授权，让后续访问按新模式重新申请。
+-                    ZBBackend.shared().resetGrantCache()
+-                    refreshStatus()
+-                }
+-                LabeledContent("状态") {
+-                    HStack(spacing: 6) {
+-                        if probing {
+-                            ProgressView().controlSize(.small)
++                NavigationLink {
++                    SandboxTokenPage()
++                } label: {
++                    HStack(spacing: 12) {
++                        JellyBadge(symbol: "key.horizontal.fill", tint: .teal, size: 32)
++                        VStack(alignment: .leading, spacing: 2) {
++                            Text("沙盒令牌").foregroundStyle(.primary)
++                            Text("用 blobswap 令牌在任意 Bundle ID 下运行")
++                                .font(.caption).foregroundStyle(.secondary)
+                         }
+-                        Text(probing ? "检测中…" : (statusOK ? "已连接" : "未连接"))
+-                            .foregroundStyle(probing ? Color.secondary : (statusOK ? Color.primary : Color.orange))
+                     }
+                 }
+-                NavigationLink {
+-                    SandboxTokenView()
+-                } label: {
+-                    Label("沙盒 Token", systemImage: "key.horizontal")
++                Picker("通道", selection: $preferWorseQuery) {
++                    Text("hotd0g（默认）").tag(false)
++                    Text("worse_query（降级）").tag(true)
+                 }
+-                NavigationLink {
+-                    SandboxSettingsView()
+-                } label: {
+-                    Label("沙盒设置", systemImage: "gearshape")
++                .onChange(of: preferWorseQuery) { _, _ in
++                    ZBBackend.shared().resetGrantCache()
++                    refreshStatus()
+                 }
+             } header: {
+-                Text("沙盒")
++                Text("通道")
+             } footer: {
+                 if !statusDetail.isEmpty {
+                     Text(statusDetail)
++                } else {
++                    Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
                  }
              }
++            .themedCard()
  
--            Section {
+             Section {
 -                NavigationLink {
 -                    BackupView()
 -                } label: {
 -                    Label("备份与恢复", systemImage: "externaldrive.badge.icloud")
--                }
--            } header: {
++                Toggle(isOn: $reassertWrites) {
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text("反复写入调整更改")
++                        Text("多次写入 GlobalPreferences 更改，使 iOS 无法将其还原，若系统写回则会警告你。较慢——仅在更改无法保持时才开启。")
++                            .font(.caption).foregroundStyle(.secondary)
++                    }
+                 }
+             } header: {
 -                Text("备份")
 -            } footer: {
 -                Text("备份默认保存在本机 Documents/Backups；可开启 iCloud 云盘镜像或导出备份包，避免卸载工具或更换签名后丢失。")
--            }
--
--            Section {
++                Text("系统调整")
+             }
++            .themedCard()
+ 
+             Section {
 -                ExportLogRow()
--                NavigationLink {
+                 NavigationLink {
 -                    SourcesView()
--                } label: {
++                    DiagnosticsPage()
+                 } label: {
 -                    Label("来源与致谢", systemImage: "info.circle")
--                }
--            } header: {
--                Text("诊断")
--            } footer: {
++                    Label("诊断", systemImage: "stethoscope")
+                 }
++                ExportLogRow()
+             } header: {
+                 Text("诊断")
++            }
++            .themedCard()
++
++            Section {
++                Link(destination: URL(string: "https://t.me/TK1024")!) {
++                    HStack {
++                        Label("Telegram", systemImage: "paperplane.fill")
++                        Spacer()
++                        Text("TK1024").foregroundStyle(.secondary)
++                    }
++                }
++                LabeledContent("版本", value: "\(appVersion) (\(appBuild))")
++            } header: {
++                Text("关于")
+             } footer: {
 -                Text("导出内容包含设备与系统信息、沙盒链路、本次各应用操作结果与日志、历史失败记录、调试日志和备份清单，可直接发给开发者定位问题。")
--            }
++                Text("69-X · 仅供个人学习研究，请勿倒卖。")
+             }
++            .themedCard()
++
          }
          .listStyle(.insetGrouped)
-+        .themedScreenBackground(themeID)
-         .scrollEdgeEffectStyle(.soft, for: .vertical)
+-        .scrollEdgeEffectStyle(.soft, for: .vertical)
 -        .navigationTitle("关于")
++        .themedScreenBackgroundStrongMask(themeID)
 +        .navigationTitle("设置")
          .task {
              refreshStatus()
          }
 -        .sheet(item: $updater.availableRelease) { release in
 -            UpdateSheet(release: release, checker: updater)
+-        }
+-        .alert("检查更新失败", isPresented: Binding(
+-            get: { updater.errorMessage != nil },
+-            set: { if !$0 { updater.errorMessage = nil } }
++        .alert("测试访问", isPresented: Binding(
++            get: { accessTestResult != nil },
++            set: { if !$0 { accessTestResult = nil } }
+         )) {
+-            Button("好", role: .cancel) {}
++            Button("好", role: .cancel) { accessTestResult = nil }
+         } message: {
+-            Text(updater.errorMessage ?? "")
++            Text(accessTestResult ?? "")
++        }
 +        .onChange(of: bgPick) { _, item in
 +            guard let item else { return }
 +            Task {
@@ -73332,25 +73515,26 @@ index 356e159..9610e99 100644
 +                }
 +                bgPick = nil
 +            }
-         }
--        .alert("检查更新失败", isPresented: Binding(
--            get: { updater.errorMessage != nil },
--            set: { if !$0 { updater.errorMessage = nil } }
--        )) {
--            Button("好", role: .cancel) {}
--        } message: {
--            Text(updater.errorMessage ?? "")
++        }
 +    }
 +
-+    private static func themeName(_ id: String) -> String {
-+        switch id {
-+        case "default": return "默认蓝"
-+        case "glassBlue": return "玻璃蓝"
-+        case "glassLavender": return "玻璃薰衣草"
-+        case "glassPink": return "玻璃粉"
-+        case "glassPeach": return "玻璃桃"
-+        case "glassMint": return "玻璃薄荷"
-+        default: return id
++    private func testAccess() {
++        DispatchQueue.global(qos: .userInitiated).async {
++            let info = ZBBackend.shared().probeSandboxStatus() as NSDictionary
++            let ok = (info["ok"] as? NSNumber)?.boolValue ?? false
++            let detail = info["detail"] as? String ?? ""
++            let route = info["route"] as? String ?? ""
++            let granted = (ZBBackend.shared().grantedEntries() as NSArray).count
++            let text = """
++            \(ok ? "✅" : "❌") 通道：\(route.isEmpty ? "hotd0g" : route)
++            \(detail)
++            已缓存授权：\(granted)
++            签名：\(Hotd0g.signingSummary())
++            """
++            DispatchQueue.main.async {
++                statusOK = ok
++                accessTestResult = text
++            }
          }
      }
  
@@ -73364,7 +73548,250 @@ index 356e159..9610e99 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -510,7 +515,7 @@ struct InstallGuideView: View {
+@@ -313,28 +411,70 @@ struct AboutView: View {
+     }
+ }
+ 
+-// MARK: - 沙盒 Token
++// MARK: - 沙盒令牌（Samae blobswap 页 + 69-X 授权缓存合并）
+ 
+-struct SandboxTokenView: View {
++struct SandboxTokenPage: View {
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
++    @State private var paths: [String] = Hotd0g.activeTokenPaths
++    @State private var statusMessage: String?
+     @State private var entries: [(path: String, handle: Int64)] = []
+     @State private var lastRoute = "none"
+ 
+     var body: some View {
+         List {
+             Section {
+-                LabeledContent("当前利用链", value: UserDefaults.standard.bool(forKey: "ZBPreferWorseQuery") ? "worse_query" : "hotd0g")
++                Button {
++                    pasteFromClipboard()
++                } label: {
++                    Label("从剪贴板粘贴令牌", systemImage: "doc.on.clipboard")
++                }
++                if !paths.isEmpty {
++                    Button(role: .destructive) {
++                        Hotd0g.clearImportedTokens()
++                        paths = Hotd0g.activeTokenPaths
++                        statusMessage = "已清除导入的令牌。"
++                    } label: {
++                        Label("清除导入的令牌", systemImage: "trash")
++                    }
++                }
++            } header: {
++                Text("激活助手")
++            } footer: {
++                Text("粘贴从 blobswap hotd0g 助手复制的沙盒令牌，即可在任意 Bundle ID 下运行，无需与描述文件 App ID 完全一致。")
++            }
++            .themedCard()
++
++            if !paths.isEmpty {
++                Section("已生效的令牌路径") {
++                    ForEach(paths, id: \.self) { p in
++                        Text(p)
++                            .font(.caption.monospaced())
++                            .foregroundStyle(.secondary)
++                            .textSelection(.enabled)
++                    }
++                }
++                .themedCard()
++            }
++
++            Section {
++                LabeledContent("当前通道", value: UserDefaults.standard.bool(forKey: "ZBPreferWorseQuery") ? "worse_query" : "hotd0g")
+                 LabeledContent("最近通道", value: lastRoute)
+                 LabeledContent("已缓存授权", value: "\(entries.count)")
++                Button(role: .destructive) {
++                    ZBBackend.shared().resetGrantCache()
++                    reload()
++                } label: {
++                    Label("清空授权缓存", systemImage: "trash")
++                }
++            } header: {
++                Text("授权缓存")
+             } footer: {
+-                Text("授权句柄在当前进程生命周期内复用，用于访问目标应用容器。切换利用链或手动清空后，下一次操作会重新申请。")
++                Text("授权句柄在当前进程生命周期内复用。切换通道或手动清空后，下一次操作会重新申请。")
+             }
++            .themedCard()
+ 
+-            Section("已授权路径") {
+-                if entries.isEmpty {
+-                    Text("暂无已缓存的授权句柄。对任意应用执行开启或检查操作后会出现在这里。")
+-                        .font(.footnote)
+-                        .foregroundStyle(.secondary)
+-                } else {
++            if !entries.isEmpty {
++                Section("已授权路径") {
+                     ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+                         VStack(alignment: .leading, spacing: 4) {
+                             Text(entry.path)
+@@ -347,21 +487,43 @@ struct SandboxTokenView: View {
+                         .padding(.vertical, 2)
+                     }
+                 }
++                .themedCard()
+             }
+ 
+             Section {
+-                Button(role: .destructive) {
+-                    ZBBackend.shared().resetGrantCache()
+-                    reload()
+-                } label: {
+-                    Label("清空授权缓存", systemImage: "trash")
++                Link(destination: URL(string: "https://github.com/YangJiiii/blobswap")!) {
++                    Label("YangJiiii / blobswap", systemImage: "arrow.up.right.square")
+                 }
+             }
++            .themedCard()
+         }
+         .listStyle(.insetGrouped)
+-        .navigationTitle("沙盒 Token")
++        .navigationTitle("沙盒令牌")
+         .navigationBarTitleDisplayMode(.inline)
+-        .onAppear(perform: reload)
++        .themedScreenBackground(themeID)
++        .onAppear {
++            paths = Hotd0g.activeTokenPaths
++            reload()
++        }
++        .alert("69-X", isPresented: Binding(
++            get: { statusMessage != nil },
++            set: { if !$0 { statusMessage = nil } }
++        )) {
++            Button("好") { statusMessage = nil }
++        } message: {
++            Text(statusMessage ?? "")
++        }
++    }
++
++    private func pasteFromClipboard() {
++        guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
++              !raw.isEmpty else {
++            statusMessage = "剪贴板为空。"
++            return
++        }
++        let result = Hotd0g.importTokens(raw)
++        paths = Hotd0g.activeTokenPaths
++        statusMessage = result.consumed > 0 ? "令牌已导入并生效。" : "沙盒令牌无效或已过期。"
+     }
+ 
+     private func reload() {
+@@ -377,64 +539,67 @@ struct SandboxTokenView: View {
+     }
+ }
+ 
+-// MARK: - 沙盒设置
++// MARK: - 诊断（移植 Samae DiagnosticsView）
+ 
+-struct SandboxSettingsView: View {
+-    @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
+-    @State private var entriesCount = 0
+-    @State private var lastRoute = "none"
+-    @State private var diagnosticText = ""
++struct DiagnosticsPage: View {
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
++    @EnvironmentObject private var springboard: SpringBoardModel
++    @EnvironmentObject private var statusBar: StatusBarModel
++    @State private var text = ""
++    @State private var running = false
++    @State private var copied = false
+ 
+     var body: some View {
+         List {
+-            Section("利用链") {
+-                Picker("利用链", selection: $preferWorseQuery) {
+-                    Text("hotd0g（默认）").tag(false)
+-                    Text("worse_query（降级）").tag(true)
+-                }
+-                .onChange(of: preferWorseQuery) { _, _ in
+-                    ZBBackend.shared().resetGrantCache()
+-                    reload()
+-                }
+-                Text(preferWorseQuery
+-                     ? "只使用 worse_query（App Group 方案）。需要签名包含真实可用的 App Group，且系统不高于 iOS 27.3 beta 1。"
+-                     : "优先 hotd0g（PhotosFileProvider / LocalStorage fid），失败时回退 worse_query。不需要 App Group。")
+-                    .font(.footnote)
+-                    .foregroundStyle(.secondary)
+-            }
+-
+-            Section("后端诊断") {
+-                Text(diagnosticText)
+-                    .font(.footnote.monospaced())
+-                    .textSelection(.enabled)
+-                LabeledContent("最近通道", value: lastRoute)
+-                LabeledContent("已缓存授权", value: "\(entriesCount)")
+-                LabeledContent("调试日志", value: "Documents/zb_debug.log")
+-            }
+-
+             Section {
+                 Button {
+-                    ZBBackend.shared().resetGrantCache()
+-                    reload()
++                    Task { await run() }
+                 } label: {
+-                    Label("清空授权缓存", systemImage: "trash")
++                    HStack {
++                        Label("运行诊断", systemImage: "play.circle")
++                        Spacer()
++                        if running { ProgressView() }
++                    }
+                 }
++                .disabled(running)
+                 ExportLogRow()
+-            } footer: {
+-                Text("切换利用链、重置授权后，下一次操作会重新走一遍授权流程，可能稍慢。")
++            }
++            .themedCard()
++            if !text.isEmpty {
++                Section {
++                    Text(text)
++                        .font(.caption2.monospaced())
++                        .textSelection(.enabled)
++                    Button {
++                        UIPasteboard.general.string = text
++                        copied = true
++                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
++                    } label: {
++                        Label(copied ? "已复制" : "复制", systemImage: copied ? "checkmark" : "doc.on.doc")
++                    }
++                }
++                .themedCard()
+             }
+         }
+         .listStyle(.insetGrouped)
+-        .navigationTitle("沙盒设置")
++        .navigationTitle("诊断")
+         .navigationBarTitleDisplayMode(.inline)
+-        .onAppear(perform: reload)
++        .themedScreenBackground(themeID)
+     }
+ 
+-    private func reload() {
+-        let backend = ZBBackend.shared()
+-        diagnosticText = backend.diagnostic()
+-        lastRoute = backend.lastRoute()
+-        entriesCount = (backend.grantedEntries() as NSArray).count
++    private func run() async {
++        running = true
++        await springboard.runDiagnostics()
++        await statusBar.runDiagnostics()
++        let tone = await Task.detached { ToneStore.shared.diagnostics() }.value
++        let backend = ZBBackend.shared().diagnostic()
++        text = [
++            "# 通道", backend,
++            "\n# SpringBoard", springboard.diagnostics,
++            "\n# 状态栏", statusBar.diagnostics,
++            "\n# 通话录音提示音", tone,
++        ].joined(separator: "\n")
++        running = false
+     }
+ }
+ 
+@@ -510,7 +675,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -73373,7 +73800,7 @@ index 356e159..9610e99 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +546,35 @@ struct InstallGuideView: View {
+@@ -541,3 +706,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -73381,7 +73808,7 @@ index 356e159..9610e99 100644
 +// MARK: - 备份页
 +
 +struct BackupTabView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    var body: some View {
 +        List {
 +            Section {
@@ -73887,7 +74314,7 @@ index 30fcc29..3a9deae 100644
                      }
                  }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..d7391d8 100644
+index 7bd226e..25be98c 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -73969,9 +74396,15 @@ index 7bd226e..d7391d8 100644
 +                    Capsule(style: .continuous)
 +                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
 +                }
-+        }
-+    }
-+
+         }
+-        .padding(.vertical, 3)
+     }
+ 
+-    /// 批量操作：按列表顺序对已选应用依次执行现有的开关逻辑。
+-    private func applyBatch(on: Bool) {
+-        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
+-        guard !modules.isEmpty else { return }
+-        state.setToggleBatch(modules, on: on)
 +    // 按住时浮起的玻璃透镜：静止时不存在，不改变原来的无字发光样子
 +    @ViewBuilder
 +    private var dragLens: some View {
@@ -73985,15 +74418,9 @@ index 7bd226e..d7391d8 100644
 +                    Capsule(style: .continuous)
 +                        .strokeBorder(Color.white.opacity(0.35), lineWidth: 0.5)
 +                }
-         }
--        .padding(.vertical, 3)
-     }
- 
--    /// 批量操作：按列表顺序对已选应用依次执行现有的开关逻辑。
--    private func applyBatch(on: Bool) {
--        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
--        guard !modules.isEmpty else { return }
--        state.setToggleBatch(modules, on: on)
++        }
++    }
++
 +    private func glow(colors: [Color], opacity: CGFloat) -> some View {
 +        Ellipse()
 +            .fill(RadialGradient(colors: colors,
@@ -74062,12 +74489,6 @@ index 7bd226e..d7391d8 100644
 +                                                     dampingFraction: 0.82)) {
 +                        dragX = target
 +                        stretch = min(11, fling * 0.22)
-+                    }
-+                    // 拖过中线给一次轻震，像 Dock 切标签
-+                    let side = target >= 0
-+                    if let last = lastSide, last != side,
-+                       abs(value.translation.width) >= 6 {
-+                        UISelectionFeedbackGenerator().selectionChanged()
                      }
 -                } header: {
 -                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
@@ -74075,6 +74496,12 @@ index 7bd226e..d7391d8 100644
 -                        .foregroundStyle(.orange)
 -                        .fixedSize(horizontal: false, vertical: true)
 -                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
++                    // 拖过中线给一次轻震，像 Dock 切标签
++                    let side = target >= 0
++                    if let last = lastSide, last != side,
++                       abs(value.translation.width) >= 6 {
++                        UISelectionFeedbackGenerator().selectionChanged()
++                    }
 +                    lastSide = side
                  }
 -            }
@@ -74130,17 +74557,17 @@ index 7bd226e..d7391d8 100644
 +struct RootView: View {
 +    @EnvironmentObject private var state: AppState
 +    @State private var tab = 0
-+    @State private var path: [AppModule] = []
 +    @State private var overrides: [String: Bool] = [:]
 +    @State private var pendingXHS = false
 +    @State private var connected: Bool? = nil
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @AppStorage(AppAppearance.key) private var appearanceRaw = AppAppearance.dark.rawValue
 +    @StateObject private var appModel = AppModel()
 +    @StateObject private var iconThemeModel = IconThemeModel()
 +    @StateObject private var statusBarModel = StatusBarModel()
 +    @StateObject private var springBoardModel = SpringBoardModel()
 +    @StateObject private var badgeModel = BadgeModel()
++    @StateObject private var toneModel = ToneModel()
 +
 +    // 底栏毛玻璃叠层图标（原图裁切、透明底），比原生标签图标大一号
 +    private func tabIcon(_ name: String) -> some View {
@@ -74251,7 +74678,10 @@ index 7bd226e..d7391d8 100644
 +    }
 +
 +    private func moduleCard(_ module: AppModule) -> some View {
-+        NavigationLink(value: module) {
++        NavigationLink {
++            ModuleDetailView(module: module)
++                .toolbar(.hidden, for: .tabBar)
++        } label: {
 +            HStack(alignment: .center, spacing: 10) {
 +                ModuleIcon(module: module, size: 40)
 +                Text(module.title)
@@ -74301,7 +74731,7 @@ index 7bd226e..d7391d8 100644
 -                        }
 +                }
 +                .frame(maxWidth: .infinity, minHeight: 79)
-+                .padding(.top, 8)
++                .padding(.top, 28)
 +                connectionRow
 +                Text("⚠ 操作前，请先完全退出目标应用")
 +                    .font(.system(size: 12, weight: .semibold))
@@ -74335,12 +74765,8 @@ index 7bd226e..d7391d8 100644
 +        }
 +        .background(ThemeBackground(themeID: themeID))
 +        .scrollEdgeEffectStyle(.soft, for: .vertical)
-+        .navigationTitle("液态玻璃开关")
++        .navigationTitle("")
 +        .navigationBarTitleDisplayMode(.inline)
-+        .navigationDestination(for: AppModule.self) { module in
-+            ModuleDetailView(module: module)
-+                .toolbar(.hidden, for: .tabBar)
-+        }
 +        .task { refreshConnection() }
 +        .alert("请先断网并完全退出小红书", isPresented: $pendingXHS) {
 +            Button("取消", role: .cancel) {}
@@ -74359,7 +74785,7 @@ index 7bd226e..d7391d8 100644
 +    var body: some View {
 +        TabView(selection: $tab) {
 +            Tab(value: 0) {
-+                NavigationStack(path: $path) {
++                NavigationStack {
 +                    ToolsHomeView { home }
 +                }
 +            } label: {
@@ -74392,13 +74818,14 @@ index 7bd226e..d7391d8 100644
 +        .environmentObject(statusBarModel)
 +        .environmentObject(springBoardModel)
 +        .environmentObject(badgeModel)
++        .environmentObject(toneModel)
 +        .onAppear {
 +            let appearance = UITabBarAppearance()
 +            appearance.configureWithDefaultBackground()
 +            appearance.shadowColor = UIColor.black.withAlphaComponent(0.08)
 +            UITabBar.appearance().standardAppearance = appearance
 +            UITabBar.appearance().scrollEdgeAppearance = appearance
-+            SamaeLog.shared.append("[app] 69-X 1.0 (33) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (35) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -75150,7 +75577,7 @@ index 0000000..ee0916a
 +}
 diff --git a/Sources/Swift/SM_AppSoundsView.swift b/Sources/Swift/SM_AppSoundsView.swift
 new file mode 100644
-index 0000000..5a35bce
+index 0000000..afee100
 --- /dev/null
 +++ b/Sources/Swift/SM_AppSoundsView.swift
 @@ -0,0 +1,273 @@
@@ -75165,7 +75592,7 @@ index 0000000..5a35bce
 +import UniformTypeIdentifiers
 +
 +struct AppSoundsView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @State private var apps: [AppSoundApp] = []
 +    @State private var query = ""
 +    @State private var loading = true
@@ -75234,7 +75661,7 @@ index 0000000..5a35bce
 +
 +struct AppSoundsDetailView: View {
 +    let app: AppSoundApp
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @StateObject private var player = AppSoundPreviewPlayer()
 +    @State private var files: [AppSoundFile] = []
 +    @State private var loading = true
@@ -75429,10 +75856,10 @@ index 0000000..5a35bce
 +}
 diff --git a/Sources/Swift/SM_AppTheme.swift b/Sources/Swift/SM_AppTheme.swift
 new file mode 100644
-index 0000000..c82f850
+index 0000000..52aa1e9
 --- /dev/null
 +++ b/Sources/Swift/SM_AppTheme.swift
-@@ -0,0 +1,167 @@
+@@ -0,0 +1,231 @@
 +// SPDX-License-Identifier: GPL-3.0-only
 +//
 +//  AppTheme.swift
@@ -75454,29 +75881,32 @@ index 0000000..c82f850
 +
 +enum AppThemeStore {
 +    static let key = "Samae.appTheme"
++    static let defaultID = "sodaBlue"
 +
++    // 69-X 糖果玻璃五色（用户定版）：蜜桃 / 柠檬 / 苏打蓝（默认）/ 葡萄冰 / 青苹果
 +    static let all: [AppTheme] = [
-+        AppTheme(id: "default", name: "Default Blue",
-+                 accent: Color(red: 0.00, green: 0.48, blue: 1.00),
-+                 swatch: [Color(red: 0.00, green: 0.48, blue: 1.00), Color(red: 0.28, green: 0.64, blue: 1.00)]),
-+        AppTheme(id: "glassBlue", name: "Glass Blue",
-+                 accent: Color(red: 0.42, green: 0.63, blue: 1.00),
-+                 swatch: [Color(red: 0.42, green: 0.63, blue: 1.00), Color(red: 0.63, green: 0.80, blue: 1.00)]),
-+        AppTheme(id: "glassLavender", name: "Glass Lavender",
-+                 accent: Color(red: 0.69, green: 0.59, blue: 0.90),
-+                 swatch: [Color(red: 0.69, green: 0.59, blue: 0.90), Color(red: 0.82, green: 0.74, blue: 0.97)]),
-+        AppTheme(id: "glassPink", name: "Glass Pink",
-+                 accent: Color(red: 0.91, green: 0.56, blue: 0.82),
-+                 swatch: [Color(red: 0.91, green: 0.56, blue: 0.82), Color(red: 0.98, green: 0.73, blue: 0.89)]),
-+        AppTheme(id: "glassPeach", name: "Glass Peach",
-+                 accent: Color(red: 0.95, green: 0.64, blue: 0.52),
-+                 swatch: [Color(red: 0.95, green: 0.64, blue: 0.52), Color(red: 0.99, green: 0.81, blue: 0.70)]),
-+        AppTheme(id: "glassMint", name: "Glass Mint",
-+                 accent: Color(red: 0.36, green: 0.78, blue: 0.70),
-+                 swatch: [Color(red: 0.36, green: 0.78, blue: 0.70), Color(red: 0.60, green: 0.89, blue: 0.83)]),
++        AppTheme(id: "peach", name: "蜜桃",
++                 accent: Color(samaeHex: "FF8A70")!,
++                 swatch: [Color(samaeHex: "FFC4A3")!, Color(samaeHex: "FF7E67")!]),
++        AppTheme(id: "lemon", name: "柠檬",
++                 accent: Color(samaeHex: "E8B90F")!,
++                 swatch: [Color(samaeHex: "FFF3A6")!, Color(samaeHex: "FFD23F")!]),
++        AppTheme(id: "sodaBlue", name: "苏打蓝",
++                 accent: Color(samaeHex: "1FA2F0")!,
++                 swatch: [Color(samaeHex: "A3E7FF")!, Color(samaeHex: "38B6FF")!]),
++        AppTheme(id: "grapeIce", name: "葡萄冰",
++                 accent: Color(samaeHex: "9B4DFF")!,
++                 swatch: [Color(samaeHex: "E0B3FF")!, Color(samaeHex: "A259FF")!]),
++        AppTheme(id: "greenApple", name: "青苹果",
++                 accent: Color(samaeHex: "5FB80D")!,
++                 swatch: [Color(samaeHex: "D8FFB3")!, Color(samaeHex: "7ED321")!]),
 +    ]
 +
-+    static func theme(for id: String) -> AppTheme { all.first { $0.id == id } ?? all[0] }
++    /// 旧主题 ID（Samae 六色/石墨套）一律映射到苏打蓝，不崩。
++    static func theme(for id: String) -> AppTheme {
++        all.first { $0.id == id } ?? all.first { $0.id == defaultID }!
++    }
++    static func normalizedID(_ id: String) -> String { theme(for: id).id }
 +}
 +
 +enum AppAppearance: String, CaseIterable, Identifiable {
@@ -75486,9 +75916,9 @@ index 0000000..c82f850
 +    var id: String { rawValue }
 +    var name: String {
 +        switch self {
-+        case .system: return "Automatic"
-+        case .light:  return "Light"
-+        case .dark:   return "Dark"
++        case .system: return "自动"
++        case .light:  return "浅色"
++        case .dark:   return "深色"
 +        }
 +    }
 +    var colorScheme: ColorScheme? {
@@ -75565,13 +75995,13 @@ index 0000000..c82f850
 +            } else {
 +                // Modern layered backdrop: a soft glow from the top plus a gentle
 +                // diagonal tint, tuned to stay readable behind translucent cards.
-+                RadialGradient(colors: [t.swatch.first!.opacity(0.40),
-+                                        t.swatch.last!.opacity(0.12),
++                RadialGradient(colors: [t.swatch.first!.opacity(0.55),
++                                        t.swatch.last!.opacity(0.28),
 +                                        Color.clear],
 +                               center: .top, startRadius: 0, endRadius: 620)
-+                LinearGradient(colors: [t.accent.opacity(0.12),
++                LinearGradient(colors: [t.accent.opacity(0.20),
 +                                        Color.clear,
-+                                        t.swatch.last!.opacity(0.14)],
++                                        t.swatch.last!.opacity(0.22)],
 +                               startPoint: .topLeading, endPoint: .bottomTrailing)
 +            }
 +        }
@@ -75599,6 +76029,67 @@ index 0000000..c82f850
 +
 +    /// Themed section card color/opacity. Apply to each List Section.
 +    func themedCard() -> some View { modifier(ThemedCard()) }
++}
++
++// MARK: - 果冻玻璃小图标徽章（home26）
++
++/// 小图标统一果冻玻璃质感：彩色玻璃底 + 顶部高光 + 细描边。
++struct JellyBadge: View {
++    let symbol: String
++    let tint: Color
++    var size: CGFloat = 36
++
++    var body: some View {
++        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
++        ZStack {
++            if #available(iOS 26.0, *) {
++                Color.clear.glassEffect(.regular.tint(tint.opacity(0.55)), in: shape)
++            } else {
++                shape.fill(tint.gradient.opacity(0.85))
++            }
++            // 果冻高光：上半部柔光
++            shape.fill(LinearGradient(colors: [.white.opacity(0.45), .white.opacity(0.05), .clear],
++                                      startPoint: .top, endPoint: .bottom))
++            Image(systemName: symbol)
++                .font(.system(size: size * 0.47, weight: .semibold))
++                .foregroundStyle(.white)
++                .shadow(color: .black.opacity(0.18), radius: 1, y: 0.5)
++        }
++        .frame(width: size, height: size)
++        .overlay { shape.strokeBorder(.white.opacity(0.35), lineWidth: 0.6) }
++        .shadow(color: tint.opacity(0.35), radius: 4, y: 2)
++        .accessibilityHidden(true)
++    }
++}
++
++// MARK: - 设置顶部强模糊遮罩（home26，照 Samae 观感）
++
++/// 标题下强模糊渐变遮罩 + 主题色晕染，滚动内容从下面透出但被压暗。
++struct TopBlurMask: View {
++    let themeID: String
++    var body: some View {
++        let t = AppThemeStore.theme(for: themeID)
++        ZStack(alignment: .top) {
++            Rectangle().fill(.ultraThinMaterial)
++            LinearGradient(colors: [t.accent.opacity(0.38), t.swatch.last!.opacity(0.16), .clear],
++                           startPoint: .top, endPoint: .bottom)
++        }
++        .frame(height: 150)
++        .mask(LinearGradient(colors: [.black, .black.opacity(0.85), .clear],
++                             startPoint: .top, endPoint: .bottom))
++        .allowsHitTesting(false)
++        .ignoresSafeArea(edges: .top)
++    }
++}
++
++extension View {
++    /// 强遮罩版主题背景：背景 + 顶部强模糊（设置页用）。
++    func themedScreenBackgroundStrongMask(_ themeID: String) -> some View {
++        scrollContentBackground(.hidden)
++            .background(ThemeBackground(themeID: themeID))
++            .overlay(alignment: .top) { TopBlurMask(themeID: themeID) }
++            .scrollEdgeEffectStyle(.hard, for: .vertical)
++    }
 +}
 diff --git a/Sources/Swift/SM_BadgeStore.swift b/Sources/Swift/SM_BadgeStore.swift
 new file mode 100644
@@ -76020,7 +76511,7 @@ index 0000000..5fb1112
 +#endif
 diff --git a/Sources/Swift/SM_BadgeTool.swift b/Sources/Swift/SM_BadgeTool.swift
 new file mode 100644
-index 0000000..42b7908
+index 0000000..05ef1b0
 --- /dev/null
 +++ b/Sources/Swift/SM_BadgeTool.swift
 @@ -0,0 +1,138 @@
@@ -76033,7 +76524,7 @@ index 0000000..42b7908
 +import SwiftUI
 +
 +struct BadgeTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @EnvironmentObject private var model: BadgeModel
 +    @EnvironmentObject private var app: AppModel
 +    @State private var query = ""
@@ -76309,7 +76800,7 @@ index 0000000..4b4b5bd
 +}
 diff --git a/Sources/Swift/SM_Brand.swift b/Sources/Swift/SM_Brand.swift
 new file mode 100644
-index 0000000..113de62
+index 0000000..3ec6a3e
 --- /dev/null
 +++ b/Sources/Swift/SM_Brand.swift
 @@ -0,0 +1,77 @@
@@ -76341,7 +76832,7 @@ index 0000000..113de62
 +    private var bundle: Bundle?
 +
 +    private init() {
-+        code = UserDefaults.standard.string(forKey: Self.key) ?? ""
++        code = UserDefaults.standard.string(forKey: Self.key) ?? "zh-Hans" // 69-X 默认简体中文
 +        bundle = Self.resolveBundle(for: code)
 +    }
 +
@@ -76539,6 +77030,152 @@ index 0000000..480ef6e
 +                       bytesPerRow: alignedWidth * 4, space: CGColorSpaceCreateDeviceRGB(),
 +                       bitmapInfo: bitmapInfo(order: order), provider: provider, decode: nil,
 +                       shouldInterpolate: true, intent: .defaultIntent)
++    }
++}
+diff --git a/Sources/Swift/SM_CallToneTool.swift b/Sources/Swift/SM_CallToneTool.swift
+new file mode 100644
+index 0000000..3274c87
+--- /dev/null
++++ b/Sources/Swift/SM_CallToneTool.swift
+@@ -0,0 +1,140 @@
++// SPDX-License-Identifier: GPL-3.0-only
++//
++//  CallToneTool.swift
++//
++
++import SwiftUI
++
++struct CallToneTool: View {
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
++    @EnvironmentObject private var model: ToneModel
++
++    private var isSilenced: Bool? { model.silenced }
++
++    var body: some View {
++        List {
++            // Prominent current state.
++            Section {
++                HStack(spacing: 14) {
++                    Image(systemName: statusIcon)
++                        .font(.title2)
++                        .foregroundStyle(.white)
++                        .frame(width: 44, height: 44)
++                        .background(statusTint, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text(statusTitle).font(.headline)
++                        Text(statusDetail).font(.caption).foregroundStyle(.secondary)
++                    }
++                    Spacer()
++                }
++                .padding(.vertical, 4)
++            }
++            .themedCard()
++
++            // Single control that reflects and flips the state.
++            Section {
++                Toggle(isOn: silenceBinding) {
++                    Text(L("Silence recording tones"))
++                }
++                .disabled(model.busy || model.locked == true || isSilenced == nil)
++            } footer: {
++                Text(L("Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change."))
++            }
++            .themedCard()
++
++            // Backup state, spelled out.
++            Section(L("Backup")) {
++                LabeledContent(L("Original tones backed up")) {
++                    if model.hasBackup {
++                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
++                    } else {
++                        Image(systemName: "circle.dashed").foregroundStyle(.secondary)
++                    }
++                }
++                Button {
++                    Task { await model.restore() }
++                } label: {
++                    Label(L("Restore original tones"), systemImage: "arrow.uturn.backward")
++                }
++                .disabled(model.busy || !model.hasBackup || model.locked != false)
++            }
++            .themedCard()
++
++            // Experimental lock.
++            Section {
++                Toggle(isOn: Binding(
++                    get: { model.locked ?? false },
++                    set: { value in Task { await model.setLocked(value) } }
++                )) {
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text(L("Lock tone files"))
++                        Text(L("Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked."))
++                            .font(.caption).foregroundStyle(.secondary)
++                    }
++                }
++                .disabled(model.busy)
++            } header: {
++                Text(L("Experimental"))
++            }
++            .themedCard()
++        }
++        .navigationTitle(L("Call Recording Tones"))
++        .navigationBarTitleDisplayMode(.inline)
++        .themedScreenBackground(themeID)
++        .task { await model.refresh() }
++        .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
++        .animation(.easeInOut(duration: 0.18), value: model.busy)
++        .animation(.easeInOut(duration: 0.18), value: model.silenced)
++        .alert(Brand.name, isPresented: Binding(
++            get: { model.alertMessage != nil },
++            set: { if !$0 { model.alertMessage = nil } }
++        )) {
++            Button(L("OK")) { model.alertMessage = nil }
++        } message: {
++            Text(model.alertMessage ?? "")
++        }
++    }
++
++    /// Toggle on = silenced. Flipping it silences or restores; a no-op change is ignored.
++    private var silenceBinding: Binding<Bool> {
++        Binding(
++            get: { isSilenced ?? false },
++            set: { value in
++                guard value != isSilenced else { return }
++                Task { value ? await model.silence() : await model.restore() }
++            }
++        )
++    }
++
++    private var statusIcon: String {
++        switch isSilenced {
++        case .some(true): return "speaker.slash.fill"
++        case .some(false): return "speaker.wave.2.fill"
++        case .none: return "questionmark"
++        }
++    }
++
++    private var statusTint: Color {
++        switch isSilenced {
++        case .some(true): return .green
++        case .some(false): return .secondary
++        case .none: return .orange
++        }
++    }
++
++    private var statusTitle: String {
++        switch isSilenced {
++        case .some(true): return L("Tones silenced")
++        case .some(false): return L("Original tones")
++        case .none: return L("Checking…")
++        }
++    }
++
++    private var statusDetail: String {
++        switch isSilenced {
++        case .some(true): return L("Recording beeps are off")
++        case .some(false): return L("Default disclosure beeps play")
++        case .none: return L("Reading current state…")
++        }
 +    }
 +}
 diff --git a/Sources/Swift/SM_CleanerStore.swift b/Sources/Swift/SM_CleanerStore.swift
@@ -76777,7 +77414,7 @@ index 0000000..d8b165e
 +}
 diff --git a/Sources/Swift/SM_CleanerView.swift b/Sources/Swift/SM_CleanerView.swift
 new file mode 100644
-index 0000000..9d2df47
+index 0000000..19d381d
 --- /dev/null
 +++ b/Sources/Swift/SM_CleanerView.swift
 @@ -0,0 +1,238 @@
@@ -76794,7 +77431,7 @@ index 0000000..9d2df47
 +}
 +
 +struct CleanerView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @StateObject private var model = CleanerModel()
 +
 +    var body: some View {
@@ -76862,7 +77499,7 @@ index 0000000..9d2df47
 +}
 +
 +private struct AppCachesView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @ObservedObject var model: CleanerModel
 +
 +    var body: some View {
@@ -77186,6 +77823,580 @@ index 0000000..1c26ef4
 +        return out
 +    }
 +}
+diff --git a/Sources/Swift/SM_DialerThemeStore.swift b/Sources/Swift/SM_DialerThemeStore.swift
+new file mode 100644
+index 0000000..1d8365f
+--- /dev/null
++++ b/Sources/Swift/SM_DialerThemeStore.swift
+@@ -0,0 +1,285 @@
++// SPDX-License-Identifier: GPL-3.0-only
++//
++//  DialerThemeStore.swift
++//  Replaces the Phone dialer key artwork in the MobilePhone app's
++//  TelephonyUI cache. All protected I/O goes through Hotd0g, and the original
++//  key images are backed up before the first change.
++//
++//  Layout of the cache (one per key, several appearance variants):
++//    <phone-container>/Library/Caches/TelephonyUI-10/
++//        en-1---mask.png  en-1---white.png  en-1--hi-mask.png  en-1--hi-white.png
++//        en-2-A B C--mask.png ...  (mask = light, white = dark, "hi" = bold)
++//
++
++import Foundation
++import UIKit
++import Darwin
++
++enum DialerThemeError: LocalizedError {
++    case containerNotFound
++    case cacheEmpty
++    case io(String)
++
++    var errorDescription: String? {
++        switch self {
++        case .containerNotFound:
++            return L("Could not find the Phone app's dialer cache. Open the Phone app once, then try again.")
++        case .cacheEmpty:
++            return L("No dialer key images were found to theme.")
++        case .io(let s):
++            return L("Read/write failed: ") + s
++        }
++    }
++}
++
++/// One dialpad key and the token that appears in its file names.
++struct DialerKey: Identifiable, Hashable {
++    let id: String        // "1", "2" … "0", "*", "#"
++    let token: String     // "-1-", "-2-A B C" …  (matches the file-name middle)
++    var display: String { id }
++}
++
++enum DialerThemeStore {
++    static let keys: [DialerKey] = [
++        .init(id: "1", token: "-1-"), .init(id: "2", token: "-2-A B C"), .init(id: "3", token: "-3-D E F"),
++        .init(id: "4", token: "-4-G H I"), .init(id: "5", token: "-5-J K L"), .init(id: "6", token: "-6-M N O"),
++        .init(id: "7", token: "-7-P Q R S"), .init(id: "8", token: "-8-T U V"), .init(id: "9", token: "-9-W X Y Z"),
++        .init(id: "*", token: "-*-"), .init(id: "0", token: "-0-+"), .init(id: "#", token: "-#-"),
++    ]
++
++    private static let fm = FileManager.default
++    private static let appContainers = "/private/var/mobile/Containers/Data/Application"
++
++    private static var backupDir: URL {
++        fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
++            .appendingPathComponent("Samae/DialerBackups", isDirectory: true)
++    }
++
++    // MARK: - Locating the cache
++
++    /// Finds the MobilePhone data container's TelephonyUI cache by scanning the
++    /// app-container folder for the one that holds the dialer key images.
++    static func locateCache(log: (String) -> Void = { _ in }) throws -> URL {
++        try? Hotd0g.grant(appContainers)
++        let root = URL(fileURLWithPath: appContainers, isDirectory: true)
++        let children = (try? fm.contentsOfDirectory(
++            at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles])) ?? []
++        for child in children {
++            guard (try? child.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { continue }
++            try? Hotd0g.grant(child.path)
++            for name in ["TelephonyUI-10", "TelephonyUI-9", "TelephonyUI-8"] {
++                let cache = child.appendingPathComponent("Library/Caches").appendingPathComponent(name)
++                var isDir = ObjCBool(false)
++                if fm.fileExists(atPath: cache.path, isDirectory: &isDir), isDir.boolValue,
++                   hasDialerImages(cache) {
++                    log("found dialer cache: \(child.lastPathComponent)/\(name)")
++                    return cache
++                }
++            }
++        }
++        // No populated cache found: make sure TelephonyUI-10 at least exists in
++        // the Phone app's container, creating it when missing, so the folder is
++        // ready for iOS to fill once the dialer is opened.
++        if let phone = phoneContainer(in: children) {
++            let cache = phone.appendingPathComponent("Library/Caches")
++                             .appendingPathComponent("TelephonyUI-10")
++            var isDir = ObjCBool(false)
++            if !(fm.fileExists(atPath: cache.path, isDirectory: &isDir) && isDir.boolValue) {
++                ensureDirectory(cache.path)
++                log("created dialer cache: \(phone.lastPathComponent)/TelephonyUI-10")
++            }
++            return cache
++        }
++        throw DialerThemeError.containerNotFound
++    }
++
++    /// The MobilePhone data container: the one whose container metadata names
++    /// com.apple.mobilephone, else any container that already holds a
++    /// TelephonyUI-* cache folder.
++    private static func phoneContainer(in children: [URL]) -> URL? {
++        for child in children where metadataBundleID(child) == "com.apple.mobilephone" {
++            return child
++        }
++        for child in children {
++            let caches = child.appendingPathComponent("Library/Caches").path
++            if let names = try? fm.contentsOfDirectory(atPath: caches),
++               names.contains(where: { $0.hasPrefix("TelephonyUI-") }) {
++                return child
++            }
++        }
++        return nil
++    }
++
++    /// The app bundle id a container belongs to, from its metadata plist.
++    private static func metadataBundleID(_ container: URL) -> String? {
++        let meta = container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
++        try? Hotd0g.grant(container.path)
++        let data = ((try? Hotd0g.readOptional(meta.path)) ?? nil) ?? (try? Data(contentsOf: meta))
++        guard let data,
++              let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
++        else { return nil }
++        return d["MCMMetadataIdentifier"] as? String
++    }
++
++    /// Deletes the whole TelephonyUI-10 cache folder so iOS regenerates the
++    /// stock dialer keys on the next render. Returns the removed path.
++    @discardableResult
++    static func resetCache(log: (String) -> Void = { _ in }) throws -> String {
++        try? Hotd0g.grant(appContainers)
++        let root = URL(fileURLWithPath: appContainers, isDirectory: true)
++        let children = (try? fm.contentsOfDirectory(
++            at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles])) ?? []
++        guard let phone = phoneContainer(in: children) else { throw DialerThemeError.containerNotFound }
++        let cache = phone.appendingPathComponent("Library/Caches").appendingPathComponent("TelephonyUI-10")
++        guard fm.fileExists(atPath: cache.path) else { return cache.path }
++        try? Hotd0g.grant(cache.path)
++        removeTree(cache.path)
++        log("removed \(phone.lastPathComponent)/TelephonyUI-10")
++        return cache.path
++    }
++
++    /// Recursively removes a file or directory via direct unlink/rmdir (the
++    /// consumed sandbox extension is process-wide).
++    private static func removeTree(_ path: String) {
++        var st = stat()
++        guard lstat(path, &st) == 0 else { return }
++        if (st.st_mode & S_IFMT) == S_IFDIR {
++            try? Hotd0g.grant(path)
++            for k in (try? fm.contentsOfDirectory(atPath: path)) ?? [] { removeTree(path + "/" + k) }
++            if rmdir(path) != 0 { try? fm.removeItem(atPath: path) }
++        } else {
++            if unlink(path) != 0 { try? Hotd0g.remove(path) }
++        }
++    }
++
++    /// Creates `path` and any missing ancestors via mkdir, granting each parent
++    /// through hotd0g first (the sandbox extension is process-wide).
++    private static func ensureDirectory(_ path: String) {
++        var isDir = ObjCBool(false)
++        if fm.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue { return }
++        let parent = (path as NSString).deletingLastPathComponent
++        if parent.count > 1, !fm.fileExists(atPath: parent) { ensureDirectory(parent) }
++        try? Hotd0g.grant(parent)
++        _ = mkdir(path, 0o755)
++    }
++
++    private static func pngNames(in cache: URL) -> [String] {
++        ((try? fm.contentsOfDirectory(atPath: cache.path)) ?? [])
++            .filter { $0.lowercased().hasSuffix(".png") }
++    }
++
++    private static func hasDialerImages(_ cache: URL) -> Bool {
++        pngNames(in: cache).contains { $0.contains("-mask.png") || $0.contains("-white.png") }
++    }
++
++    /// Region/locale prefix used in file names (e.g. "en"), read from the cache.
++    private static func regCode(in cache: URL) -> String {
++        guard let first = pngNames(in: cache).sorted().first,
++              let token = first.split(separator: "-").first else { return "other" }
++        return String(token)
++    }
++
++    /// All appearance-variant files that belong to one key.
++    private static func files(for key: DialerKey, regCode: String, in cache: URL) -> [URL] {
++        let prefix = regCode + key.token
++        return pngNames(in: cache)
++            .filter { $0.hasPrefix(prefix) }
++            .map { cache.appendingPathComponent($0) }
++    }
++
++    /// A representative file for a key's preview (prefer the light "mask" variant).
++    private static func representative(for key: DialerKey, regCode: String, in cache: URL) -> URL? {
++        let all = files(for: key, regCode: regCode, in: cache)
++        return all.first { $0.lastPathComponent.contains("--mask.") }
++            ?? all.first { $0.lastPathComponent.contains("--white.") }
++            ?? all.first
++    }
++
++    // MARK: - Reading current keys
++
++    struct Snapshot {
++        let cache: URL
++        let regCode: String
++        /// Current preview PNG per key id (downsized for the grid).
++        let previews: [String: Data]
++    }
++
++    static func load(log: (String) -> Void = { _ in }) throws -> Snapshot {
++        let cache = try locateCache(log: log)
++        let code = regCode(in: cache)
++        var previews: [String: Data] = [:]
++        for key in keys {
++            guard let url = representative(for: key, regCode: code, in: cache),
++                  let data = try? Data(contentsOf: url) else { continue }
++            if let image = UIImage(data: data), let small = Skins.thumbnail(fromImage: image, maxDimension: 160) {
++                previews[key.id] = small
++            } else {
++                previews[key.id] = data
++            }
++        }
++        guard !previews.isEmpty else { throw DialerThemeError.cacheEmpty }
++        return Snapshot(cache: cache, regCode: code, previews: previews)
++    }
++
++    // MARK: - Applying
++
++    static var hasBackup: Bool {
++        (try? fm.contentsOfDirectory(atPath: backupDir.path).isEmpty == false) ?? false
++    }
++
++    /// Writes each chosen image onto every appearance variant of its key. The
++    /// image is resized to the existing file's pixel size so the dialpad layout
++    /// is preserved. Originals are backed up before the first overwrite.
++    @discardableResult
++    static func apply(images: [String: Data], zoom: CGFloat = 1, log: (String) -> Void = { _ in }) throws -> Int {
++        guard !images.isEmpty else { return 0 }
++        let cache = try locateCache(log: log)
++        let code = regCode(in: cache)
++        try fm.createDirectory(at: backupDir, withIntermediateDirectories: true)
++
++        var written = 0
++        for key in keys {
++            guard let raw = images[key.id], let picked = UIImage(data: raw) else { continue }
++            let targets = files(for: key, regCode: code, in: cache)
++            guard !targets.isEmpty else { continue }
++            for target in targets {
++                backupIfNeeded(target, log: log)
++                let size = pixelSize(of: target) ?? CGSize(width: 100, height: 100)
++                let data = Skins.png(from: picked, size: size, zoom: zoom) ?? raw
++                try Hotd0g.writeCreating(target.path, data)
++                written += 1
++            }
++            log("themed key \(key.id) (\(targets.count) variant(s))")
++        }
++        guard written > 0 else { throw DialerThemeError.cacheEmpty }
++        return written
++    }
++
++    private static func pixelSize(of url: URL) -> CGSize? {
++        guard let data = try? Data(contentsOf: url), let image = UIImage(data: data) else { return nil }
++        let scale = image.scale
++        return CGSize(width: image.size.width * scale, height: image.size.height * scale)
++    }
++
++    private static func backupIfNeeded(_ file: URL, log: (String) -> Void) {
++        let dest = backupDir.appendingPathComponent(file.lastPathComponent)
++        guard !fm.fileExists(atPath: dest.path) else { return }
++        guard let data = try? Data(contentsOf: file) else { return }
++        try? data.write(to: dest, options: .atomic)
++        log("backed up \(file.lastPathComponent)")
++    }
++
++    /// Restores every backed-up original key image.
++    static func restore(log: (String) -> Void = { _ in }) throws {
++        let cache = try locateCache(log: log)
++        let backups = (try? fm.contentsOfDirectory(at: backupDir, includingPropertiesForKeys: nil,
++                                                    options: [.skipsHiddenFiles])) ?? []
++        guard !backups.isEmpty else { throw DialerThemeError.io(L("No dialer backup is available.")) }
++        for src in backups {
++            guard let data = try? Data(contentsOf: src) else { continue }
++            let target = cache.appendingPathComponent(src.lastPathComponent)
++            try Hotd0g.writeCreating(target.path, data)
++            log("restored \(src.lastPathComponent)")
++        }
++    }
++}
+diff --git a/Sources/Swift/SM_DialerThemeTool.swift b/Sources/Swift/SM_DialerThemeTool.swift
+new file mode 100644
+index 0000000..c1e209d
+--- /dev/null
++++ b/Sources/Swift/SM_DialerThemeTool.swift
+@@ -0,0 +1,277 @@
++// SPDX-License-Identifier: GPL-3.0-only
++//
++//  DialerThemeTool.swift
++//  Replace the Phone dialpad key artwork with your own images.
++//
++
++import SwiftUI
++import PhotosUI
++
++struct DialerThemeTool: View {
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
++    // Persisted value is the *applied* zoom; the slider is session state,
++    // seeded from it in load() so an unapplied change does not stick.
++    @AppStorage("Samae.dialer.iconZoom") private var appliedZoom = 1.0
++    @State private var iconZoom = 1.0
++    @EnvironmentObject private var app: AppModel
++    @State private var snapshot: DialerThemeStore.Snapshot?
++    @State private var current: [String: Data] = [:]   // current/applied preview per key
++    @State private var pending: [String: Data] = [:]    // user-picked, not yet applied
++    @State private var loading = true
++    @State private var busy = false
++    @State private var hasBackup = false
++    @State private var loadError: String?
++    @State private var pickingKey: String?
++    @State private var pickerItem: PhotosPickerItem?
++    @State private var showPicker = false
++    @State private var confirmRestore = false
++    @State private var confirmReset = false
++    @State private var alert: AlertKind?
++
++    private enum AlertKind: Identifiable {
++        case applied, error(String)
++        var id: String { switch self { case .applied: return "a"; case .error(let m): return "e" + m } }
++    }
++
++    private let columns = Array(repeating: GridItem(.flexible(), spacing: 14), count: 3)
++    private var hasChanges: Bool { !pending.isEmpty }
++
++    var body: some View {
++        List {
++            if loading {
++                Section { HStack { ProgressView(); Text(L("Loading…")) } }
++                .themedCard()
++            } else if let loadError {
++                Section {
++                    VStack(spacing: 10) {
++                        Image(systemName: "exclamationmark.triangle").font(.largeTitle).foregroundStyle(.secondary)
++                        Text(loadError).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
++                        Button(L("Try Again")) { Task { await load() } }.buttonStyle(.borderedProminent)
++                    }
++                    .frame(maxWidth: .infinity).padding(.vertical, 8)
++                }
++                .themedCard()
++            } else {
++                Section {
++                    LazyVGrid(columns: columns, spacing: 16) {
++                        ForEach(DialerThemeStore.keys) { key in
++                            keyCell(key)
++                        }
++                    }
++                    .padding(.vertical, 6)
++                } footer: {
++                    Text(L("Tap a key to pick an image, then Apply. Images are resized to the original key size."))
++                }
++                .themedCard()
++
++                Section {
++                    HStack {
++                        Text(L("Icon zoom"))
++                        Spacer()
++                        Text(verbatim: String(format: "%.1f\u{00D7}", iconZoom))
++                            .foregroundStyle(.secondary).monospacedDigit()
++                    }
++                    Slider(value: $iconZoom, in: 0.1...10, step: 0.1)
++                    if iconZoom != 1 {
++                        Button(L("Reset zoom")) { iconZoom = 1 }
++                    }
++                } footer: {
++                    Text(L("Scale the themed image inside each key (0.1\u{00D7}\u{2013}10\u{00D7})."))
++                }
++                .themedCard()
++
++                if hasBackup {
++                    Section {
++                        Button(role: .destructive) { confirmRestore = true } label: {
++                            Label(L("Restore original dialer keys"), systemImage: "arrow.uturn.backward")
++                        }
++                        .disabled(busy)
++                    }
++                    .themedCard()
++                }
++            }
++        }
++        .navigationTitle(L("Dialer Theme"))
++        .navigationBarTitleDisplayMode(.inline)
++        .themedScreenBackground(themeID)
++        .toolbar {
++            ToolbarItem(placement: .topBarTrailing) {
++                Menu {
++                    Button { Task { await load(reset: true) } } label: {
++                        Label(L("Reload current keys"), systemImage: "arrow.clockwise")
++                    }
++                    if !pending.isEmpty {
++                        Button(role: .destructive) { pending = [:] } label: {
++                            Label(L("Discard changes"), systemImage: "xmark")
++                        }
++                    }
++                    Button(role: .destructive) { confirmReset = true } label: {
++                        Label(L("Reset keys (delete cache)"), systemImage: "trash")
++                    }
++                } label: { Image(systemName: "ellipsis.circle") }
++            }
++            ToolbarItem(placement: .topBarTrailing) {
++                Button(L("Apply")) { apply() }
++                    .fontWeight(.semibold)
++                    .disabled(busy || !hasChanges)
++            }
++        }
++        .overlay {
++            if busy {
++                ProgressView().padding(20)
++                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
++            }
++        }
++        .task { await load() }
++        .photosPicker(isPresented: $showPicker, selection: $pickerItem, matching: .images)
++        .onChange(of: pickerItem) { _, item in
++            guard let item, let key = pickingKey else { return }
++            Task {
++                if let data = try? await item.loadTransferable(type: Data.self) {
++                    pending[key] = data
++                }
++                pickerItem = nil
++                pickingKey = nil
++            }
++        }
++        .alert(L("Restore original dialer keys?"), isPresented: $confirmRestore) {
++            Button(L("Restore"), role: .destructive) { restore() }
++            Button(L("Cancel"), role: .cancel) {}
++        } message: {
++            Text(L("Writes the backed-up original key images. Open the Phone app and switch appearance afterwards."))
++        }
++        .alert(L("Reset dialer keys?"), isPresented: $confirmReset) {
++            Button(L("Reset"), role: .destructive) { resetKeys() }
++            Button(L("Cancel"), role: .cancel) {}
++        } message: {
++            Text(L("Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer."))
++        }
++        .alert(item: $alert) { kind in
++            switch kind {
++            case .applied:
++                return Alert(title: Text(Brand.name),
++                             message: Text(L("Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app.")),
++                             dismissButton: .default(Text(L("OK"))))
++            case .error(let message):
++                return Alert(title: Text(Brand.name), message: Text(message),
++                             dismissButton: .default(Text(L("OK"))))
++            }
++        }
++    }
++
++    private func keyCell(_ key: DialerKey) -> some View {
++        let data = pending[key.id] ?? current[key.id]
++        let changed = pending[key.id] != nil
++        return Button {
++            pickingKey = key.id
++            showPicker = true
++        } label: {
++            ZStack(alignment: .topTrailing) {
++                ZStack {
++                    Circle().fill(Color(.secondarySystemFill))
++                    if let data, let image = UIImage(data: data) {
++                        Image(uiImage: image).resizable().scaledToFit().padding(14)
++                            .scaleEffect(CGFloat(iconZoom))
++                    } else {
++                        VStack(spacing: 2) {
++                            Text(verbatim: key.display).font(.title2.weight(.semibold))
++                            Image(systemName: "plus.circle.fill").font(.caption).foregroundStyle(.secondary)
++                        }
++                        .foregroundStyle(.primary)
++                    }
++                }
++                .frame(width: 84, height: 84)
++                .clipShape(Circle())
++                .overlay(Circle().strokeBorder(changed ? Color.accentColor : .clear, lineWidth: 3))
++
++                if changed {
++                    Image(systemName: "checkmark.circle.fill")
++                        .foregroundStyle(Color.accentColor)
++                        .background(Circle().fill(.background))
++                }
++            }
++            .frame(maxWidth: .infinity)
++            .contentShape(Rectangle())
++        }
++        .buttonStyle(.plain)
++        .disabled(busy)
++    }
++
++    // MARK: - Actions
++
++    private func load(reset: Bool = false) async {
++        iconZoom = appliedZoom
++        loading = true
++        loadError = nil
++        if reset { pending = [:] }
++        let result: Result<DialerThemeStore.Snapshot, Error> = await Task.detached(priority: .userInitiated) {
++            do { return .success(try DialerThemeStore.load { SamaeLog.shared.append("[dialer] \($0)") }) }
++            catch { return .failure(error) }
++        }.value
++        hasBackup = DialerThemeStore.hasBackup
++        loading = false
++        switch result {
++        case .success(let snap):
++            snapshot = snap
++            current = snap.previews
++        case .failure(let error):
++            loadError = error.localizedDescription
++        }
++    }
++
++    private func apply() {
++        guard !busy, hasChanges else { return }
++        busy = true
++        let images = pending
++        let zoom = CGFloat(iconZoom)
++        Task {
++            let result: Result<Int, Error> = await Task.detached(priority: .userInitiated) {
++                do { return .success(try DialerThemeStore.apply(images: images, zoom: zoom) { SamaeLog.shared.append("[dialer] \($0)") }) }
++                catch { return .failure(error) }
++            }.value
++            busy = false
++            switch result {
++            case .success:
++                for (k, v) in images { current[k] = v }
++                pending = [:]
++                appliedZoom = iconZoom
++                hasBackup = DialerThemeStore.hasBackup
++                alert = .applied
++            case .failure(let error):
++                alert = .error(error.localizedDescription)
++            }
++        }
++    }
++
++    private func restore() {
++        guard !busy else { return }
++        busy = true
++        Task {
++            let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
++                do { try DialerThemeStore.restore { SamaeLog.shared.append("[dialer] \($0)") }; return .success(()) }
++                catch { return .failure(error) }
++            }.value
++            busy = false
++            if case .failure(let error) = result { alert = .error(error.localizedDescription); return }
++            pending = [:]
++            await load()
++            alert = .applied
++        }
++    }
++
++    private func resetKeys() {
++        guard !busy else { return }
++        busy = true
++        Task {
++            let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
++                do { try DialerThemeStore.resetCache { SamaeLog.shared.append("[dialer] \($0)") }; return .success(()) }
++                catch { return .failure(error) }
++            }.value
++            busy = false
++            if case .failure(let error) = result { alert = .error(error.localizedDescription); return }
++            pending = [:]
++            app.respring()
++        }
++    }
++}
++
 diff --git a/Sources/Swift/SM_GlassStore.swift b/Sources/Swift/SM_GlassStore.swift
 new file mode 100644
 index 0000000..8ae73d1
@@ -77259,7 +78470,7 @@ index 0000000..8ae73d1
 +}
 diff --git a/Sources/Swift/SM_IconBatchView.swift b/Sources/Swift/SM_IconBatchView.swift
 new file mode 100644
-index 0000000..b2a154e
+index 0000000..dbca62c
 --- /dev/null
 +++ b/Sources/Swift/SM_IconBatchView.swift
 @@ -0,0 +1,175 @@
@@ -77312,7 +78523,7 @@ index 0000000..b2a154e
 +}
 +
 +struct IconBatchView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @Environment(\.dismiss) private var dismiss
 +    @EnvironmentObject private var model: IconThemeModel
 +    @State private var picking = false
@@ -77565,7 +78776,7 @@ index 0000000..8813877
 +}
 diff --git a/Sources/Swift/SM_IconThemeRepoBrowser.swift b/Sources/Swift/SM_IconThemeRepoBrowser.swift
 new file mode 100644
-index 0000000..eb2f8d1
+index 0000000..b7ab7cb
 --- /dev/null
 +++ b/Sources/Swift/SM_IconThemeRepoBrowser.swift
 @@ -0,0 +1,509 @@
@@ -77767,7 +78978,7 @@ index 0000000..eb2f8d1
 +// MARK: - Generic theme browser (grid / list + saved)
 +
 +struct ThemeRepoBrowser: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    let kind: ThemeKind
 +    var onIcons: (([IconImport]) -> Void)? = nil
 +    var onPasscode: ((URL) -> Void)? = nil
@@ -79025,7 +80236,7 @@ index 0000000..e3ab73b
 +}
 diff --git a/Sources/Swift/SM_IconThemeTool.swift b/Sources/Swift/SM_IconThemeTool.swift
 new file mode 100644
-index 0000000..bd9eea8
+index 0000000..bc150e6
 --- /dev/null
 +++ b/Sources/Swift/SM_IconThemeTool.swift
 @@ -0,0 +1,573 @@
@@ -79040,7 +80251,7 @@ index 0000000..bd9eea8
 +import UIKit
 +
 +struct IconThemeTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @EnvironmentObject private var model: IconThemeModel
 +    @EnvironmentObject private var app: AppModel
 +    @State private var showBatch = false
@@ -79298,7 +80509,7 @@ index 0000000..bd9eea8
 +}
 +
 +struct IconThumb: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    let data: Data?
 +
 +    var body: some View {
@@ -79323,7 +80534,7 @@ index 0000000..bd9eea8
 +// MARK: - Editor & Interactive Square Crop
 +
 +private struct IconThemeEditorSheet: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    let homeApps: [HomeScreenApp]
 +    let onApply: (String, String, Data, Bool) -> Void
 +
@@ -79561,7 +80772,7 @@ index 0000000..bd9eea8
 +}
 +
 +private struct HomeScreenAppPickerSheet: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    let apps: [HomeScreenApp]
 +    let onSelect: (HomeScreenApp) -> Void
 +
@@ -79859,7 +81070,7 @@ index 0000000..8436e6d
 +}
 diff --git a/Sources/Swift/SM_LaunchImagesView.swift b/Sources/Swift/SM_LaunchImagesView.swift
 new file mode 100644
-index 0000000..e311a54
+index 0000000..b222a68
 --- /dev/null
 +++ b/Sources/Swift/SM_LaunchImagesView.swift
 @@ -0,0 +1,355 @@
@@ -79874,7 +81085,7 @@ index 0000000..e311a54
 +import PhotosUI
 +
 +struct LaunchImagesView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @State private var apps: [LaunchImageApp] = []
 +    @State private var query = ""
 +    @State private var loading = true
@@ -79949,7 +81160,7 @@ index 0000000..e311a54
 +
 +struct LaunchImagesDetailView: View {
 +    let app: LaunchImageApp
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @State private var slots: [LaunchImageSlot] = []
 +    @State private var loading = true
 +    @State private var loadError: String?
@@ -80398,7 +81609,7 @@ index 0000000..3957cca
 +}
 diff --git a/Sources/Swift/SM_LiquidGlassTool.swift b/Sources/Swift/SM_LiquidGlassTool.swift
 new file mode 100644
-index 0000000..62ad939
+index 0000000..c72c46d
 --- /dev/null
 +++ b/Sources/Swift/SM_LiquidGlassTool.swift
 @@ -0,0 +1,205 @@
@@ -80413,7 +81624,7 @@ index 0000000..62ad939
 +import SwiftUI
 +
 +struct LiquidGlassTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @StateObject private var store = GlassStore()
 +    @EnvironmentObject private var sb: SpringBoardModel
 +    @EnvironmentObject private var app: AppModel
@@ -82179,7 +83390,7 @@ index 0000000..3230565
 +}
 diff --git a/Sources/Swift/SM_OTATool.swift b/Sources/Swift/SM_OTATool.swift
 new file mode 100644
-index 0000000..8927373
+index 0000000..b0bf4cf
 --- /dev/null
 +++ b/Sources/Swift/SM_OTATool.swift
 @@ -0,0 +1,147 @@
@@ -82246,7 +83457,7 @@ index 0000000..8927373
 +}
 +
 +struct OTATool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @StateObject private var model = OTAModel()
 +
 +    var body: some View {
@@ -83307,7 +84518,7 @@ index 0000000..e5f93ef
 +}
 diff --git a/Sources/Swift/SM_PosterTool.swift b/Sources/Swift/SM_PosterTool.swift
 new file mode 100644
-index 0000000..c40cf25
+index 0000000..f6a6ce7
 --- /dev/null
 +++ b/Sources/Swift/SM_PosterTool.swift
 @@ -0,0 +1,621 @@
@@ -83325,7 +84536,7 @@ index 0000000..c40cf25
 +
 +@MainActor
 +struct PosterTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @StateObject private var imports = PosterImports()
 +    @State private var busy = false
 +    @State private var showImporter = false
@@ -83612,7 +84823,7 @@ index 0000000..c40cf25
 +
 +@MainActor
 +struct TendiesBrowser: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @ObservedObject var imports: PosterImports
 +    @Environment(\.dismiss) private var dismiss
 +    @StateObject private var vm = TendiesVM()
@@ -84202,10 +85413,10 @@ index 0000000..9cdd6c2
 +}
 diff --git a/Sources/Swift/SM_ProfilesTool.swift b/Sources/Swift/SM_ProfilesTool.swift
 new file mode 100644
-index 0000000..6259f49
+index 0000000..63585c1
 --- /dev/null
 +++ b/Sources/Swift/SM_ProfilesTool.swift
-@@ -0,0 +1,402 @@
+@@ -0,0 +1,537 @@
 +// SPDX-License-Identifier: GPL-3.0-only
 +//
 +//  ProfilesTool.swift
@@ -84215,7 +85426,7 @@ index 0000000..6259f49
 +import SwiftUI
 +
 +struct ProfilesTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    var body: some View {
 +        List {
 +            Section {
@@ -84265,7 +85476,7 @@ index 0000000..6259f49
 +}
 +
 +private struct ProfileEditor: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    let file: ProfileFile
 +
 +    @State private var options: [ProfileOption] = []
@@ -84315,7 +85526,12 @@ index 0000000..6259f49
 +                Section {
 +                    ForEach(filtered) { option in
 +                        Toggle(isOn: binding(for: option.key)) {
-+                            Text(verbatim: Self.title(for: option.key))
++                            VStack(alignment: .leading, spacing: 2) {
++                                Text(verbatim: Self.chineseTitle(for: option.key))
++                                Text(verbatim: option.key)
++                                    .font(.caption2.monospaced())
++                                    .foregroundStyle(.secondary)
++                            }
 +                        }
 +                    }
 +                } header: {
@@ -84450,6 +85666,136 @@ index 0000000..6259f49
 +    /// Turns a camelCase restriction key into a readable label, keeping Apple
 +    /// product words (iPhone, iTunes, Wi-Fi…), acronyms (VPN, NFC…) and numbers intact.
 +    /// "allowiPhoneMirroring" → "Allow iPhone Mirroring", "safariAllowPopups" → "Safari Allow Popups".
++    /// 限制开关中文名：整键映射优先，其次逐词翻译，未知词保留英文。
++    private static let keyNames: [String: String] = [
++        "isSupervised": "监管模式", "isMDMUnremovable": "MDM 不可移除",
++        "allowPairing": "允许配对", "allowActivationLock": "允许激活锁",
++        "allowiPhoneMirroring": "允许 iPhone 镜像", "allowAirPrint": "允许隔空打印",
++        "allowAirDrop": "允许隔空投送", "allowCamera": "允许相机",
++        "allowScreenShot": "允许截屏", "allowSiri": "允许 Siri",
++        "allowFaceTime": "允许 FaceTime", "allowiMessage": "允许 iMessage",
++        "allowGameCenter": "允许 Game Center", "allowMultiplayerGaming": "允许多人游戏",
++        "allowAddingGameCenterFriends": "允许添加 Game Center 好友",
++        "allowInAppPurchases": "允许 App 内购买", "allowExplicitContent": "允许露骨内容",
++        "allowMusicService": "允许音乐服务", "allowRadioService": "允许广播服务",
++        "allowBookstore": "允许图书商店", "allowBookstoreErotica": "允许图书商店成人内容",
++        "allowCloudBackup": "允许 iCloud 备份", "allowCloudDocumentSync": "允许 iCloud 文稿同步",
++        "allowCloudKeychainSync": "允许 iCloud 钥匙串同步",
++        "allowPhotoStream": "允许照片流", "allowSharedStream": "允许共享照片流",
++        "allowManagedAppsCloudSync": "允许受管 App 云同步",
++        "allowEnterpriseAppTrust": "允许信任企业 App", "allowAppInstallation": "允许安装 App",
++        "allowAppRemoval": "允许删除 App", "allowAppClips": "允许 App Clip",
++        "allowUIConfigurationProfileInstallation": "允许安装配置描述文件",
++        "allowVPNCreation": "允许创建 VPN", "allowAccountModification": "允许修改账户",
++        "allowPasscodeModification": "允许修改密码", "allowFingerprintModification": "允许修改指纹",
++        "allowFingerprintForUnlock": "允许指纹解锁", "allowAutoUnlock": "允许自动解锁",
++        "allowAppleWatchWristDetection": "允许手表腕部检测",
++        "allowDiagnosticSubmission": "允许提交诊断", "allowDiagnosticSubmissionModification": "允许修改诊断提交",
++        "allowDeviceNameModification": "允许修改设备名称", "allowWallpaperModification": "允许修改壁纸",
++        "allowNotificationsModification": "允许修改通知", "allowFindMyFriendsModification": "允许修改查找朋友",
++        "allowBluetoothModification": "允许修改蓝牙", "allowCellularPlanModification": "允许修改蜂窝套餐",
++        "allowESIMModification": "允许修改 eSIM", "allowPersonalHotspotModification": "允许修改个人热点",
++        "allowRemoteScreenObservation": "允许远程屏幕观察", "allowScreenRecording": "允许屏幕录制",
++        "allowVoiceDialing": "允许语音拨号", "allowAssistant": "允许语音助手",
++        "allowAssistantUserGeneratedContent": "允许助手用户生成内容",
++        "allowAssistantWhileLocked": "锁定时允许语音助手",
++        "allowUSBRestrictedMode": "允许 USB 受限模式", "allowNFC": "允许 NFC",
++        "allowOpenFromManagedToUnmanaged": "允许受管到非受管打开",
++        "allowOpenFromUnmanagedToManaged": "允许非受管到受管打开",
++        "allowManagedToWriteUnmanagedContacts": "允许受管写入非受管联系人",
++        "allowUnmanagedToReadManagedContacts": "允许非受管读取受管联系人",
++        "allowManagedAppsToUseCellularData": "允许受管 App 用蜂窝数据",
++        "allowSpotlightInternetResults": "允许聚焦互联网结果",
++        "allowDefinitionLookup": "允许查词定义", "allowPredictiveKeyboard": "允许预测键盘",
++        "allowAutoCorrection": "允许自动更正", "allowSpellCheck": "允许拼写检查",
++        "allowKeyboardShortcuts": "允许键盘快捷键", "allowContinuousPathKeyboard": "允许滑行键盘",
++        "allowPasswordAutoFill": "允许密码自动填充", "allowPasswordSharing": "允许密码共享",
++        "allowPasswordProximityRequests": "允许密码邻近请求",
++        "safariAllowPopups": "Safari 允许弹窗", "safariAllowAutoFill": "Safari 允许自动填充",
++        "safariForceFraudWarning": "Safari 强制欺诈警告",
++        "safariAcceptCookies": "Safari 接受 Cookie",
++        "allowVideoConferencing": "允许视频会议", "allowSharedDeviceTemporarySession": "允许共享设备临时会话",
++        "allowFindMyDevice": "允许查找我的设备", "allowFindMyFriends": "允许查找朋友",
++        "allowLockScreenControlCenter": "锁屏允许控制中心",
++        "allowLockScreenNotificationsView": "锁屏允许通知视图",
++        "allowLockScreenTodayView": "锁屏允许今日视图",
++        "allowLockScreenPassbook": "锁屏允许钱包",
++        "allowNews": "允许新闻", "allowPodcasts": "允许播客",
++        "allowTVProvider": "允许电视服务商", "allowRemoteAppInstallation": "允许远程安装 App",
++        "allowHostPairing": "允许主机配对", "allowProximitySetupToNewDevice": "允许邻近设置新设备",
++        "allowPairedWatch": "允许配对手表", "allowSleep": "允许睡眠",
++        "allowSystemAppRemoval": "允许删除系统 App",
++        "allowSoftwareUpdate": "允许软件更新", "allowEraseContentAndSettings": "允许抹掉所有内容和设置",
++        "allowEnablingRestrictions": "允许启用限制", "allowGlobalBackgroundFetchWhenRoaming": "漫游时允许后台刷新",
++        "allowAppCellularDataModification": "允许修改 App 蜂窝数据",
++        "allowEnterpriseBookBackup": "允许企业图书备份",
++        "allowEnterpriseBookMetadataSync": "允许企业图书元数据同步",
++        "allowApplePersonalizedAdvertising": "允许 Apple 个性化广告",
++        "allowLockdownMode": "允许锁定模式", "allowFilesNetworkDriveAccess": "允许文件网络驱动器",
++        "allowFilesUSBDriveAccess": "允许文件 USB 驱动器",
++        "allowCopyPaste": "允许拷贝粘贴", "allowManagedPasteboard": "允许受管剪贴板",
++        "allowCallRecording": "允许通话录音", "allowLiveVoicemail": "允许实时语音留言",
++        "allowSatellite": "允许卫星通信", "allowRCSMessaging": "允许 RCS 信息",
++        "allowGenmoji": "允许 Genmoji", "allowImagePlayground": "允许 Image Playground",
++        "allowWritingTools": "允许写作工具", "allowAppleIntelligence": "允许 Apple 智能",
++    ]
++
++    private static let wordNames: [String: String] = [
++        "allow": "允许", "force": "强制", "enable": "启用", "disable": "禁用",
++        "modification": "修改", "installation": "安装", "removal": "删除",
++        "creation": "创建", "sync": "同步", "backup": "备份", "camera": "相机",
++        "siri": "Siri", "assistant": "语音助手", "cloud": "云", "managed": "受管",
++        "unmanaged": "非受管", "enterprise": "企业", "account": "账户",
++        "passcode": "密码", "fingerprint": "指纹", "wallpaper": "壁纸",
++        "notification": "通知", "notifications": "通知", "bluetooth": "蓝牙",
++        "cellular": "蜂窝", "hotspot": "热点", "personal": "个人",
++        "screen": "屏幕", "lock": "锁定", "locked": "锁定", "recording": "录制",
++        "voice": "语音", "dialing": "拨号", "keyboard": "键盘", "password": "密码",
++        "sharing": "共享", "shared": "共享", "device": "设备", "name": "名称",
++        "diagnostic": "诊断", "submission": "提交", "find": "查找", "my": "我的",
++        "friends": "朋友", "pairing": "配对", "host": "主机", "watch": "手表",
++        "paired": "配对", "app": "App", "apps": "App", "system": "系统",
++        "software": "软件", "update": "更新", "content": "内容", "settings": "设置",
++        "erase": "抹掉", "restrictions": "限制", "supervision": "监管",
++        "supervised": "监管", "profile": "描述文件", "configuration": "配置",
++        "contacts": "联系人", "read": "读取", "write": "写入", "open": "打开",
++        "from": "从", "to": "到", "use": "使用", "data": "数据", "internet": "互联网",
++        "results": "结果", "definition": "定义", "lookup": "查找",
++        "predictive": "预测", "auto": "自动", "correction": "更正", "spell": "拼写",
++        "check": "检查", "shortcuts": "快捷键", "continuous": "滑行", "path": "路径",
++        "fill": "填充", "proximity": "邻近", "requests": "请求", "popups": "弹窗",
++        "fraud": "欺诈", "warning": "警告", "accept": "接受", "video": "视频",
++        "conferencing": "会议", "temporary": "临时", "session": "会话",
++        "control": "控制", "center": "中心", "today": "今日", "view": "视图",
++        "news": "新闻", "podcasts": "播客", "remote": "远程", "observation": "观察",
++        "global": "全局", "background": "后台", "fetch": "刷新", "roaming": "漫游",
++        "book": "图书", "metadata": "元数据", "advertising": "广告",
++        "personalized": "个性化", "lockdown": "锁定", "mode": "模式",
++        "files": "文件", "network": "网络", "drive": "驱动器", "access": "访问",
++        "copy": "拷贝", "paste": "粘贴", "pasteboard": "剪贴板",
++        "call": "通话", "live": "实时", "voicemail": "语音留言",
++        "satellite": "卫星", "messaging": "信息", "writing": "写作", "tools": "工具",
++        "intelligence": "智能", "image": "图像", "playground": "乐园",
++        "activation": "激活", "mirroring": "镜像", "print": "打印", "drop": "投送",
++        "shot": "截屏", "multiplayer": "多人", "gaming": "游戏", "adding": "添加",
++        "purchases": "购买", "explicit": "露骨", "music": "音乐", "service": "服务",
++        "radio": "广播", "bookstore": "图书商店", "erotica": "成人内容",
++        "document": "文稿", "keychain": "钥匙串", "photo": "照片", "stream": "流",
++        "trust": "信任", "clips": "Clip", "unlock": "解锁", "wrist": "腕部",
++        "detection": "检测", "plan": "套餐", "new": "新", "setup": "设置",
++        "sleep": "睡眠", "enabling": "启用", "user": "用户", "generated": "生成",
++        "while": "时", "restricted": "受限", "provider": "服务商",
++    ]
++
++    static func chineseTitle(for key: String) -> String {
++        if let name = keyNames[key] { return name }
++        let english = title(for: key)
++        let translated = english.split(separator: " ").map { word -> String in
++            wordNames[word.lowercased()] ?? String(word)
++        }
++        return translated.joined()
++    }
++
 +    static func title(for key: String) -> String {
 +        let chars = Array(key)
 +        var words: [String] = []
@@ -84495,7 +85841,7 @@ index 0000000..6259f49
 +}
 +
 +private struct FootnoteEditor: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @State private var text = ""
 +    @State private var original = ""
 +    @State private var loading = true
@@ -84781,7 +86127,7 @@ index 0000000..6220b00
 +}
 diff --git a/Sources/Swift/SM_ResolutionTool.swift b/Sources/Swift/SM_ResolutionTool.swift
 new file mode 100644
-index 0000000..015ffab
+index 0000000..c9665c9
 --- /dev/null
 +++ b/Sources/Swift/SM_ResolutionTool.swift
 @@ -0,0 +1,304 @@
@@ -84795,7 +86141,7 @@ index 0000000..015ffab
 +import SwiftUI
 +
 +struct ResolutionTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @EnvironmentObject private var app: AppModel
 +    @State private var width = ""
 +    @State private var height = ""
@@ -85012,7 +86358,7 @@ index 0000000..015ffab
 +// MARK: - Preset picker (ported from ResSet's DisplayPicker)
 +
 +private struct DisplayPresetPicker: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @Environment(\.dismiss) private var dismiss
 +    @State private var search = ""
 +    @State private var padsExpanded = false
@@ -85091,7 +86437,7 @@ index 0000000..015ffab
 +}
 diff --git a/Sources/Swift/SM_SamaeLog.swift b/Sources/Swift/SM_SamaeLog.swift
 new file mode 100644
-index 0000000..8e9521d
+index 0000000..864f128
 --- /dev/null
 +++ b/Sources/Swift/SM_SamaeLog.swift
 @@ -0,0 +1,130 @@
@@ -85175,7 +86521,7 @@ index 0000000..8e9521d
 +}
 +
 +struct LogView: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @ObservedObject private var log = SamaeLog.shared
 +    @State private var export: TemporaryExport?
 +
@@ -85227,7 +86573,7 @@ index 0000000..8e9521d
 +}
 diff --git a/Sources/Swift/SM_SettingsTransfer.swift b/Sources/Swift/SM_SettingsTransfer.swift
 new file mode 100644
-index 0000000..1537490
+index 0000000..bdf3bdc
 --- /dev/null
 +++ b/Sources/Swift/SM_SettingsTransfer.swift
 @@ -0,0 +1,159 @@
@@ -85260,7 +86606,7 @@ index 0000000..1537490
 +}
 +
 +struct SettingsTransfer: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @EnvironmentObject private var status: StatusBarModel
 +    @EnvironmentObject private var springboard: SpringBoardModel
 +    @State private var document: SettingsFile?
@@ -85392,14 +86738,14 @@ index 0000000..1537490
 +}
 diff --git a/Sources/Swift/SM_Shim.swift b/Sources/Swift/SM_Shim.swift
 new file mode 100644
-index 0000000..da0c35b
+index 0000000..8aa0250
 --- /dev/null
 +++ b/Sources/Swift/SM_Shim.swift
-@@ -0,0 +1,320 @@
+@@ -0,0 +1,357 @@
 +// SM_Shim.swift — 69-X 适配层
 +// Samae 移植模块统一走 Hotd0g.* 访问文件；这里把这套 API 接到 69-X 现有的
 +// iCloud 云盘载体（ZBBackend.grantAccess，hotd0g 优先），不让用户再选文件夹。
-+// Samae / GestaltX / WQ Files 均为 GPL-3.0，移植代码保留原文件头许可。
++// Samae / GestaltX 均为 GPL-3.0，移植代码保留原文件头许可。
 +
 +import Foundation
 +import SwiftUI
@@ -85426,7 +86772,7 @@ index 0000000..da0c35b
 +    }
 +
 +    static let isUnsandboxed = false
-+    static let hasBroadToken = false
++    static var hasBroadToken: Bool { !importedRoots.isEmpty }
 +    /// 69-X 载体是 iCloud 云盘书签，视为已连接。
 +    static let carrierHasFpid = true
 +    static var hasCarrier: Bool { true }
@@ -85566,6 +86912,47 @@ index 0000000..da0c35b
 +        }
 +    }
 +
++    // MARK: - 沙盒令牌（blobswap，照 Samae Hotd0g 移植）
++    private static var importedRoots: [String] = []
++    private static let tokenDefaultsKey = "69X.importedTokens"
++
++    @_silgen_name("sandbox_extension_consume")
++    private static func consumeExtension(_ token: UnsafePointer<CChar>) -> Int64
++
++    static var activeTokenPaths: [String] {
++        withLock { (importedRoots + tokenRoots).sorted() }
++    }
++
++    private static func extractPath(from token: String) -> String? {
++        guard let last = token.split(separator: ";").last else { return nil }
++        let path = last.trimmingCharacters(in: .whitespacesAndNewlines)
++        return path.hasPrefix("/") ? path : nil
++    }
++
++    static func importTokens(_ raw: String) -> (consumed: Int, paths: [String]) {
++        let candidates = raw.components(separatedBy: .newlines)
++            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
++            .filter { !$0.isEmpty }
++        var saved = UserDefaults.standard.stringArray(forKey: tokenDefaultsKey) ?? []
++        var consumed = 0
++        var added: [String] = []
++        for tok in candidates where consumeExtension(tok) >= 0 {
++            consumed += 1
++            if let path = extractPath(from: tok) {
++                withLock { if !importedRoots.contains(path) { importedRoots.append(path) } }
++                added.append(path)
++            }
++            if !saved.contains(tok) { saved.append(tok) }
++        }
++        if consumed > 0 { UserDefaults.standard.set(saved, forKey: tokenDefaultsKey) }
++        return (consumed, added)
++    }
++
++    static func clearImportedTokens() {
++        UserDefaults.standard.removeObject(forKey: tokenDefaultsKey)
++        withLock { importedRoots.removeAll() }
++    }
++
 +    static func signingSummary() -> String {
 +        let info = ZBBackend.shared().signatureIdentityStatus() as NSDictionary
 +        return info.description
@@ -85703,11 +87090,7 @@ index 0000000..da0c35b
 +    let detail: String
 +    var body: some View {
 +        HStack(spacing: 12) {
-+            Image(systemName: icon)
-+                .font(.system(size: 16, weight: .semibold))
-+                .foregroundStyle(.white)
-+                .frame(width: 30, height: 30)
-+                .background(tint, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
++            JellyBadge(symbol: icon, tint: tint, size: 32)
 +            VStack(alignment: .leading, spacing: 2) {
 +                Text(title).foregroundStyle(.primary)
 +                Text(detail).font(.caption).foregroundStyle(.secondary)
@@ -87520,7 +88903,7 @@ index 0000000..a58c418
 +}
 diff --git a/Sources/Swift/SM_SpringBoardTool.swift b/Sources/Swift/SM_SpringBoardTool.swift
 new file mode 100644
-index 0000000..15cc8d6
+index 0000000..19ddc88
 --- /dev/null
 +++ b/Sources/Swift/SM_SpringBoardTool.swift
 @@ -0,0 +1,261 @@
@@ -87533,7 +88916,7 @@ index 0000000..15cc8d6
 +import UIKit
 +
 +struct SpringBoardTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @EnvironmentObject private var model: SpringBoardModel
 +    @EnvironmentObject private var app: AppModel
 +    var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
@@ -88682,7 +90065,7 @@ index 0000000..9e80036
 +}
 diff --git a/Sources/Swift/SM_StatusBarTool.swift b/Sources/Swift/SM_StatusBarTool.swift
 new file mode 100644
-index 0000000..d9bc67a
+index 0000000..e0509b4
 --- /dev/null
 +++ b/Sources/Swift/SM_StatusBarTool.swift
 @@ -0,0 +1,150 @@
@@ -88694,7 +90077,7 @@ index 0000000..d9bc67a
 +import SwiftUI
 +
 +struct StatusBarTool: View {
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +    @EnvironmentObject private var model: StatusBarModel
 +    @EnvironmentObject private var app: AppModel
 +
@@ -89629,6 +91012,274 @@ index 0000000..4cc9b32
 +        UserDefaults.standard.removeObject(forKey: TendiesVM.repoKey)
 +    }
 +}
+diff --git a/Sources/Swift/SM_ToneStore.swift b/Sources/Swift/SM_ToneStore.swift
+new file mode 100644
+index 0000000..6f88968
+--- /dev/null
++++ b/Sources/Swift/SM_ToneStore.swift
+@@ -0,0 +1,262 @@
++// SPDX-License-Identifier: GPL-3.0-only
++//
++//  ToneStore.swift
++//  Silence the call-recording disclosure tones, with backup / restore / lock.
++//
++//  Approach and the silent tone assets come from LinkPass888/AirBeep (GPL-3.0),
++//  which in turn credits YiHoooong/AirliftSilence. The disclosure tones live in
++//  /private/var/mobile/Library/CallServices/Greetings/default, reached through
++//  the same hotd0g Library route as the Wallet card files.
++//
++
++import Foundation
++
++enum ToneStoreError: LocalizedError {
++    case lease(String)
++    case io(String)
++    case missingBackup
++    case missingAsset
++    case locked
++
++    var errorDescription: String? {
++        switch self {
++        case .lease(let s): return L("Could not obtain access: ") + s
++        case .io(let s): return L("Read/write failed: ") + s
++        case .missingBackup: return L("No original tone backup is available.")
++        case .missingAsset: return L("The bundled silent tones are missing.")
++        case .locked: return L("The tone files are locked. Unlock them first.")
++        }
++    }
++}
++
++struct ToneFileSpec {
++    let name: String
++    let systemPath: String
++    let resource: String
++    let ext: String
++    let optional: Bool
++}
++
++final class ToneStore {
++    static let shared = ToneStore()
++
++    private let fm = FileManager.default
++    let accessMethod = "hotd0g · AirBeep shim"
++
++    let files: [ToneFileSpec] = [
++        ToneFileSpec(name: "StartDisclosureWithTone.m4a",
++                     systemPath: "/private/var/mobile/Library/CallServices/Greetings/default/StartDisclosureWithTone.m4a",
++                     resource: "AirBeepStartSilence", ext: "m4a", optional: false),
++        ToneFileSpec(name: "StartDisclosure.caf",
++                     systemPath: "/private/var/mobile/Library/CallServices/Greetings/default/StartDisclosure.caf",
++                     resource: "AirBeepStartSilence", ext: "caf", optional: true),
++        ToneFileSpec(name: "StopDisclosure.caf",
++                     systemPath: "/private/var/mobile/Library/CallServices/Greetings/default/StopDisclosure.caf",
++                     resource: "AirBeepStopSilence", ext: "caf", optional: true),
++    ]
++
++    private var backupDir: URL {
++        fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
++            .appendingPathComponent("Samae/ToneBackups", isDirectory: true)
++    }
++
++    // MARK: - State
++
++    var hasBackup: Bool {
++        files.contains { !$0.optional && fm.fileExists(atPath: backupDir.appendingPathComponent($0.name).path) }
++    }
++
++    private func silentData(_ spec: ToneFileSpec) -> Data? {
++        guard let url = Bundle.main.url(forResource: spec.resource, withExtension: spec.ext) else { return nil }
++        return try? Data(contentsOf: url)
++    }
++
++    /// Safely reads a tone file, returning `nil` if absent or replaced with a directory by another tool.
++    private func readToneFile(_ path: String) throws -> Data? {
++        do {
++            return try Hotd0g.readOptional(path)
++        } catch {
++            let ns = error as NSError
++            if ns.domain == NSPOSIXErrorDomain && ns.code == Int(EISDIR) {
++                return nil
++            }
++            if error.localizedDescription.contains("Is a directory") || error.localizedDescription.contains("errno 21") {
++                return nil
++            }
++            throw error
++        }
++    }
++
++    /// True when every present, readable tone equals the bundled silence.
++    func isSilenced() -> Bool {
++        var sawOne = false
++        for spec in files {
++            let current = try? readToneFile(spec.systemPath)
++            guard let bytes = current ?? nil else {
++                if spec.optional { continue }
++                return false
++            }
++            guard let silent = silentData(spec) else { return false }
++            sawOne = true
++            if bytes != silent { return false }
++        }
++        return sawOne
++    }
++
++    func isLocked() -> Bool {
++        for spec in files {
++            if Hotd0g.isLocked(spec.systemPath) == true { return true }
++        }
++        return false
++    }
++
++    // MARK: - Operations
++
++    private func backupIfNeeded(_ log: (String) -> Void) throws {
++        try fm.createDirectory(at: backupDir, withIntermediateDirectories: true)
++        for spec in files {
++            let dest = backupDir.appendingPathComponent(spec.name)
++            if fm.fileExists(atPath: dest.path) { continue }
++            guard let data = try readToneFile(spec.systemPath) else {
++                continue // absent (optional tone or not shipped)
++            }
++            try data.write(to: dest, options: .atomic)
++            log("backed up \(spec.name)")
++        }
++    }
++
++    func silence(log: (String) -> Void) throws {
++        SamaeLog.shared.append("[tones] silence requested")
++        if isLocked() { throw ToneStoreError.locked }
++        try backupIfNeeded(log)
++        var silencedCount = 0
++        for spec in files {
++            guard (try readToneFile(spec.systemPath)) != nil else {
++                if spec.optional { continue }
++                throw ToneStoreError.io(spec.name + " " + L("is missing"))
++            }
++            guard let silent = silentData(spec) else {
++                if spec.optional { continue }
++                throw ToneStoreError.missingAsset
++            }
++            try Hotd0g.write(spec.systemPath, silent)
++            if try readToneFile(spec.systemPath) != silent {
++                throw ToneStoreError.io(L("verification failed: ") + spec.name)
++            }
++            silencedCount += 1
++            log("silenced \(spec.name)")
++        }
++        if silencedCount == 0 {
++            throw ToneStoreError.io(L("No modifiable disclosure tone files were found."))
++        }
++    }
++
++    func restore(log: (String) -> Void) throws {
++        SamaeLog.shared.append("[tones] restore requested")
++        if isLocked() { throw ToneStoreError.locked }
++        // Check every available original before starting a potentially partial restore.
++        var originals: [(ToneFileSpec, Data)] = []
++        var missing: [String] = []
++        for spec in files {
++            let src = backupDir.appendingPathComponent(spec.name)
++            guard let data = try StoredFile.readIfPresent(src), !data.isEmpty else {
++                if !spec.optional || fm.fileExists(atPath: src.path) {
++                    missing.append(spec.name)
++                }
++                continue
++            }
++            originals.append((spec, data))
++        }
++        guard !originals.isEmpty else {
++            throw ToneStoreError.missingBackup
++        }
++        for (spec, data) in originals {
++            try Hotd0g.write(spec.systemPath, data)
++            guard try readToneFile(spec.systemPath) == data else {
++                throw ToneStoreError.io(L("verification failed: ") + spec.name)
++            }
++            log("restored \(spec.name)")
++        }
++        // Older versions may have saved only some originals. Keep those recoverable.
++        if !missing.isEmpty {
++            throw ToneStoreError.io(missing.joined(separator: ", ") + " " + L("is missing"))
++        }
++    }
++
++    func setLocked(_ locked: Bool, log: (String) -> Void) throws {
++        for spec in files {
++            let present = ((try? readToneFile(spec.systemPath)) ?? nil) != nil
++            guard present else { continue }
++            try Hotd0g.setLocked(spec.systemPath, locked)
++            log("\(locked ? "locked" : "unlocked") \(spec.name)")
++        }
++    }
++
++    func diagnostics() -> String {
++        var lines: [String] = ["signing: " + Hotd0g.signingSummary()]
++        lines.append("connect: " + (Hotd0g.connect() ? "ok" : "failed"))
++        for spec in files {
++            let present = ((try? readToneFile(spec.systemPath)) ?? nil) != nil
++            lines.append("\(spec.name): present=\(present)")
++        }
++        lines.append("silenced=\(isSilenced()) locked=\(isLocked()) backup=\(hasBackup)")
++        return lines.joined(separator: "\n")
++    }
++}
++
++@MainActor
++final class ToneModel: ObservableObject {
++    @Published var silenced: Bool?
++    @Published var locked: Bool?
++    @Published var busy = false
++    @Published var busyTitle = ""
++    @Published var log: [String] = []
++    @Published var alertMessage: String?
++
++    var accessMethod: String { ToneStore.shared.accessMethod }
++    var hasBackup: Bool { ToneStore.shared.hasBackup }
++
++    func refresh() async {
++        guard !busy else { return }
++        let store = ToneStore.shared
++        let snap: (Bool, Bool) = await Task.detached { (store.isSilenced(), store.isLocked()) }.value
++        silenced = snap.0
++        locked = snap.1
++    }
++
++    private func run(_ title: String, _ body: @escaping (@escaping (String) -> Void) throws -> Void,
++                     success: String) async {
++        guard !busy else { return }
++        busy = true; busyTitle = title; log = []
++        let collector = LineCollector(tag: "tones")
++        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
++            do { try body { collector.add($0) }; return .success(()) }
++            catch { collector.add("❌ \(error.localizedDescription)"); return .failure(error) }
++        }.value
++        busy = false
++        log = collector.snapshot
++        switch result {
++        case .success: alertMessage = success
++        case .failure(let error): alertMessage = L("Failed: ") + error.localizedDescription
++        }
++        await refresh()
++    }
++
++    func silence() async {
++        await run(L("Silencing tones…"),
++                  { log in try ToneStore.shared.silence(log: log) },
++                  success: L("The recording tones are now silent."))
++    }
++
++    func restore() async {
++        await run(L("Restoring tones…"),
++                  { log in try ToneStore.shared.restore(log: log) },
++                  success: L("The original recording tones were restored."))
++    }
++
++    func setLocked(_ value: Bool) async {
++        await run(value ? L("Locking files…") : L("Unlocking files…"),
++                  { log in try ToneStore.shared.setLocked(value, log: log) },
++                  success: value ? L("Tone files locked.") : L("Tone files unlocked."))
++    }
++}
 diff --git a/Sources/Swift/SM_TwitterGlass.swift b/Sources/Swift/SM_TwitterGlass.swift
 new file mode 100644
 index 0000000..89bfead
@@ -90292,15 +91943,15 @@ index 53c6256..23db820 100644
                      Label("开源许可", systemImage: "checkmark.seal")
 diff --git a/Sources/Swift/ToolsHome.swift b/Sources/Swift/ToolsHome.swift
 new file mode 100644
-index 0000000..166a691
+index 0000000..c235a40
 --- /dev/null
 +++ b/Sources/Swift/ToolsHome.swift
-@@ -0,0 +1,672 @@
+@@ -0,0 +1,345 @@
 +import SwiftUI
 +import UIKit
 +
 +// MARK: - 工具主页（home24）
-+// 顶部中间 69-X 图标，下面原生液态搜索框一直显示；往下滑图标收成「69-X」文字。
++// 顶部中间 69 矩形标；往下滑收成「69-X」文字。home26 去搜索框。
 +
 +struct ToolEntry: Identifiable {
 +    let id: String
@@ -90313,10 +91964,9 @@ index 0000000..166a691
 +struct ToolsHomeView<GlassHome: View>: View {
 +    @ViewBuilder var glassHome: () -> GlassHome
 +    @EnvironmentObject private var appModel: AppModel
-+    @State private var query = ""
 +    @State private var scrollOffset: CGFloat = 0
 +    @State private var confirmRespring = false
-+    @AppStorage(AppThemeStore.key) private var themeID = "glassLavender"
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
 +
 +    private let beauty: [ToolEntry] = [
 +        .init(id: "glassSwitch", title: "液态玻璃开关", subtitle: "各应用液态玻璃效果开关", symbol: "switch.2", color: .orange),
@@ -90324,29 +91974,25 @@ index 0000000..166a691
 +        .init(id: "iconTheme", title: "图标主题", subtitle: "自定义图标与整套主题", symbol: "square.grid.3x3.fill", color: .pink),
 +        .init(id: "statusBar", title: "状态栏", subtitle: "运营商、电量与信号格", symbol: "antenna.radiowaves.left.and.right", color: .blue),
 +        .init(id: "launchImage", title: "启动图", subtitle: "替换应用启动画面", symbol: "play.rectangle.fill", color: .indigo),
++        .init(id: "dialerTheme", title: "拨号盘主题", subtitle: "替换电话拨号盘按键图案", symbol: "circle.grid.cross.fill", color: .green),
 +    ]
 +    private let system: [ToolEntry] = [
 +        .init(id: "ota", title: "OTA 更新", subtitle: "系统更新设置", symbol: "arrow.triangle.2.circlepath", color: .teal),
 +        .init(id: "cleaner", title: "清理", subtitle: "缓存与日志清理", symbol: "trash.fill", color: .green),
 +        .init(id: "profiles", title: "配置描述文件", subtitle: "监管与限制开关", symbol: "doc.badge.gearshape.fill", color: .brown),
 +        .init(id: "mobileGestalt", title: "MobileGestalt", subtitle: "显示 / 设备 / iPad / 智能 / 高级", symbol: "cpu.fill", color: .gray),
-+        .init(id: "wqFiles", title: "WQ Files", subtitle: "容器、工具与清理", symbol: "folder.fill", color: .cyan),
 +        .init(id: "samaeGlass", title: "液态玻璃", subtitle: "系统级液态玻璃开关", symbol: "drop.fill", color: .mint),
 +        .init(id: "resolution", title: "更改分辨率", subtitle: "Samae 分辨率工具", symbol: "aspectratio.fill", color: .red),
 +        .init(id: "badges", title: "应用红点角标", subtitle: "查看与清除角标", symbol: "app.badge.fill", color: .orange),
 +        .init(id: "appSounds", title: "App 声音文件", subtitle: "替换应用提示音", symbol: "speaker.wave.2.fill", color: .yellow),
++        .init(id: "callTones", title: "通话录音提示音", subtitle: "静音录音提示音", symbol: "phone.badge.waveform", color: .orange),
 +    ]
 +    private let misc: [ToolEntry] = [
-+        .init(id: "respring", title: "刷新 SB", subtitle: "重启 SpringBoard", symbol: "arrow.clockwise.circle.fill", color: .blue),
++        .init(id: "respring", title: "刷新 SpringBoard", subtitle: "重启 SpringBoard", symbol: "arrow.clockwise.circle.fill", color: .blue),
 +        .init(id: "transfer", title: "配置迁移", subtitle: "导入导出工具配置", symbol: "arrow.left.arrow.right", color: .purple),
 +        .init(id: "log", title: "会话日志", subtitle: "本次运行日志", symbol: "list.bullet.rectangle.fill", color: .gray),
 +    ]
 +
-+    private func filtered(_ list: [ToolEntry]) -> [ToolEntry] {
-+        let q = query.trimmingCharacters(in: .whitespaces).lowercased()
-+        guard !q.isEmpty else { return list }
-+        return list.filter { $0.title.lowercased().contains(q) || $0.subtitle.lowercased().contains(q) }
-+    }
 +
 +    @ViewBuilder
 +    private func destination(_ entry: ToolEntry) -> some View {
@@ -90356,15 +92002,16 @@ index 0000000..166a691
 +        case "iconTheme": IconThemeTool()
 +        case "statusBar": StatusBarTool()
 +        case "launchImage": LaunchImagesView()
++        case "dialerTheme": DialerThemeTool()
 +        case "ota": OTATool()
 +        case "cleaner": CleanerView()
 +        case "profiles": ProfilesTool()
 +        case "mobileGestalt": MobileGestaltHomeView()
-+        case "wqFiles": WQFilesHomeView()
 +        case "samaeGlass": LiquidGlassTool()
 +        case "resolution": ResolutionTool()
 +        case "badges": BadgeTool()
 +        case "appSounds": AppSoundsView()
++        case "callTones": CallToneTool()
 +        case "transfer": SettingsTransfer()
 +        case "log": LogView()
 +        default: Text(entry.title)
@@ -90384,12 +92031,7 @@ index 0000000..166a691
 +
 +    private func rowLabel(_ entry: ToolEntry) -> some View {
 +        HStack(spacing: 12) {
-+            Image(systemName: entry.symbol)
-+                .font(.system(size: 17, weight: .semibold))
-+                .foregroundStyle(.white)
-+                .frame(width: 36, height: 36)
-+                .background(entry.color.gradient,
-+                            in: RoundedRectangle(cornerRadius: 9, style: .continuous))
++            JellyBadge(symbol: entry.symbol, tint: entry.color, size: 36)
 +            VStack(alignment: .leading, spacing: 2) {
 +                Text(entry.title).font(.body)
 +                Text(entry.subtitle).font(.caption).foregroundStyle(.secondary)
@@ -90409,37 +92051,42 @@ index 0000000..166a691
 +    var body: some View {
 +        List {
 +            Section {
-+                AppLogoMark(size: 84)
-+                    .scaleEffect(1 - headerProgress * 0.35)
-+                    .opacity(1 - headerProgress)
-+                    .frame(height: 96 * (1 - headerProgress) + 8)
++                Group {
++                    if let ui = UIImage(named: "69xRect") {
++                        Image(uiImage: ui)
++                            .resizable()
++                            .interpolation(.high)
++                            .scaledToFit()
++                            .frame(width: 180, height: 79)
++                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
++                    } else {
++                        Text("69-X").font(.system(size: 34, weight: .bold))
++                    }
++                }
++                .scaleEffect(1 - headerProgress * 0.35)
++                .opacity(1 - headerProgress)
++                .frame(height: 96 * (1 - headerProgress) + 8)
 +                    .frame(maxWidth: .infinity)
 +                    .listRowBackground(Color.clear)
 +                    .listRowInsets(EdgeInsets())
 +            }
-+            if !filtered(beauty).isEmpty {
++            if true {
 +                Section("美化") {
-+                    ForEach(filtered(beauty)) { row($0) }
++                    ForEach(beauty) { row($0) }
 +                }
 +                .themedCard()
 +            }
-+            if !filtered(system).isEmpty {
++            if true {
 +                Section("系统") {
-+                    ForEach(filtered(system)) { row($0) }
++                    ForEach(system) { row($0) }
 +                }
 +                .themedCard()
 +            }
-+            if !filtered(misc).isEmpty {
++            if true {
 +                Section {
-+                    ForEach(filtered(misc)) { row($0) }
++                    ForEach(misc) { row($0) }
 +                }
 +                .themedCard()
-+            }
-+            if filtered(beauty).isEmpty && filtered(system).isEmpty && filtered(misc).isEmpty {
-+                Section {
-+                    Text("没有找到「\(query)」")
-+                        .foregroundStyle(.secondary)
-+                }
 +            }
 +        }
 +        .listStyle(.insetGrouped)
@@ -90450,40 +92097,18 @@ index 0000000..166a691
 +            scrollOffset = new
 +        }
 +        .safeAreaInset(edge: .top) {
-+            VStack(spacing: 8) {
-+                // 滑下去后图标收成 69-X 文字
-+                Text("69-X")
-+                    .font(.system(size: 20, weight: .bold))
-+                    .opacity(headerProgress)
-+                    .frame(height: 24 * headerProgress)
-+                    .clipped()
-+                // 苹果原生液态搜索框，一直显示
-+                HStack(spacing: 8) {
-+                    Image(systemName: "magnifyingglass")
-+                        .foregroundStyle(.secondary)
-+                    TextField("搜索工具", text: $query)
-+                        .autocorrectionDisabled()
-+                        .submitLabel(.search)
-+                    if !query.isEmpty {
-+                        Button {
-+                            query = ""
-+                        } label: {
-+                            Image(systemName: "xmark.circle.fill")
-+                                .foregroundStyle(.secondary)
-+                        }
-+                        .buttonStyle(.plain)
-+                    }
-+                }
-+                .padding(.horizontal, 14)
-+                .frame(height: 44)
-+                .glassEffect(.regular.interactive(), in: Capsule(style: .continuous))
-+                .padding(.horizontal, 18)
-+            }
-+            .padding(.bottom, 6)
++            // 滑下去后图标收成 69-X 文字
++            Text("69-X")
++                .font(.system(size: 20, weight: .bold))
++                .opacity(headerProgress)
++                .frame(height: 24 * headerProgress)
++                .clipped()
++                .frame(maxWidth: .infinity)
++                .padding(.bottom, 6)
 +        }
 +        .scrollEdgeEffectStyle(.soft, for: .vertical)
 +        .navigationBarHidden(true)
-+        .alert("刷新 SB？", isPresented: $confirmRespring) {
++        .alert("刷新 SpringBoard？", isPresented: $confirmRespring) {
 +            Button("取消", role: .cancel) {}
 +            Button("刷新") { appModel.respring() }
 +        } message: {
@@ -90667,307 +92292,6 @@ index 0000000..166a691
 +    }
 +}
 +
-+// MARK: - WQ Files（按 0.9.90 功能自实现：容器 / 工具 / 清理）
-+
-+struct WQFilesHomeView: View {
-+    @State private var gotoPath = ""
-+    @State private var gotoTarget: String?
-+
-+    private let containers: [(String, String, String)] = [
-+        ("应用数据", "/private/var/mobile/Containers/Data/Application", "app.fill"),
-+        ("应用组", "/private/var/mobile/Containers/Shared/AppGroup", "person.2.fill"),
-+        ("扩展数据", "/private/var/mobile/Containers/Data/PluginKitPlugin", "puzzlepiece.extension.fill"),
-+        ("内部守护进程", "/private/var/mobile/Containers/Data/InternalDaemon", "gearshape.2.fill"),
-+    ]
-+
-+    var body: some View {
-+        List {
-+            Section("容器") {
-+                ForEach(containers, id: \.0) { name, path, symbol in
-+                    NavigationLink {
-+                        WQContainerListView(title: name, root: path)
-+                    } label: {
-+                        Label(name, systemImage: symbol)
-+                    }
-+                }
-+            }
-+            .themedCard()
-+            Section("工具") {
-+                NavigationLink {
-+                    WQAppListView()
-+                } label: {
-+                    Label("App", systemImage: "apps.iphone")
-+                }
-+                NavigationLink {
-+                    CleanerView()
-+                } label: {
-+                    Label("缓存清理", systemImage: "trash.fill")
-+                }
-+                HStack {
-+                    Image(systemName: "arrow.right.circle.fill")
-+                        .foregroundStyle(.tint)
-+                    TextField("前往路径", text: $gotoPath)
-+                        .autocorrectionDisabled()
-+                        .textInputAutocapitalization(.never)
-+                    Button("前往") {
-+                        let p = gotoPath.trimmingCharacters(in: .whitespaces)
-+                        if !p.isEmpty { gotoTarget = p }
-+                    }
-+                    .disabled(gotoPath.trimmingCharacters(in: .whitespaces).isEmpty)
-+                }
-+                NavigationLink {
-+                    BackupTabView()
-+                } label: {
-+                    Label("备份", systemImage: "clock.arrow.circlepath")
-+                }
-+            }
-+            .themedCard()
-+            Section("清理") {
-+                NavigationLink {
-+                    CleanerView()
-+                } label: {
-+                    Label("清理", systemImage: "sparkles")
-+                }
-+            }
-+            .themedCard()
-+        }
-+        .listStyle(.insetGrouped)
-+        .navigationTitle("WQ Files")
-+        .navigationDestination(isPresented: Binding(get: { gotoTarget != nil },
-+                                                     set: { if !$0 { gotoTarget = nil } })) {
-+            if let gotoTarget {
-+                WQFileBrowserView(path: gotoTarget)
-+            }
-+        }
-+    }
-+}
-+
-+struct WQContainerListView: View {
-+    let title: String
-+    let root: String
-+    @State private var items: [(uuid: String, name: String)] = []
-+    @State private var loading = true
-+    @State private var errorText: String?
-+
-+    var body: some View {
-+        List {
-+            if loading {
-+                HStack { ProgressView(); Text("读取中…") }
-+            } else if let errorText {
-+                Text(errorText).font(.footnote).foregroundStyle(.secondary)
-+            } else if items.isEmpty {
-+                Text("没有可访问的容器").foregroundStyle(.secondary)
-+            }
-+            ForEach(items, id: \.uuid) { item in
-+                NavigationLink {
-+                    WQFileBrowserView(path: root + "/" + item.uuid)
-+                } label: {
-+                    VStack(alignment: .leading, spacing: 2) {
-+                        Text(item.name).lineLimit(1)
-+                        Text(item.uuid).font(.caption2.monospaced()).foregroundStyle(.secondary)
-+                    }
-+                }
-+            }
-+        }
-+        .listStyle(.insetGrouped)
-+        .navigationTitle(title)
-+        .task { await load() }
-+    }
-+
-+    private func load() async {
-+        let root = self.root
-+        let result = await Task.detached { () -> (items: [(String, String)], error: String?) in
-+            try? Hotd0g.grant(root)
-+            let fm = FileManager.default
-+            guard let names = try? fm.contentsOfDirectory(atPath: root) else {
-+                return ([], "无法读取 \(root)，授权可能未就绪。先在液态玻璃开关页确认已连接。")
-+            }
-+            let nameByBundle = AppCatalog.nameByBundleID()
-+            var out: [(String, String)] = []
-+            for uuid in names.sorted() {
-+                let meta = root + "/" + uuid + "/.com.apple.mobile_container_manager.metadata.plist"
-+                var label = uuid
-+                if let data = try? Hotd0g.readOptional(meta),
-+                   let dict = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-+                   let ident = dict["MCMMetadataIdentifier"] as? String {
-+                    label = nameByBundle[ident].map { "\($0)（\(ident)）" } ?? ident
-+                }
-+                out.append((uuid, label))
-+            }
-+            return (out, nil)
-+        }.value
-+        items = result.items.map { (uuid: $0.0, name: $0.1) }
-+        errorText = result.error
-+        loading = false
-+    }
-+}
-+
-+struct WQAppListView: View {
-+    @State private var apps: [AppCatalog.Entry] = []
-+    @State private var loading = true
-+    @State private var query = ""
-+
-+    var body: some View {
-+        List {
-+            if loading {
-+                HStack { ProgressView(); Text("读取中…") }
-+            }
-+            ForEach(apps.filter {
-+                query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)
-+                    || $0.bundleID.localizedCaseInsensitiveContains(query)
-+            }, id: \.bundleID) { app in
-+                VStack(alignment: .leading, spacing: 2) {
-+                    Text(app.name)
-+                    Text(app.bundleID).font(.caption.monospaced()).foregroundStyle(.secondary)
-+                }
-+            }
-+        }
-+        .listStyle(.insetGrouped)
-+        .navigationTitle("App")
-+        .searchable(text: $query, prompt: "搜索应用")
-+        .task {
-+            apps = await Task.detached { AppCatalog.entries() }.value
-+                .sorted { $0.name < $1.name }
-+            loading = false
-+        }
-+    }
-+}
-+
-+struct WQFileBrowserView: View {
-+    let path: String
-+    @State private var entries: [(name: String, isDir: Bool, size: Int64)] = []
-+    @State private var loading = true
-+    @State private var errorText: String?
-+    @State private var deleteTarget: String?
-+    @State private var previewText: String?
-+
-+    var body: some View {
-+        List {
-+            Section {
-+                Text(path).font(.caption.monospaced()).foregroundStyle(.secondary)
-+                    .textSelection(.enabled)
-+            }
-+            if loading {
-+                HStack { ProgressView(); Text("读取中…") }
-+            } else if let errorText {
-+                Text(errorText).font(.footnote).foregroundStyle(.secondary)
-+            }
-+            ForEach(entries, id: \.name) { entry in
-+                Group {
-+                    if entry.isDir {
-+                        NavigationLink {
-+                            WQFileBrowserView(path: path + "/" + entry.name)
-+                        } label: {
-+                            Label(entry.name, systemImage: "folder.fill")
-+                        }
-+                    } else {
-+                        Button {
-+                            preview(entry.name)
-+                        } label: {
-+                            HStack {
-+                                Label(entry.name, systemImage: "doc.fill")
-+                                Spacer()
-+                                Text(ByteCountFormatter.string(fromByteCount: entry.size, countStyle: .file))
-+                                    .font(.caption).foregroundStyle(.secondary)
-+                            }
-+                        }
-+                        .buttonStyle(.plain)
-+                    }
-+                }
-+                .swipeActions(edge: .trailing) {
-+                    Button(role: .destructive) {
-+                        deleteTarget = entry.name
-+                    } label: {
-+                        Label("删除", systemImage: "trash")
-+                    }
-+                }
-+            }
-+        }
-+        .listStyle(.insetGrouped)
-+        .navigationTitle((path as NSString).lastPathComponent)
-+        .navigationBarTitleDisplayMode(.inline)
-+        .task { await load() }
-+        .alert("删除？", isPresented: Binding(get: { deleteTarget != nil },
-+                                              set: { if !$0 { deleteTarget = nil } })) {
-+            Button("取消", role: .cancel) { deleteTarget = nil }
-+            Button("删除", role: .destructive) {
-+                if let name = deleteTarget { delete(name) }
-+                deleteTarget = nil
-+            }
-+        } message: {
-+            Text("将删除 \(deleteTarget ?? "")，不可恢复。系统文件删错可能导致应用异常。")
-+        }
-+        .sheet(isPresented: Binding(get: { previewText != nil },
-+                                     set: { if !$0 { previewText = nil } })) {
-+            NavigationStack {
-+                ScrollView {
-+                    Text(previewText ?? "")
-+                        .font(.caption.monospaced())
-+                        .textSelection(.enabled)
-+                        .frame(maxWidth: .infinity, alignment: .leading)
-+                        .padding()
-+                }
-+                .navigationTitle("预览")
-+                .toolbar {
-+                    Button("关闭") { previewText = nil }
-+                }
-+            }
-+        }
-+    }
-+
-+    private func load() async {
-+        let path = self.path
-+        let result = await Task.detached { () -> (items: [(String, Bool, Int64)], error: String?) in
-+            try? Hotd0g.grant(path)
-+            let fm = FileManager.default
-+            guard let names = try? fm.contentsOfDirectory(atPath: path) else {
-+                return ([], "无法读取该目录，授权可能未就绪或路径不存在。")
-+            }
-+            var out: [(String, Bool, Int64)] = []
-+            for name in names.sorted() {
-+                let full = path + "/" + name
-+                var isDir: ObjCBool = false
-+                fm.fileExists(atPath: full, isDirectory: &isDir)
-+                let size = (try? fm.attributesOfItem(atPath: full)[.size] as? NSNumber)?.int64Value ?? 0
-+                out.append((name, isDir.boolValue, size))
-+            }
-+            out.sort { $0.1 != $1.1 ? $0.1 && !$1.1 : $0.0 < $1.0 }
-+            return (out, nil)
-+        }.value
-+        entries = result.items.map { (name: $0.0, isDir: $0.1, size: $0.2) }
-+        errorText = result.error
-+        loading = false
-+    }
-+
-+    private func preview(_ name: String) {
-+        let full = path + "/" + name
-+        Task.detached {
-+            try? Hotd0g.grant(full)
-+            var text = "无法预览（二进制或过大）"
-+            if let data = try? Hotd0g.readOptional(full) {
-+                if data.count <= 512 * 1024 {
-+                    if let s = String(data: data, encoding: .utf8) {
-+                        text = s
-+                    } else if let obj = try? PropertyListSerialization.propertyList(from: data, format: nil) {
-+                        text = String(describing: obj)
-+                    }
-+                } else {
-+                    text = "文件 \(ByteCountFormatter.string(fromByteCount: Int64(data.count), countStyle: .file))，过大不预览。"
-+                }
-+            }
-+            await MainActor.run { previewText = text }
-+        }
-+    }
-+
-+    private func delete(_ name: String) {
-+        let full = path + "/" + name
-+        Task.detached {
-+            try? Hotd0g.grant(path)
-+            try? FileManager.default.removeItem(atPath: full)
-+            await load()
-+        }
-+    }
-+}
 diff --git a/Sources/Swift/UpdateSheet.swift b/Sources/Swift/UpdateSheet.swift
 index 2ea102a..6b5274d 100644
 --- a/Sources/Swift/UpdateSheet.swift
