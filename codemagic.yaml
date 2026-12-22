@@ -1,0 +1,17 @@
+workflows:
+  ios-build:
+    name: iOS Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Apply patch
+        script: |
+          git apply glassforslabs-custom.patch || true
+      - name: Build IPA
+        script: |
+          mkdir -p artifacts
+          ZB_OUT=$CM_BUILD_DIR/artifacts/GlassForSlabs.ipa ./scripts/build.sh
+    artifacts:
+      - artifacts/*.ipa
