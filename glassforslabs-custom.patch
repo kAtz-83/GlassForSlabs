@@ -86738,10 +86738,10 @@ index 0000000..bdf3bdc
 +}
 diff --git a/Sources/Swift/SM_Shim.swift b/Sources/Swift/SM_Shim.swift
 new file mode 100644
-index 0000000..8aa0250
+index 0000000..314d588
 --- /dev/null
 +++ b/Sources/Swift/SM_Shim.swift
-@@ -0,0 +1,357 @@
+@@ -0,0 +1,376 @@
 +// SM_Shim.swift — 69-X 适配层
 +// Samae 移植模块统一走 Hotd0g.* 访问文件；这里把这套 API 接到 69-X 现有的
 +// iCloud 云盘载体（ZBBackend.grantAccess，hotd0g 优先），不让用户再选文件夹。
@@ -86956,6 +86956,25 @@ index 0000000..8aa0250
 +    static func signingSummary() -> String {
 +        let info = ZBBackend.shared().signatureIdentityStatus() as NSDictionary
 +        return info.description
++    }
++
++    // 文件锁定标志（UF_IMMUTABLE），通话录音提示音用
++    static func isLocked(_ path: String) -> Bool? {
++        var st = stat()
++        guard stat(path, &st) == 0 else { return nil }
++        return (st.st_flags & UInt32(UF_IMMUTABLE)) != 0
++    }
++
++    static func setLocked(_ path: String, _ locked: Bool) throws {
++        var st = stat()
++        guard stat(path, &st) == 0 else {
++            throw Hotd0gError.io("stat failed: \(path)")
++        }
++        var flags = st.st_flags
++        if locked { flags |= UInt32(UF_IMMUTABLE) } else { flags &= ~UInt32(UF_IMMUTABLE) }
++        guard chflags(path, flags) == 0 else {
++            throw Hotd0gError.io("chflags failed (\(errno)): \(path)")
++        }
 +    }
 +}
 +
