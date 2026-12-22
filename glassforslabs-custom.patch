@@ -91052,7 +91052,7 @@ index 5ac3182..fa70a56 100644
 +#import "CSStore.h"
 +#import "MGQuery.h"
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..3ef957d 100755
+index b6fd1cb..e3a033d 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -91078,7 +91078,7 @@ index b6fd1cb..3ef957d 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -48,42 +51,194 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,42 +51,196 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
@@ -91277,6 +91277,8 @@ index b6fd1cb..3ef957d 100755
 -if [ ! -f "$ENTITLEMENTS" ]; then echo "entitlements not found: $ENTITLEMENTS" >&2; exit 1; fi
 -codesign -f -s - --entitlements "$ENTITLEMENTS" "$APP"
 -codesign -dv "$APP" 2>&1 | head -5 || true
++# ad-hoc 签名（home24 删小组件时误删了主 App 签名步，补回）
++codesign --force --sign - --entitlements "$ROOT/Resources/ZhiBanGlass.entitlements" "$APP"
 +
 +echo "== 自检：无小组件扩展（home24 起已移除）=="
 +[ ! -d "$APP/PlugIns" ] || { echo "自检失败: PlugIns 不应存在" >&2; exit 1; }
