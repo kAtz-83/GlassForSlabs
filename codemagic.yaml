@@ -13,5 +13,9 @@ workflows:
         script: |
           mkdir -p artifacts
           ZB_OUT=$CM_BUILD_DIR/artifacts/GlassForSlabs.ipa ./scripts/build.sh
+          # Also ship a .zip copy: Codemagic serves .ipa as OTA install prompt,
+          # which cannot be saved to Files on iPhone; .zip downloads as a file.
+          (cd artifacts && zip -q GlassForSlabs-ipa.zip GlassForSlabs.ipa && ls -lh)
     artifacts:
       - artifacts/*.ipa
+      - artifacts/*.zip
