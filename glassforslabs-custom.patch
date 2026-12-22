@@ -70063,7 +70063,7 @@ index 0000000..8a1fa25
 +    }
 +}
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..8c867f2 100755
+index b6fd1cb..d50f35a 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -70092,27 +70092,90 @@ index b6fd1cb..8c867f2 100755
  
  echo "== 3/5 链接 =="
  APP="$BUILD/Payload/$APPNAME.app"
-@@ -48,28 +51,115 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,28 +51,178 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
 -  -framework FileProvider -framework CoreGraphics -framework Combine -lz -lobjc -Wl,-ObjC
 +  -framework FileProvider -framework CoreGraphics -framework Combine -framework WidgetKit -framework PhotosUI -lz -lsqlite3 -lobjc -Wl,-ObjC
  
-+# 69-X 图标居中规范化：源图字形实测已居中但偏小（宽占 69.5%），
-+# 中心裁切 920x920 再放大回 1024，字形变大且水平/垂直严格居中，
-+# 深浅两张同比例同位置。后续所有尺寸都从规范化图生成。
++# 69-X 图标居中校准：字号保持原样不放大。按字形包围盒实测偏移，
++# 深浅两张用同一偏移平移（同位置同比例），画布尺寸不变、空白用底色补齐，
++# 校准后复测中心偏差 >1px 直接中止。后续所有尺寸（appiconset/actool
++# Assets.car、松散 alternate 图标、AppLogo）都从校准图生成。
 +ICON_DARK="$ROOT/69x-icon.png"
 +ICON_LIGHT="$ROOT/69x-icon-light.png"
-+if [ -f "$ICON_DARK" ]; then
-+  sips -c 920 920 "$ICON_DARK" --out "$BUILD/69x-icon-norm.png" >/dev/null
-+  sips -z 1024 1024 "$BUILD/69x-icon-norm.png" --out "$BUILD/69x-icon-norm.png" >/dev/null
-+  ICON_DARK="$BUILD/69x-icon-norm.png"
-+fi
-+if [ -f "$ICON_LIGHT" ]; then
-+  sips -c 920 920 "$ICON_LIGHT" --out "$BUILD/69x-icon-light-norm.png" >/dev/null
-+  sips -z 1024 1024 "$BUILD/69x-icon-light-norm.png" --out "$BUILD/69x-icon-light-norm.png" >/dev/null
-+  ICON_LIGHT="$BUILD/69x-icon-light-norm.png"
++if [ -f "$ICON_DARK" ] || [ -f "$ICON_LIGHT" ]; then
++  python3 - "$BUILD" "$ROOT/69x-icon.png" "$ROOT/69x-icon-light.png" <<'PYEOF'
++import os, struct, subprocess, sys
++build, paths = sys.argv[1], sys.argv[2:]
++names = ["69x-icon-norm.png", "69x-icon-light-norm.png"]
++def read_bmp(path):
++    d = open(path, "rb").read()
++    off = struct.unpack_from("<I", d, 10)[0]
++    w, h = struct.unpack_from("<ii", d, 18)
++    bpp = struct.unpack_from("<H", d, 28)[0]
++    assert bpp in (24, 32), bpp
++    top_down, h = h < 0, abs(h)
++    stride = ((w * bpp + 31) // 32) * 4
++    rows = []
++    for y in range(h):
++        src = y if top_down else h - 1 - y
++        row = d[off + src * stride: off + src * stride + w * (bpp // 8)]
++        rows.append(bytearray(row))
++    return w, h, bpp // 8, rows
++def write_bmp(path, w, h, rows):
++    stride = ((w * 24 + 31) // 32) * 4
++    pad = b"\0" * (stride - w * 3)
++    body = b"".join(bytes(rows[h - 1 - y]) + pad for y in range(h))
++    hdr = b"BM" + struct.pack("<IHHI", 54 + len(body), 0, 0, 54)
++    hdr += struct.pack("<IiiHHIIiiII", 40, w, h, 1, 24, 0, len(body), 2835, 2835, 0, 0)
++    open(path, "wb").write(hdr + body)
++def load(png):
++    bmp = os.path.join(build, "icon-tmp.bmp")
++    subprocess.run(["sips", "-s", "format", "bmp", png, "--out", bmp],
++                   check=True, stdout=subprocess.DEVNULL)
++    w, h, ch, rows = read_bmp(bmp)
++    if ch == 4:  # BGRA -> BGR
++        rows = [bytearray(b"".join(bytes(r[i:i+3]) for i in range(0, len(r), 4))) for r in rows]
++    return w, h, rows
++def bbox(w, h, rows):
++    bg = bytes(rows[0][0:3]); xs, ys = [], []
++    for y in range(h):
++        r = rows[y]
++        for x in range(w):
++            px = r[x*3:x*3+3]
++            if max(abs(px[i] - bg[i]) for i in range(3)) > 30:
++                xs.append(x); ys.append(y)
++    return min(xs), max(xs), min(ys), max(ys)
++imgs = [(p, n) + load(p) for p, n in zip(paths, names) if os.path.isfile(p)]
++x0, x1, y0, y1 = bbox(imgs[0][2], imgs[0][3], imgs[0][4])
++dx = round(((imgs[0][2] - 1) - (x0 + x1)) / 2)
++dy = round(((imgs[0][3] - 1) - (y0 + y1)) / 2)
++print(f"icon center offset dx={dx} dy={dy}")
++for src, name, w, h, rows in imgs:
++    bg = bytes(rows[0][0:3])
++    out = [bytearray(bg * w) for _ in range(h)]
++    for y in range(h):
++        ny = y + dy
++        if not 0 <= ny < h: continue
++        for x in range(w):
++            nx = x + dx
++            if 0 <= nx < w:
++                out[ny][nx*3:nx*3+3] = rows[y][x*3:x*3+3]
++    bmp = os.path.join(build, "icon-tmp.bmp")
++    write_bmp(bmp, w, h, out)
++    dst = os.path.join(build, name)
++    subprocess.run(["sips", "-s", "format", "png", bmp, "--out", dst],
++                   check=True, stdout=subprocess.DEVNULL)
++    vw, vh, vrows = load(dst)
++    vx0, vx1, vy0, vy1 = bbox(vw, vh, vrows)
++    print(f"{name} {vw}x{vh} margins L={vx0} R={vw-1-vx1} T={vy0} B={vh-1-vy1}")
++    assert (vw, vh) == (w, h), "icon size changed"
++    assert abs(vx0 - (vw - 1 - vx1)) <= 1 and abs(vy0 - (vh - 1 - vy1)) <= 1, "icon not centered"
++PYEOF
++  [ -f "$BUILD/69x-icon-norm.png" ] && ICON_DARK="$BUILD/69x-icon-norm.png"
++  [ -f "$BUILD/69x-icon-light-norm.png" ] && ICON_LIGHT="$BUILD/69x-icon-light-norm.png"
 +fi
 +# 69-X 定稿图标：仓库根目录 69x-icon.png 存在时，生成各尺寸覆盖 appiconset
 +if [ -f "$ROOT/69x-icon.png" ]; then
@@ -70212,7 +70275,7 @@ index b6fd1cb..8c867f2 100755
  cp Resources/XHS-activation-profile.json "$APP/XHS-activation-profile.json"
  cp Resources/XHS-phone-profile.json "$APP/XHS-phone-profile.json"
  cp Resources/AnimationManifest.json "$APP/AnimationManifest.json"
-@@ -77,6 +167,32 @@ cp Resources/NativeIconManifest.json "$APP/NativeIconManifest.json"
+@@ -77,6 +230,32 @@ cp Resources/NativeIconManifest.json "$APP/NativeIconManifest.json"
  if [ -d Resources/TabbarAnimation ]; then cp -R Resources/TabbarAnimation "$APP/TabbarAnimation"; fi
  printf 'APPL????' > "$APP/PkgInfo"
  
@@ -70245,7 +70308,7 @@ index b6fd1cb..8c867f2 100755
  echo "== 5/5 签名 + 打包 =="
  # 默认 entitlements 为空（不含 App Groups），避免免费重签冲突导致白屏/黑屏；
  # 需要 worse_query 的高级签名可用 ZB_ENTITLEMENTS 指向自己的 entitlements。
-@@ -84,6 +200,29 @@ ENTITLEMENTS="${ZB_ENTITLEMENTS:-Resources/ZhiBanGlass.entitlements}"
+@@ -84,6 +263,29 @@ ENTITLEMENTS="${ZB_ENTITLEMENTS:-Resources/ZhiBanGlass.entitlements}"
  if [ ! -f "$ENTITLEMENTS" ]; then echo "entitlements not found: $ENTITLEMENTS" >&2; exit 1; fi
  codesign -f -s - --entitlements "$ENTITLEMENTS" "$APP"
  codesign -dv "$APP" 2>&1 | head -5 || true
