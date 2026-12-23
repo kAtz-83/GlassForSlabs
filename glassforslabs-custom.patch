@@ -38484,7 +38484,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..b2b60a9 100644
+index 0626c48..967af6c 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38540,7 @@ index 0626c48..b2b60a9 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>41</string>
++	<string>42</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73699,7 +73699,7 @@ index e3c004b..c7b4c39 100644
      return ZBRes(YES, @"已恢复 X 原始设置，请重新启动 X", log, @{@"restored": @(restored), @"failed": @(failed)});
  }
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..27590c9 100644
+index 356e159..1b2602a 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73710,7 +73710,7 @@ index 356e159..27590c9 100644
  
  // MARK: - 分享面板
  
-@@ -18,15 +20,36 @@ struct ShareSheet: UIViewControllerRepresentable {
+@@ -18,6 +20,26 @@ struct ShareSheet: UIViewControllerRepresentable {
      func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
  }
  
@@ -73737,14 +73737,13 @@ index 356e159..27590c9 100644
  // MARK: - 应用图标
  
  /// 应用图标卡片（与来源与致谢页原先同款：圆角描边，资源缺失时回退 SF Symbol）。
- struct AppLogoMark: View {
-     var size: CGFloat = 60
-+    @Environment(\.colorScheme) private var colorScheme
+@@ -26,7 +48,8 @@ struct AppLogoMark: View {
  
      var body: some View {
          Group {
 -            if let path = Bundle.main.path(forResource: "AppLogo", ofType: "png"),
-+            if let path = Bundle.main.path(forResource: colorScheme == .dark ? "AppLogoDark" : "AppLogoLight", ofType: "png") ?? Bundle.main.path(forResource: "AppLogo", ofType: "png"),
++            // 图标只留黑色版，深浅都黑（home33）
++            if let path = Bundle.main.path(forResource: "AppLogoDark", ofType: "png") ?? Bundle.main.path(forResource: "AppLogo", ofType: "png"),
                 let logo = UIImage(contentsOfFile: path) {
                  Image(uiImage: logo).resizable().scaledToFit()
              } else {
@@ -73759,7 +73758,7 @@ index 356e159..27590c9 100644
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,210 +113,316 @@ struct CoolapkIconView: View {
+@@ -89,210 +113,318 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
@@ -73925,7 +73924,7 @@ index 356e159..27590c9 100644
                  } label: {
 -                    Label("常见问题与自查", systemImage: "checklist")
 +                    HStack(spacing: 12) {
-+                        JellyBadge(symbol: "checklist", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                        JellyBadge(symbol: "checklist", tint: .orange, size: 32)
 +                        Text("常见问题与自查").foregroundStyle(Color(.label))
 +                    }
                  }
@@ -73934,7 +73933,7 @@ index 356e159..27590c9 100644
                  } label: {
 -                    LabeledContent("兼容性", value: "iPhone · iOS 26.0+")
 +                    HStack(spacing: 12) {
-+                        JellyBadge(symbol: "iphone", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                        JellyBadge(symbol: "iphone", tint: .indigo, size: 32)
 +                        Text("兼容性").foregroundStyle(Color(.label))
 +                        Spacer()
 +                        Text("iPhone · iOS 26.0+").foregroundStyle(.secondary)
@@ -73945,10 +73944,12 @@ index 356e159..27590c9 100644
                  } label: {
 -                    Label("安装指南", systemImage: "questionmark.circle")
 +                    HStack(spacing: 12) {
-+                        JellyBadge(symbol: "questionmark.circle", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                        JellyBadge(symbol: "questionmark.circle", tint: .purple, size: 32)
 +                        Text("安装指南").foregroundStyle(Color(.label))
 +                    }
                  }
++            } header: {
++                Text("安装与问题")
              } footer: {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
@@ -74098,7 +74099,7 @@ index 356e159..27590c9 100644
                  } label: {
 -                    Label("来源与致谢", systemImage: "info.circle")
 +                    HStack(spacing: 12) {
-+                        JellyBadge(symbol: "stethoscope", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                        JellyBadge(symbol: "stethoscope", tint: .red, size: 32)
 +                        Text("诊断").foregroundStyle(Color(.label))
 +                    }
                  }
@@ -74111,15 +74112,15 @@ index 356e159..27590c9 100644
 +            Section {
 +                Link(destination: URL(string: "https://t.me/TK1024")!) {
 +                    HStack(spacing: 12) {
-+                        // 果冻图标跟主题 accent；文字固定主文字色（home32）
-+                        JellyBadge(symbol: "paperplane.fill", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                        // 果冻图标各有各的颜色（home33）；文字固定主文字色
++                        JellyBadge(symbol: "paperplane.fill", tint: .cyan, size: 32)
 +                        Text("Telegram").foregroundStyle(Color(.label))
 +                        Spacer()
 +                        Text("TK1024").foregroundStyle(Color(.label))
 +                    }
 +                }
 +                HStack(spacing: 12) {
-+                    JellyBadge(symbol: "sparkles", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                    JellyBadge(symbol: "sparkles", tint: .pink, size: 32)
 +                    Text("版本").foregroundStyle(Color(.label))
 +                    Spacer()
 +                    Text("\(appVersion) (\(appBuild))").foregroundStyle(.secondary)
@@ -74166,9 +74167,9 @@ index 356e159..27590c9 100644
 +                }
 +                bgPick = nil
 +            }
-         }
-     }
- 
++        }
++    }
++
 +    private func testAccess() {
 +        DispatchQueue.global(qos: .userInitiated).async {
 +            let info = ZBBackend.shared().probeSandboxStatus() as NSDictionary
@@ -74186,9 +74187,9 @@ index 356e159..27590c9 100644
 +                statusOK = ok
 +                accessTestResult = text
 +            }
-+        }
-+    }
-+
+         }
+     }
+ 
 +    private var cardColorBinding: Binding<Color> {
 +        Binding(
 +            get: { Color(samaeHex: cardHex) ?? Color(.secondarySystemGroupedBackground) },
@@ -74199,7 +74200,7 @@ index 356e159..27590c9 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -313,28 +443,70 @@ struct AboutView: View {
+@@ -313,28 +445,70 @@ struct AboutView: View {
      }
  }
  
@@ -74280,7 +74281,7 @@ index 356e159..27590c9 100644
                      ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                          VStack(alignment: .leading, spacing: 4) {
                              Text(entry.path)
-@@ -347,21 +519,43 @@ struct SandboxTokenView: View {
+@@ -347,21 +521,43 @@ struct SandboxTokenView: View {
                          .padding(.vertical, 2)
                      }
                  }
@@ -74331,7 +74332,7 @@ index 356e159..27590c9 100644
      }
  
      private func reload() {
-@@ -377,64 +571,67 @@ struct SandboxTokenView: View {
+@@ -377,64 +573,67 @@ struct SandboxTokenView: View {
      }
  }
  
@@ -74442,7 +74443,7 @@ index 356e159..27590c9 100644
      }
  }
  
-@@ -510,7 +707,7 @@ struct InstallGuideView: View {
+@@ -510,7 +709,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -74451,7 +74452,7 @@ index 356e159..27590c9 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +738,35 @@ struct InstallGuideView: View {
+@@ -541,3 +740,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -74712,7 +74713,7 @@ index 9807d12..aef93da 100644
  
              Section {
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
-index 0ce0a53..b8efa62 100644
+index 0ce0a53..f81f577 100644
 --- a/Sources/Swift/Diagnostics.swift
 +++ b/Sources/Swift/Diagnostics.swift
 @@ -149,7 +149,7 @@ enum DiagnosticsCenter {
@@ -74733,22 +74734,14 @@ index 0ce0a53..b8efa62 100644
          out += "生成时间: \(formatted(Date()))\n"
          out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
          out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
-@@ -308,6 +308,7 @@ enum DiagnosticsCenter {
- /// 「关于」「沙盒设置」「常见问题」共用的诊断导出按钮。
- struct ExportLogRow: View {
-     @EnvironmentObject private var state: AppState
-+    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
-     @State private var exporting = false
-     @State private var shareItem: ShareItem?
-     @State private var exportError: String?
-@@ -316,7 +317,11 @@ struct ExportLogRow: View {
+@@ -316,7 +316,11 @@ struct ExportLogRow: View {
          Button {
              exportLogs()
          } label: {
 -            Label(exporting ? "正在整理日志…" : "导出失败日志", systemImage: "square.and.arrow.up")
 +            HStack(spacing: 12) {
-+                // 果冻图标跟主题 accent；文字固定主文字色（home32）
-+                JellyBadge(symbol: "square.and.arrow.up", tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                // 果冻图标各有各的颜色（home33）；文字固定主文字色
++                JellyBadge(symbol: "square.and.arrow.up", tint: .green, size: 32)
 +                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(Color(.label))
 +            }
          }
@@ -75020,7 +75013,7 @@ index 30fcc29..99d83ef 100644
              Button("取消", role: .cancel) {}
              Button("已断网并退出，继续开启") { performSwitch(true) }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..2849bd1 100644
+index 7bd226e..d3151dd 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -75541,7 +75534,7 @@ index 7bd226e..2849bd1 100644
 +        .environmentObject(toneModel)
 +        .onAppear {
 +            Self.applyTransparentTabBar()
-+            SamaeLog.shared.append("[app] 69-X 1.0 (41) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (42) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -92714,10 +92707,10 @@ index 53c6256..ebde434 100644
          .task {
 diff --git a/Sources/Swift/ToolsHome.swift b/Sources/Swift/ToolsHome.swift
 new file mode 100644
-index 0000000..675eb66
+index 0000000..775a690
 --- /dev/null
 +++ b/Sources/Swift/ToolsHome.swift
-@@ -0,0 +1,386 @@
+@@ -0,0 +1,385 @@
 +import SwiftUI
 +import UIKit
 +
@@ -92837,13 +92830,12 @@ index 0000000..675eb66
 +        }
 +        .overlay(alignment: .topTrailing) {
 +            // 右上换回原来小图标果冻玻璃（home32）
-+            JellyBadge(symbol: entry.symbol, tint: entry.color, size: 42)
++            JellyBadge(symbol: entry.symbol, tint: entry.color, size: 36)
 +                .padding(12)
 +        }
-+        .frame(height: 104)
++        .frame(height: 94)
 +        .clipShape(shape)
 +        .overlay { shape.strokeBorder(.white.opacity(0.45), lineWidth: 0.7) }
-+        .shadow(color: (entry.cardGradient?.last ?? entry.color).opacity(0.35), radius: 10, y: 4)
 +        .contentShape(shape)
 +    }
 +
@@ -93169,39 +93161,34 @@ index 170f338..c04843d 100644
                  .fixedSize(horizontal: false, vertical: true)
          }
 diff --git a/Sources/Swift/ZhiBanGlassApp.swift b/Sources/Swift/ZhiBanGlassApp.swift
-index 4e0087d..e55be1f 100644
+index 4e0087d..be6ffb4 100644
 --- a/Sources/Swift/ZhiBanGlassApp.swift
 +++ b/Sources/Swift/ZhiBanGlassApp.swift
-@@ -9,6 +9,31 @@ struct ZhiBanGlassApp: App {
+@@ -9,6 +9,26 @@ struct ZhiBanGlassApp: App {
          WindowGroup {
              RootView()
                  .environmentObject(state)
-+                .modifier(AppIconSyncModifier())
++                .modifier(AppIconResetModifier())
          }
      }
  }
 +
-+// 桌面图标深浅自切换：系统 luminosity dark 变体真机不生效，
-+// 改为 App 按当前 colorScheme 用 setAlternateIconName 切对应图标。
-+// 已是目标图标则不切，只在深浅变化时切一次，避免频繁弹窗。
-+struct AppIconSyncModifier: ViewModifier {
-+    @Environment(\.colorScheme) private var colorScheme
++// 图标只留黑色版（home33）：不再按深浅切换 alternate 图标。
++// 旧版本切过 alternate 的用户，退到后台时切回主图标（黑色），只切一次不弹窗。
++struct AppIconResetModifier: ViewModifier {
 +    @Environment(\.scenePhase) private var scenePhase
 +
 +    func body(content: Content) -> some View {
 +        content
-+            // 只在退到后台时切图标：前台切会弹系统弹窗，后台切不弹
-+            .onChange(of: colorScheme) { _, scheme in sync(scheme) }
 +            .onChange(of: scenePhase) { _, phase in
-+                if phase == .background { sync(colorScheme) }
++                if phase == .background { reset() }
 +            }
 +    }
 +
-+    private func sync(_ scheme: ColorScheme) {
-+        let target = scheme == .dark ? "AppIconDark" : "AppIconLight"
++    private func reset() {
 +        let app = UIApplication.shared
-+        guard app.supportsAlternateIcons, app.alternateIconName != target else { return }
-+        app.setAlternateIconName(target) { _ in }
++        guard app.supportsAlternateIcons, app.alternateIconName != nil else { return }
++        app.setAlternateIconName(nil) { _ in }
 +    }
 +}
 diff --git a/Sources/ZhiBanGlass-Bridging-Header.h b/Sources/ZhiBanGlass-Bridging-Header.h
@@ -93217,7 +93204,7 @@ index 5ac3182..fa70a56 100644
 +#import "CSStore.h"
 +#import "MGQuery.h"
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..9668f82 100755
+index b6fd1cb..a696233 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -93243,7 +93230,7 @@ index b6fd1cb..9668f82 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -48,42 +51,197 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,42 +51,194 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
@@ -93339,14 +93326,12 @@ index b6fd1cb..9668f82 100755
 +  done
 +  cp "$ICON_DARK" "$ROOT/Resources/AppLogo.png"
 +fi
-+# 深浅图标：iOS 默认（浅色/默认模式）用无 appearance 的主图标，深色模式用 luminosity dark 变体。
-+# 所以主图标 icon-N.png 必须是浅色版，icon-N-dark.png 是深色版（反过来默认模式会显示深色）。
-+if [ -f "$ROOT/69x-icon-light.png" ]; then
++# 图标只留黑色版（home33）：主图标与 luminosity dark 变体都用黑色版，深浅都黑。
++if [ -f "$ROOT/69x-icon.png" ]; then
 +  for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do
-+    sips -z $n $n "$ICON_LIGHT" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
++    sips -z $n $n "$ICON_DARK" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n.png" >/dev/null
 +    sips -z $n $n "$ICON_DARK" --out "$ROOT/Resources/Assets.xcassets/AppIcon.appiconset/icon-$n-dark.png" >/dev/null
 +  done
-+  cp "$ICON_LIGHT" "$ROOT/Resources/AppLogoLight.png"
 +  cp "$ICON_DARK" "$ROOT/Resources/AppLogoDark.png"
 +fi
  echo "== 4/5 组装应用包 =="
@@ -93354,7 +93339,6 @@ index b6fd1cb..9668f82 100755
  cp Resources/OpenSourceNotice.txt "$APP/OpenSourceNotice.txt"
  cp LICENSE "$APP/LICENSE"
  cp Resources/AppLogo.png "$APP/AppLogo.png"
-+[ -f Resources/AppLogoLight.png ] && cp Resources/AppLogoLight.png "$APP/AppLogoLight.png"
 +[ -f Resources/AppLogoDark.png ] && cp Resources/AppLogoDark.png "$APP/AppLogoDark.png"
  cp Resources/GitHubMark.png "$APP/GitHubMark.png"
 +cp Resources/69xRect.png "$APP/69xRect.png"
@@ -93382,9 +93366,9 @@ index b6fd1cb..9668f82 100755
 +    sips -z $n $n "$ICON_DARK" --out "$ROOT/Resources/Assets.xcassets/AppIconDark.appiconset/icon-$n.png" >/dev/null
 +  done
 +fi
-+if [ -f "$ROOT/69x-icon-light.png" ]; then
++if [ -f "$ROOT/69x-icon.png" ]; then
 +  for n in 120 180 1024; do
-+    sips -z $n $n "$ICON_LIGHT" --out "$ROOT/Resources/Assets.xcassets/AppIconLight.appiconset/icon-$n.png" >/dev/null
++    sips -z $n $n "$ICON_DARK" --out "$ROOT/Resources/Assets.xcassets/AppIconLight.appiconset/icon-$n.png" >/dev/null
 +  done
 +fi
 +xcrun actool "$ROOT/Resources/Assets.xcassets" --compile "$APP" --platform iphoneos \
@@ -93396,12 +93380,12 @@ index b6fd1cb..9668f82 100755
  /usr/libexec/PlistBuddy -c "Merge '$BUILD/IconInfo.plist'" "$APP/Info.plist"
 -cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180.png "$APP/AppIcon60x60@3x.png"
 -cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png "$APP/AppIcon1024.png"
-+# 松散 AppIcon png 用深色版：全能签等重签工具可能拿它覆盖桌面图标，浅色版会让深色样式也显示浅色
++# 松散 AppIcon png 用黑色版（home33 只留黑色）
 +cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120-dark.png "$APP/AppIcon60x60@2x.png"
 +cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180-dark.png "$APP/AppIcon60x60@3x.png"
 +cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png "$APP/AppIcon1024.png"
-+# 桌面图标深浅自切换（setAlternateIconName）：松散 alternate 图标文件
-+# 深色版源 69x-icon.png、浅色版源 69x-icon-light.png；缺源图时回退 appiconset 生成图
++# alternate 图标文件保留一版（home33）：供旧版本切过 alternate 的用户切回主图标；
++# 深浅 alternate 都用黑色版，切回前桌面也黑。缺源图时回退 appiconset 生成图
 +if [ -f "$ROOT/69x-icon.png" ]; then
 +  sips -z 120 120 "$ICON_DARK" --out "$APP/AppIconDark60x60@2x.png" >/dev/null
 +  sips -z 180 180 "$ICON_DARK" --out "$APP/AppIconDark60x60@3x.png" >/dev/null
@@ -93409,9 +93393,9 @@ index b6fd1cb..9668f82 100755
 +  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120-dark.png "$APP/AppIconDark60x60@2x.png"
 +  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180-dark.png "$APP/AppIconDark60x60@3x.png"
 +fi
-+if [ -f "$ROOT/69x-icon-light.png" ]; then
-+  sips -z 120 120 "$ICON_LIGHT" --out "$APP/AppIconLight60x60@2x.png" >/dev/null
-+  sips -z 180 180 "$ICON_LIGHT" --out "$APP/AppIconLight60x60@3x.png" >/dev/null
++if [ -f "$ROOT/69x-icon.png" ]; then
++  sips -z 120 120 "$ICON_DARK" --out "$APP/AppIconLight60x60@2x.png" >/dev/null
++  sips -z 180 180 "$ICON_DARK" --out "$APP/AppIconLight60x60@3x.png" >/dev/null
 +else
 +  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-120.png "$APP/AppIconLight60x60@2x.png"
 +  cp Resources/Assets.xcassets/AppIcon.appiconset/icon-180.png "$APP/AppIconLight60x60@3x.png"
