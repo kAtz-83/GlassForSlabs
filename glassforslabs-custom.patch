@@ -38484,7 +38484,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..a46aebc 100644
+index 0626c48..8157e14 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38540,7 @@ index 0626c48..a46aebc 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>38</string>
++	<string>39</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73500,8 +73500,206 @@ index 2e14c6c..fb81c6e 100644
      NSUInteger okCount = 0, failCount = 0, skipCount = 0;
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
+diff --git a/Sources/ObjC/ZBXStore.m b/Sources/ObjC/ZBXStore.m
+index e3c004b..c7b4c39 100644
+--- a/Sources/ObjC/ZBXStore.m
++++ b/Sources/ObjC/ZBXStore.m
+@@ -8,7 +8,11 @@
+ //  其它字段，所以这里保留原归档结构，只在 $objects 末尾追加 overrideConfig 节点：
+ //    root.overrideConfig.values.ios_liquid_glass_redesign_enabled = true
+ //    root.overrideConfig.values.dummy_test1 = 156 字符校验值
+-//  关闭时把主开关写为 false 并去掉 dummy_test1。
++//  home30 对齐玻璃助手多应用分支 2.1.0 的 X 七项：开启时除主开关+校验值外，
++//  再写六个布尔开关（高光入口两项 + quick composer / post zoom /
++//  coverage scroll steps / jetfuel），并在偏好里开放官方高光设置
++//  （LiquidGlassTabBarHighlightsEnabled 缺失时写 false，只开入口不高光，
++//  已有用户选择保留）。关闭时主开关 false 并去掉校验值与六个新开关。
+ //
+ //  12.52 读取链（XAppLibraries TFSFeatureSwitches）：
+ //    persistable.overrideConfig > deviceOverrideConfig > 缓存/config > 内嵌默认值
+@@ -31,6 +35,16 @@ static NSString *const kXBundle = @"com.atebits.Tweetie2";
+ static NSString *const kXKeyMain = @"ios_liquid_glass_redesign_enabled";
+ static NSString *const kXKeyDummy = @"dummy_test1";
+ static NSString *const kXGateKey = @"T1LiquidGlassRedesignPersistedGate";
++static NSString *const kXHighlightsKey = @"LiquidGlassTabBarHighlightsEnabled";
++/// home30 新增六个布尔开关（玻璃助手 2.1.0 X 七项里的子开关）。
++static NSArray<NSString *> *XExtraKeys(void) {
++    return @[@"ios_liquid_glass_tab_bar_no_highlights_enabled",
++             @"ios_liquid_glass_tab_bar_highlights_setting_enabled",
++             @"ios_liquid_glass_redesign_quick_composer_enabled",
++             @"ios_liquid_glass_post_zoom_enabled",
++             @"ios_liquid_glass_coverage_scroll_steps_enabled",
++             @"ios_jetfuel_liquid_glass_enabled"];
++}
+ static NSString *const kXPrefRel = @"Library/Preferences/com.atebits.Tweetie2.plist";
+ static NSString *const kXConfigDirRel = @"Documents/com.twitter.TFSFeatureSwitches.config";
+ static NSString *const kXFilePrefix = @"app.featureswitches.4.";
+@@ -83,8 +97,11 @@ static NSInteger XClassIndex(NSArray *objs, NSString *className) {
+     return NSNotFound;
+ }
+ 
+-/// 读取 overrideConfig.values 里两个键的状态。
++BOOL gXExtrasOn = NO;
++/// 读取 overrideConfig.values 里主开关/校验值/六个子开关的状态。
+ static void XReadStateFromPlist(NSDictionary *plist, BOOL *outMain, BOOL *outDummy, NSString **outAccount) {
++    // home30: 六个子开关是否全部为 true（经全局回传，旧调用点不用改签名）
++    extern BOOL gXExtrasOn; gXExtrasOn = NO;
+     NSMutableArray *objs = plist[@"$objects"];
+     uint32_t rootIdx = XUIDValue(plist[@"$top"][@"root"]);
+     NSDictionary *rootObj = objs[rootIdx];
+@@ -95,6 +112,7 @@ static void XReadStateFromPlist(NSDictionary *plist, BOOL *outMain, BOOL *outDum
+     }
+     if (outAccount) *outAccount = acct;
+     BOOL mainOn = NO, dummyOn = NO;
++    NSMutableSet<NSString *> *extrasOn = [NSMutableSet set];
+     if (XIsUID(rootObj[@"overrideConfig"])) {
+         uint32_t ci = XUIDValue(rootObj[@"overrideConfig"]);
+         if (ci < objs.count && [objs[ci] isKindOfClass:NSDictionary.class]) {
+@@ -119,6 +137,8 @@ static void XReadStateFromPlist(NSDictionary *plist, BOOL *outMain, BOOL *outDum
+                             if ([(NSString *)key isEqualToString:kXKeyMain]) {
+                                 if ([inner isKindOfClass:NSNumber.class]) mainOn = [inner boolValue];
+                                 else if ([inner isKindOfClass:NSString.class]) mainOn = [inner boolValue];
++                            } else if ([XExtraKeys() containsObject:(NSString *)key]) {
++                                if ([inner isKindOfClass:NSNumber.class] && [inner boolValue]) [extrasOn addObject:(NSString *)key];
+                             } else if ([(NSString *)key isEqualToString:kXKeyDummy]) {
+                                 if ([inner isKindOfClass:NSString.class]) dummyOn = [inner isEqualToString:kXSecondValue];
+                                 else if ([inner isKindOfClass:NSData.class]) {
+@@ -134,6 +154,7 @@ static void XReadStateFromPlist(NSDictionary *plist, BOOL *outMain, BOOL *outDum
+     }
+     if (outMain) *outMain = mainOn;
+     if (outDummy) *outDummy = dummyOn;
++    gXExtrasOn = (extrasOn.count == XExtraKeys().count);
+ }
+ 
+ /// 保留原归档结构，追加新的 overrideConfig 节点。
+@@ -179,7 +200,8 @@ static NSData *XPatchArchive(NSData *original, BOOL enabled, NSString **accountO
+                             uint32_t ki = XUIDValue(keys[i]);
+                             if (ki >= objs.count || ![objs[ki] isKindOfClass:NSString.class]) continue;
+                             NSString *key = objs[ki];
+-                            if ([key isEqualToString:kXKeyMain] || [key isEqualToString:kXKeyDummy]) continue;
++                            if ([key isEqualToString:kXKeyMain] || [key isEqualToString:kXKeyDummy] ||
++                                [XExtraKeys() containsObject:key]) continue;
+                             [keepKeys addObject:key];
+                             [keepValObjs addObject:@(XUIDValue(vals[i]))];
+                         }
+@@ -209,6 +231,15 @@ static NSData *XPatchArchive(NSData *original, BOOL enabled, NSString **accountO
+         [objs addObject:[@{@"value": XUID((uint32_t)dummyInnerIdx), @"$class": XUID((uint32_t)valueClassIdx)} mutableCopy]];
+         [keepKeys addObject:kXKeyDummy];
+         [keepValObjs addObject:@(dummyWrapperIdx)];
++        for (NSString *extraKey in XExtraKeys()) {
++            [objs addObject:[extraKey mutableCopy]];
++            NSUInteger innerIdx = objs.count;
++            [objs addObject:@YES];
++            NSUInteger wrapperIdx = objs.count;
++            [objs addObject:[@{@"value": XUID((uint32_t)innerIdx), @"$class": XUID((uint32_t)valueClassIdx)} mutableCopy]];
++            [keepKeys addObject:extraKey];
++            [keepValObjs addObject:@(wrapperIdx)];
++        }
+     }
+ 
+     // key 字符串对象索引（现有 key 复用原对象）
+@@ -302,6 +333,41 @@ static BOOL XWriteGate(NSString *container, BOOL enabled, BOOL restoreRemove, id
+     return ZBWritePreserve(path, out, nil);
+ }
+ 
++/// home30 官方高光偏好：开启时缺失才写 false（只开放入口，保留用户已有选择）；
++/// 首次触碰前把原值基线存 Backups/X/highlights-pref.plist，关闭/还原时写回。
++static NSString *XHighlightsBaselinePath(void) {
++    return [ZBBackupDir(@"X") stringByAppendingPathComponent:@"highlights-pref.plist"];
++}
++static void XApplyHighlightsPref(NSString *container, BOOL enabled, NSMutableString *log) {
++    NSString *path = XGatePath(container);
++    [ZBBackend.shared grantAccess:path];
++    NSData *d = ZBReadData(path, nil);
++    NSPropertyListFormat fmt = NSPropertyListBinaryFormat_v1_0;
++    NSDictionary *prefs = d.length ? [NSPropertyListSerialization propertyListWithData:d options:NSPropertyListMutableContainersAndLeaves format:&fmt error:nil] : nil;
++    if (![prefs isKindOfClass:NSDictionary.class]) return;
++    NSString *basePath = XHighlightsBaselinePath();
++    NSDictionary *base = nil;
++    NSData *bd = ZBReadData(basePath, nil);
++    if (bd.length) base = [NSPropertyListSerialization propertyListWithData:bd options:0 format:NULL error:nil];
++    if (![base isKindOfClass:NSDictionary.class]) {
++        base = @{@"existed": @(prefs[kXHighlightsKey] != nil),
++                 @"value": prefs[kXHighlightsKey] ?: @NO};
++        ZBWriteData(basePath, [NSPropertyListSerialization dataWithPropertyList:base format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil], nil);
++    }
++    NSMutableDictionary *np = [prefs mutableCopy];
++    if (enabled) {
++        if (np[kXHighlightsKey] == nil) np[kXHighlightsKey] = @NO;
++        else return; // 已有用户选择，不动
++    } else {
++        if ([base[@"existed"] boolValue]) np[kXHighlightsKey] = base[@"value"] ?: @NO;
++        else [np removeObjectForKey:kXHighlightsKey];
++        if ([np isEqual:prefs]) return;
++    }
++    NSData *out = [NSPropertyListSerialization dataWithPropertyList:np format:fmt options:0 error:nil];
++    if (out.length && ZBWritePreserve(path, out, nil))
++        [log appendFormat:@"官方高光设置入口已%@（高光本身可在 X 设置里开关）\n", enabled ? @"开放" : @"恢复原样"];
++}
++
+ @implementation ZBXStore
+ 
+ + (ZBResult *)inspectWithLog:(NSMutableString *)log {
+@@ -320,9 +386,10 @@ static BOOL XWriteGate(NSString *container, BOOL enabled, BOOL restoreRemove, id
+         BOOL mainOn = NO, dummyOn = NO; NSString *acct = nil;
+         XReadStateFromPlist(plist, &mainOn, &dummyOn, &acct);
+         if (!acct.length) acct = XAccountFromPath(path);
+-        BOOL on = mainOn && dummyOn;
++        BOOL extrasOn = gXExtrasOn;
++        BOOL on = mainOn && dummyOn && extrasOn;
+         if (on) anyOn = YES;
+-        [log appendFormat:@"账号 %@：主开关=%@，校验值=%@，生效=%@\n", acct, mainOn ? @"开" : @"关", dummyOn ? @"匹配" : @"不匹配", on ? @"是" : @"否"];
++        [log appendFormat:@"账号 %@：主开关=%@，校验值=%@，子开关六项=%@，生效=%@\n", acct, mainOn ? @"开" : @"关", dummyOn ? @"匹配" : @"不匹配", extrasOn ? @"全开" : @"未全开", on ? @"是" : @"否"];
+         [accounts addObject:@{@"account": acct, @"path": path, @"enabled": @(on), @"main": @(mainOn), @"dummy": @(dummyOn)}];
+     }
+     BOOL gatePresent = NO; id gateVal = nil;
+@@ -349,10 +416,11 @@ static BOOL XWriteGate(NSString *container, BOOL enabled, BOOL restoreRemove, id
+         if (!origPlist) { [log appendFormat:@"%@：%@\n", path.lastPathComponent, err]; failed++; continue; }
+         BOOL m0 = NO, d0 = NO;
+         XReadStateFromPlist(origPlist, &m0, &d0, &acct);
++        BOOL e0 = gXExtrasOn;
+         if (!acct.length) acct = XAccountFromPath(path);
+         if (!acct.length) { [log appendString:@"账号标识无效\n"]; failed++; continue; }
+         BOOL target = enabled ? YES : NO;
+-        if ((enabled && m0 && d0) || (!enabled && !m0)) {
++        if ((enabled && m0 && d0 && e0) || (!enabled && !m0 && !e0)) {
+             [log appendFormat:@"账号 %@：已是目标状态\n", acct];
+         } else {
+             NSString *patchAccount = nil;
+@@ -378,13 +446,13 @@ static BOOL XWriteGate(NSString *container, BOOL enabled, BOOL restoreRemove, id
+             NSMutableDictionary *chk = XLoadArchive(ZBReadData(path, nil), nil);
+             BOOL m1 = NO, d1 = NO;
+             if (chk) XReadStateFromPlist(chk, &m1, &d1, nil);
+-            BOOL ok = enabled ? (m1 && d1) : !m1;
++            BOOL ok = enabled ? (m1 && d1 && gXExtrasOn) : (!m1 && !gXExtrasOn);
+             if (!ok) {
+                 [log appendFormat:@"账号 %@：回读校验失败，恢复原归档\n", acct];
+                 ZBWritePreserve(path, orig, nil);
+                 failed++; continue;
+             }
+-            [log appendFormat:@"账号 %@：已写入 overrideConfig（主开关=%@，校验值=%@）\n", acct, enabled ? @"开" : @"关", enabled ? @"写入" : @"移除"];
++            [log appendFormat:@"账号 %@：已写入 overrideConfig（主开关=%@，校验值=%@，子开关六项=%@）\n", acct, enabled ? @"开" : @"关", enabled ? @"写入" : @"移除", enabled ? @"全开" : @"移除"];
+             changed++;
+         }
+     }
+@@ -397,6 +465,7 @@ static BOOL XWriteGate(NSString *container, BOOL enabled, BOOL restoreRemove, id
+             else [log appendString:@"旧版偏好门控写入失败（不影响归档）\n"];
+         }
+     }
++    if (!failed) XApplyHighlightsPref(container, enabled, log);
+     if (!changed && failed == 0) return ZBRes(YES, enabled ? @"X 液态玻璃已是开启状态，请重新启动 X" : @"X 液态玻璃已是关闭状态", log, @{});
+     if (!changed) return ZBRes(NO, @"X 配置写入失败，详情见日志", log, nil);
+     return ZBRes(YES, enabled ? @"已开启 X 液态玻璃，请重新启动 X" : @"已关闭 X 液态玻璃，请重新启动 X", log,
+@@ -436,6 +505,7 @@ static BOOL XWriteGate(NSString *container, BOOL enabled, BOOL restoreRemove, id
+             else XWriteGate(container, NO, YES, nil);
+         }
+     }
++    if (restored) XApplyHighlightsPref(container, NO, log);
+     if (!restored) return ZBRes(NO, @"还没有可恢复的 X 原始设置", log, nil);
+     return ZBRes(YES, @"已恢复 X 原始设置，请重新启动 X", log, @{@"restored": @(restored), @"failed": @(failed)});
+ }
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..bdfee28 100644
+index 356e159..2caa9c1 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73723,7 +73921,7 @@ index 356e159..bdfee28 100644
  
              Section {
                  NavigationLink {
-@@ -176,123 +240,171 @@ struct AboutView: View {
+@@ -176,123 +240,188 @@ struct AboutView: View {
              } footer: {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
@@ -73872,7 +74070,13 @@ index 356e159..bdfee28 100644
 +                    DiagnosticsPage()
                  } label: {
 -                    Label("来源与致谢", systemImage: "info.circle")
-+                    Label("诊断", systemImage: "stethoscope")
++                    HStack(spacing: 12) {
++                        Image(systemName: "stethoscope")
++                            .font(.system(size: 22))
++                            .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                            .frame(width: 32, height: 32)
++                        Text("诊断").foregroundStyle(Color(.label))
++                    }
                  }
 +                ExportLogRow()
              } header: {
@@ -73882,16 +74086,27 @@ index 356e159..bdfee28 100644
 +
 +            Section {
 +                Link(destination: URL(string: "https://t.me/TK1024")!) {
-+                    HStack {
++                    HStack(spacing: 12) {
 +                        // 飞机图标跟主题 accent；文字固定主文字色，不被主题 tint 染色（home29）
++                        // 图标占位 32 与诊断/导出/版本四行统一，文字上下左右对齐（home30）
 +                        Image(systemName: "paperplane.fill")
++                            .font(.system(size: 22))
 +                            .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                            .frame(width: 32, height: 32)
 +                        Text("Telegram").foregroundStyle(Color(.label))
 +                        Spacer()
 +                        Text("TK1024").foregroundStyle(Color(.label))
 +                    }
 +                }
-+                LabeledContent("版本", value: "\(appVersion) (\(appBuild))")
++                HStack(spacing: 12) {
++                    Image(systemName: "sparkles")
++                        .font(.system(size: 22))
++                        .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                        .frame(width: 32, height: 32)
++                    Text("版本").foregroundStyle(Color(.label))
++                    Spacer()
++                    Text("\(appVersion) (\(appBuild))").foregroundStyle(.secondary)
++                }
 +            } header: {
 +                Text("关于")
              } footer: {
@@ -73934,9 +74149,9 @@ index 356e159..bdfee28 100644
 +                }
 +                bgPick = nil
 +            }
-+        }
-+    }
-+
+         }
+     }
+ 
 +    private func testAccess() {
 +        DispatchQueue.global(qos: .userInitiated).async {
 +            let info = ZBBackend.shared().probeSandboxStatus() as NSDictionary
@@ -73954,9 +74169,9 @@ index 356e159..bdfee28 100644
 +                statusOK = ok
 +                accessTestResult = text
 +            }
-         }
-     }
- 
++        }
++    }
++
 +    private var cardColorBinding: Binding<Color> {
 +        Binding(
 +            get: { Color(samaeHex: cardHex) ?? Color(.secondarySystemGroupedBackground) },
@@ -73967,7 +74182,7 @@ index 356e159..bdfee28 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -313,28 +425,70 @@ struct AboutView: View {
+@@ -313,28 +442,70 @@ struct AboutView: View {
      }
  }
  
@@ -74048,7 +74263,7 @@ index 356e159..bdfee28 100644
                      ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                          VStack(alignment: .leading, spacing: 4) {
                              Text(entry.path)
-@@ -347,21 +501,43 @@ struct SandboxTokenView: View {
+@@ -347,21 +518,43 @@ struct SandboxTokenView: View {
                          .padding(.vertical, 2)
                      }
                  }
@@ -74099,7 +74314,7 @@ index 356e159..bdfee28 100644
      }
  
      private func reload() {
-@@ -377,64 +553,67 @@ struct SandboxTokenView: View {
+@@ -377,64 +570,67 @@ struct SandboxTokenView: View {
      }
  }
  
@@ -74210,7 +74425,7 @@ index 356e159..bdfee28 100644
      }
  }
  
-@@ -510,7 +689,7 @@ struct InstallGuideView: View {
+@@ -510,7 +706,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -74219,7 +74434,7 @@ index 356e159..bdfee28 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +720,35 @@ struct InstallGuideView: View {
+@@ -541,3 +737,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -74480,7 +74695,7 @@ index 9807d12..aef93da 100644
  
              Section {
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
-index 0ce0a53..f63988d 100644
+index 0ce0a53..345dc4c 100644
 --- a/Sources/Swift/Diagnostics.swift
 +++ b/Sources/Swift/Diagnostics.swift
 @@ -149,7 +149,7 @@ enum DiagnosticsCenter {
@@ -74509,7 +74724,7 @@ index 0ce0a53..f63988d 100644
      @State private var exporting = false
      @State private var shareItem: ShareItem?
      @State private var exportError: String?
-@@ -316,7 +317,12 @@ struct ExportLogRow: View {
+@@ -316,7 +317,14 @@ struct ExportLogRow: View {
          Button {
              exportLogs()
          } label: {
@@ -74517,7 +74732,9 @@ index 0ce0a53..f63988d 100644
 +            HStack(spacing: 12) {
 +                // 导出图标跟主题 accent；文字固定主文字色，不被主题 tint 染色（home29）
 +                Image(systemName: "square.and.arrow.up")
++                    .font(.system(size: 22))
 +                    .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                    .frame(width: 32, height: 32)
 +                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(Color(.label))
 +            }
          }
@@ -74789,7 +75006,7 @@ index 30fcc29..99d83ef 100644
              Button("取消", role: .cancel) {}
              Button("已断网并退出，继续开启") { performSwitch(true) }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..a268696 100644
+index 7bd226e..264f215 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -74818,7 +75035,7 @@ index 7bd226e..a268696 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,391 @@ struct ModuleIcon: View {
+@@ -31,136 +32,405 @@ struct ModuleIcon: View {
      }
  }
  
@@ -74871,15 +75088,9 @@ index 7bd226e..a268696 100644
 +                    Capsule(style: .continuous)
 +                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 0.5)
 +                }
-         }
--        .padding(.vertical, 3)
-     }
- 
--    /// 批量操作：按列表顺序对已选应用依次执行现有的开关逻辑。
--    private func applyBatch(on: Bool) {
--        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
--        guard !modules.isEmpty else { return }
--        state.setToggleBatch(modules, on: on)
++        }
++    }
++
 +    // 按住时浮起的玻璃透镜：静止时不存在，不改变原来的无字发光样子
 +    @ViewBuilder
 +    private var dragLens: some View {
@@ -74893,9 +75104,15 @@ index 7bd226e..a268696 100644
 +                    Capsule(style: .continuous)
 +                        .strokeBorder(Color.white.opacity(0.35), lineWidth: 0.5)
 +                }
-+        }
-+    }
-+
+         }
+-        .padding(.vertical, 3)
+     }
+ 
+-    /// 批量操作：按列表顺序对已选应用依次执行现有的开关逻辑。
+-    private func applyBatch(on: Bool) {
+-        let modules = AppModule.all.filter { selectedIDs.contains($0.id) }
+-        guard !modules.isEmpty else { return }
+-        state.setToggleBatch(modules, on: on)
 +    private func glow(colors: [Color], opacity: CGFloat) -> some View {
 +        Ellipse()
 +            .fill(RadialGradient(colors: colors,
@@ -74964,6 +75181,12 @@ index 7bd226e..a268696 100644
 +                                                     dampingFraction: 0.82)) {
 +                        dragX = target
 +                        stretch = min(11, fling * 0.22)
++                    }
++                    // 拖过中线给一次轻震，像 Dock 切标签
++                    let side = target >= 0
++                    if let last = lastSide, last != side,
++                       abs(value.translation.width) >= 6 {
++                        UISelectionFeedbackGenerator().selectionChanged()
                      }
 -                } header: {
 -                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
@@ -74971,12 +75194,6 @@ index 7bd226e..a268696 100644
 -                        .foregroundStyle(.orange)
 -                        .fixedSize(horizontal: false, vertical: true)
 -                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
-+                    // 拖过中线给一次轻震，像 Dock 切标签
-+                    let side = target >= 0
-+                    if let last = lastSide, last != side,
-+                       abs(value.translation.width) >= 6 {
-+                        UISelectionFeedbackGenerator().selectionChanged()
-+                    }
 +                    lastSide = side
                  }
 -            }
@@ -75260,6 +75477,19 @@ index 7bd226e..a268696 100644
 +        }
 +    }
 +
++    /// 底栏全透明外观：去掉浅色磨砂白材质，保留 iOS 26 浮动玻璃胶囊本身。
++    private static func configureTransparentTabBar() {
++        let appearance = UITabBarAppearance()
++        appearance.configureWithTransparentBackground()
++        appearance.backgroundEffect = nil
++        appearance.backgroundColor = .clear
++        appearance.shadowColor = .clear
++        appearance.shadowImage = UIImage()
++        appearance.backgroundImage = UIImage()
++        UITabBar.appearance().standardAppearance = appearance
++        UITabBar.appearance().scrollEdgeAppearance = appearance
++    }
++
 +    var body: some View {
 +        TabView(selection: $tab) {
 +            Tab(value: 0) {
@@ -75287,8 +75517,9 @@ index 7bd226e..a268696 100644
              }
          }
 +        .scrollEdgeEffectHidden(true, for: .bottom)
-+        // home29: 浅色底栏去磨砂白，跟深色一样通透（只藏底栏背景材质，玻璃胶囊保留）
-+        .toolbarBackgroundVisibility(.hidden, for: .tabBar)
++        // home30: 浅色底栏通透跟深色一样。home29 的 toolbarBackgroundVisibility
++        // 真机没生效仍磨砂白，改 UITabBarAppearance 全透明（见 configureTabBar）。
++        .onAppear { Self.configureTransparentTabBar() }
 +        .tint(AppThemeStore.theme(for: themeID).accent)
 +        .background(ThemeBackground(themeID: themeID))
 +        .preferredColorScheme(AppAppearance(rawValue: appearanceRaw)?.colorScheme)
@@ -75299,7 +75530,7 @@ index 7bd226e..a268696 100644
 +        .environmentObject(badgeModel)
 +        .environmentObject(toneModel)
 +        .onAppear {
-+            SamaeLog.shared.append("[app] 69-X 1.0 (38) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (39) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -75317,7 +75548,7 @@ index 7bd226e..a268696 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +426,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +440,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -75333,7 +75564,7 @@ index 7bd226e..a268696 100644
                          .font(.largeTitle.bold())
                          .accessibilityAddTraits(.isHeader)
                      Text("为每个应用单独设置液态玻璃效果。")
-@@ -184,7 +438,7 @@ struct StartupNoticeView: View {
+@@ -184,7 +452,7 @@ struct StartupNoticeView: View {
                  .multilineTextAlignment(.center)
                  VStack(alignment: .leading, spacing: 24) {
                      notice("exclamationmark.triangle.fill", "先退出目标应用", "在多任务界面上滑关闭目标应用，设置完成后再打开，以免旧配置被写回。", tint: .orange)
@@ -75342,7 +75573,7 @@ index 7bd226e..a268696 100644
                      notice("doc.text.fill", "开源许可", "本工具以 GPL-3.0-or-later 发布，仅供个人学习研究，请勿倒卖。")
                  }
              }
-@@ -193,7 +447,8 @@ struct StartupNoticeView: View {
+@@ -193,7 +461,8 @@ struct StartupNoticeView: View {
              .padding(.top, 16)
              .frame(maxWidth: .infinity)
          }
