@@ -19,20 +19,20 @@ workflows:
     artifacts:
       - artifacts/*.ipa
       - artifacts/*.zip
-    vox-build:
-      name: Vox Build
-      instance_type: mac_mini_m2
-      max_build_duration: 60
-      environment:
-        xcode: latest
-      scripts:
-        - name: Build Vox IPA
-          script: |
-            mkdir -p vox-src artifacts
-            tar -xzf vox-app-v1.tar.gz -C vox-src
-            cd vox-src
-            VOX_OUT=$CM_BUILD_DIR/artifacts/Vox.ipa zsh scripts/build.sh
-            cd $CM_BUILD_DIR/artifacts && zip -q Vox-ipa.zip Vox.ipa && ls -lh
-      artifacts:
-        - artifacts/*.ipa
-        - artifacts/*.zip
+  vox-build:
+    name: Vox Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build Vox IPA
+        script: |
+          mkdir -p vox-src artifacts
+          tar -xzf vox-app-v1.tar.gz -C vox-src
+          cd vox-src
+          VOX_OUT=$CM_BUILD_DIR/artifacts/Vox.ipa zsh scripts/build.sh
+          cd $CM_BUILD_DIR/artifacts && zip -q Vox-ipa.zip Vox.ipa && ls -lh
+    artifacts:
+      - artifacts/*.ipa
+      - artifacts/*.zip
