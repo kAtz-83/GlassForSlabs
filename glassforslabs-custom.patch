@@ -38484,7 +38484,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..8157e14 100644
+index 0626c48..4efad37 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38540,7 @@ index 0626c48..8157e14 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>39</string>
++	<string>40</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73699,7 +73699,7 @@ index e3c004b..c7b4c39 100644
      return ZBRes(YES, @"已恢复 X 原始设置，请重新启动 X", log, @{@"restored": @(restored), @"failed": @(failed)});
  }
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..2caa9c1 100644
+index 356e159..63a0d57 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73921,7 +73921,24 @@ index 356e159..2caa9c1 100644
  
              Section {
                  NavigationLink {
-@@ -176,123 +240,188 @@ struct AboutView: View {
+@@ -166,7 +230,15 @@ struct AboutView: View {
+                 NavigationLink {
+                     CompatibilityView()
+                 } label: {
+-                    LabeledContent("兼容性", value: "iPhone · iOS 26.0+")
++                    HStack(spacing: 12) {
++                        Image(systemName: "iphone")
++                            .font(.system(size: 17))
++                            .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                            .frame(width: 28, height: 28)
++                        Text("兼容性").foregroundStyle(Color(.label))
++                        Spacer()
++                        Text("iPhone · iOS 26.0+").foregroundStyle(.secondary)
++                    }
+                 }
+                 NavigationLink {
+                     InstallGuideView()
+@@ -176,123 +248,188 @@ struct AboutView: View {
              } footer: {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
@@ -74072,9 +74089,9 @@ index 356e159..2caa9c1 100644
 -                    Label("来源与致谢", systemImage: "info.circle")
 +                    HStack(spacing: 12) {
 +                        Image(systemName: "stethoscope")
-+                            .font(.system(size: 22))
++                            .font(.system(size: 17))
 +                            .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
-+                            .frame(width: 32, height: 32)
++                            .frame(width: 28, height: 28)
 +                        Text("诊断").foregroundStyle(Color(.label))
 +                    }
                  }
@@ -74090,9 +74107,9 @@ index 356e159..2caa9c1 100644
 +                        // 飞机图标跟主题 accent；文字固定主文字色，不被主题 tint 染色（home29）
 +                        // 图标占位 32 与诊断/导出/版本四行统一，文字上下左右对齐（home30）
 +                        Image(systemName: "paperplane.fill")
-+                            .font(.system(size: 22))
++                            .font(.system(size: 17))
 +                            .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
-+                            .frame(width: 32, height: 32)
++                            .frame(width: 28, height: 28)
 +                        Text("Telegram").foregroundStyle(Color(.label))
 +                        Spacer()
 +                        Text("TK1024").foregroundStyle(Color(.label))
@@ -74100,9 +74117,9 @@ index 356e159..2caa9c1 100644
 +                }
 +                HStack(spacing: 12) {
 +                    Image(systemName: "sparkles")
-+                        .font(.system(size: 22))
++                        .font(.system(size: 17))
 +                        .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
-+                        .frame(width: 32, height: 32)
++                        .frame(width: 28, height: 28)
 +                    Text("版本").foregroundStyle(Color(.label))
 +                    Spacer()
 +                    Text("\(appVersion) (\(appBuild))").foregroundStyle(.secondary)
@@ -74182,7 +74199,7 @@ index 356e159..2caa9c1 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -313,28 +442,70 @@ struct AboutView: View {
+@@ -313,28 +450,70 @@ struct AboutView: View {
      }
  }
  
@@ -74263,7 +74280,7 @@ index 356e159..2caa9c1 100644
                      ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                          VStack(alignment: .leading, spacing: 4) {
                              Text(entry.path)
-@@ -347,21 +518,43 @@ struct SandboxTokenView: View {
+@@ -347,21 +526,43 @@ struct SandboxTokenView: View {
                          .padding(.vertical, 2)
                      }
                  }
@@ -74314,7 +74331,7 @@ index 356e159..2caa9c1 100644
      }
  
      private func reload() {
-@@ -377,64 +570,67 @@ struct SandboxTokenView: View {
+@@ -377,64 +578,67 @@ struct SandboxTokenView: View {
      }
  }
  
@@ -74425,7 +74442,7 @@ index 356e159..2caa9c1 100644
      }
  }
  
-@@ -510,7 +706,7 @@ struct InstallGuideView: View {
+@@ -510,7 +714,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -74434,7 +74451,7 @@ index 356e159..2caa9c1 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +737,35 @@ struct InstallGuideView: View {
+@@ -541,3 +745,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -74695,7 +74712,7 @@ index 9807d12..aef93da 100644
  
              Section {
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
-index 0ce0a53..345dc4c 100644
+index 0ce0a53..f491f35 100644
 --- a/Sources/Swift/Diagnostics.swift
 +++ b/Sources/Swift/Diagnostics.swift
 @@ -149,7 +149,7 @@ enum DiagnosticsCenter {
@@ -74732,9 +74749,9 @@ index 0ce0a53..345dc4c 100644
 +            HStack(spacing: 12) {
 +                // 导出图标跟主题 accent；文字固定主文字色，不被主题 tint 染色（home29）
 +                Image(systemName: "square.and.arrow.up")
-+                    .font(.system(size: 22))
++                    .font(.system(size: 17))
 +                    .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
-+                    .frame(width: 32, height: 32)
++                    .frame(width: 28, height: 28)
 +                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(Color(.label))
 +            }
          }
@@ -75006,7 +75023,7 @@ index 30fcc29..99d83ef 100644
              Button("取消", role: .cancel) {}
              Button("已断网并退出，继续开启") { performSwitch(true) }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..264f215 100644
+index 7bd226e..e4dd808 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -75035,7 +75052,7 @@ index 7bd226e..264f215 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,405 @@ struct ModuleIcon: View {
+@@ -31,136 +32,436 @@ struct ModuleIcon: View {
      }
  }
  
@@ -75172,7 +75189,13 @@ index 7bd226e..264f215 100644
 +                        target = max(-14, -10 + (raw + 10) * 0.35)
 +                    } else {
 +                        target = raw
-+                    }
+                     }
+-                } header: {
+-                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
+-                        .font(.subheadline.bold())
+-                        .foregroundStyle(.orange)
+-                        .fixedSize(horizontal: false, vertical: true)
+-                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
 +                    // predictedEnd 与当前位置的差近似甩动速度，用来拉长透镜
 +                    let fling = abs(value.predictedEndTranslation.width
 +                                    - value.translation.width)
@@ -75187,13 +75210,7 @@ index 7bd226e..264f215 100644
 +                    if let last = lastSide, last != side,
 +                       abs(value.translation.width) >= 6 {
 +                        UISelectionFeedbackGenerator().selectionChanged()
-                     }
--                } header: {
--                    Label("操作前，请先完全退出目标应用", systemImage: "exclamationmark.triangle.fill")
--                        .font(.subheadline.bold())
--                        .foregroundStyle(.orange)
--                        .fixedSize(horizontal: false, vertical: true)
--                        .accessibilityLabel("警告，操作前请先完全退出目标应用")
++                    }
 +                    lastSide = side
                  }
 -            }
@@ -75279,14 +75296,6 @@ index 7bd226e..264f215 100644
 -                        let allSelected = selectedIDs.count == AppModule.all.count
 -                        Button(allSelected ? "取消全选" : "全选") {
 -                            selectedIDs = allSelected ? [] : Set(AppModule.all.map(\.id))
--                        }
--                    }
--                    ToolbarItem(placement: .confirmationAction) {
--                        Button("完成") {
--                            withAnimation {
--                                selecting = false
--                                selectedIDs = []
--                            }
 -                        }
 +        }
 +    }
@@ -75415,13 +75424,12 @@ index 7bd226e..264f215 100644
 +                        Text("69-X")
 +                            .font(.system(size: 34, weight: .bold))
                      }
--                } else {
--                    ToolbarItem(placement: .topBarLeading) {
--                        Button {
--                            withAnimation { selecting = true }
--                        } label: {
--                            Label("批量操作", systemImage: "checkmark.circle")
--                                .labelStyle(.iconOnly)
+-                    ToolbarItem(placement: .confirmationAction) {
+-                        Button("完成") {
+-                            withAnimation {
+-                                selecting = false
+-                                selectedIDs = []
+-                            }
 -                        }
 +                }
 +                .frame(maxWidth: .infinity, minHeight: 79)
@@ -75439,21 +75447,26 @@ index 7bd226e..264f215 100644
 +                        RoundedRectangle(cornerRadius: 999, style: .continuous)
 +                            .strokeBorder(Color.orange.opacity(0.35), lineWidth: 0.5)
                      }
--                    ToolbarItem(placement: .topBarTrailing) {
+-                } else {
+-                    ToolbarItem(placement: .topBarLeading) {
 -                        Button {
--                            showAbout = true
+-                            withAnimation { selecting = true }
 -                        } label: {
--                            Label("关于", systemImage: "info.circle")
+-                            Label("批量操作", systemImage: "checkmark.circle")
+-                                .labelStyle(.iconOnly)
 -                        }
 +                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
 +                    ForEach(AppModule.all) { module in
 +                        moduleCard(module)
                      }
-                 }
+-                    ToolbarItem(placement: .topBarTrailing) {
+-                        Button {
+-                            showAbout = true
+-                        } label: {
+-                            Label("关于", systemImage: "info.circle")
++                }
 +                .padding(.top, 2)
-             }
--            .navigationDestination(for: AppModule.self) { module in
--                ModuleDetailView(module: module)
++            }
 +            .padding(.horizontal, 18)
 +            .padding(.bottom, 88)
 +        }
@@ -75469,25 +75482,58 @@ index 7bd226e..264f215 100644
 +                if let xhs = AppModule.all.first(where: { $0.kind == .xhs }) {
 +                    performToggle(xhs, on: true)
 +                }
-             }
--            .navigationDestination(isPresented: $showAbout) {
--                AboutView()
++            }
 +        } message: {
 +            Text("请确认：已从后台彻底划掉小红书，并已打开飞行模式或关闭 Wi‑Fi 与蜂窝数据。写入后请保持断网打开小红书，确认玻璃效果出现后再恢复网络。")
 +        }
 +    }
 +
-+    /// 底栏全透明外观：去掉浅色磨砂白材质，保留 iOS 26 浮动玻璃胶囊本身。
-+    private static func configureTransparentTabBar() {
-+        let appearance = UITabBarAppearance()
-+        appearance.configureWithTransparentBackground()
-+        appearance.backgroundEffect = nil
-+        appearance.backgroundColor = .clear
-+        appearance.shadowColor = .clear
-+        appearance.shadowImage = UIImage()
-+        appearance.backgroundImage = UIImage()
-+        UITabBar.appearance().standardAppearance = appearance
-+        UITabBar.appearance().scrollEdgeAppearance = appearance
++    /// 自绘底栏：clear 玻璃胶囊，选中项 accent 高亮胶囊。
++    private var glassTabBar: some View {
++        let items: [(Int, String, String)] = [
++            (0, "工具", "square.grid.2x2.fill"),
++            (1, "备份", "clock.arrow.circlepath"),
++            (2, "设置", "gearshape.fill"),
++        ]
++        return HStack(spacing: 4) {
++            ForEach(items, id: \.0) { value, title, symbol in
++                Button {
++                    tab = value
++                } label: {
++                    VStack(spacing: 2) {
++                        Image(systemName: symbol).font(.system(size: 20))
++                        Text(title).font(.system(size: 11))
++                    }
++                    .foregroundStyle(tab == value
++                                     ? AppThemeStore.theme(for: themeID).accent
++                                     : Color(.label))
++                    .frame(maxWidth: .infinity)
++                    .padding(.vertical, 7)
++                    .background {
++                        if tab == value {
++                            Capsule(style: .continuous)
++                                .fill(AppThemeStore.theme(for: themeID).accent.opacity(0.16))
+                         }
+                     }
++                    .contentShape(Capsule(style: .continuous))
+                 }
++                .buttonStyle(.plain)
+             }
+-            .navigationDestination(for: AppModule.self) { module in
+-                ModuleDetailView(module: module)
+-            }
+-            .navigationDestination(isPresented: $showAbout) {
+-                AboutView()
++        }
++        .padding(5)
++        .glassEffect(.clear.interactive(), in: Capsule(style: .continuous))
++        .overlay {
++            Capsule(style: .continuous)
++                .strokeBorder(.white.opacity(0.35), lineWidth: 0.7)
++        }
++        .shadow(color: .black.opacity(0.14), radius: 14, y: 5)
++        .padding(.horizontal, 42)
++        .padding(.bottom, 6)
 +    }
 +
 +    var body: some View {
@@ -75517,9 +75563,10 @@ index 7bd226e..264f215 100644
              }
          }
 +        .scrollEdgeEffectHidden(true, for: .bottom)
-+        // home30: 浅色底栏通透跟深色一样。home29 的 toolbarBackgroundVisibility
-+        // 真机没生效仍磨砂白，改 UITabBarAppearance 全透明（见 configureTabBar）。
-+        .onAppear { Self.configureTransparentTabBar() }
++        // home31: 系统底栏材质无公开透明度 API（浅色必偏白磨砂，home29/30 两方案已证），
++        // 改自绘 clear 玻璃胶囊底栏，深浅都通透；系统底栏隐藏。
++        .toolbar(.hidden, for: .tabBar)
++        .safeAreaInset(edge: .bottom) { glassTabBar }
 +        .tint(AppThemeStore.theme(for: themeID).accent)
 +        .background(ThemeBackground(themeID: themeID))
 +        .preferredColorScheme(AppAppearance(rawValue: appearanceRaw)?.colorScheme)
@@ -75530,7 +75577,7 @@ index 7bd226e..264f215 100644
 +        .environmentObject(badgeModel)
 +        .environmentObject(toneModel)
 +        .onAppear {
-+            SamaeLog.shared.append("[app] 69-X 1.0 (39) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (40) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -75548,7 +75595,7 @@ index 7bd226e..264f215 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +440,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +471,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -75564,7 +75611,7 @@ index 7bd226e..264f215 100644
                          .font(.largeTitle.bold())
                          .accessibilityAddTraits(.isHeader)
                      Text("为每个应用单独设置液态玻璃效果。")
-@@ -184,7 +452,7 @@ struct StartupNoticeView: View {
+@@ -184,7 +483,7 @@ struct StartupNoticeView: View {
                  .multilineTextAlignment(.center)
                  VStack(alignment: .leading, spacing: 24) {
                      notice("exclamationmark.triangle.fill", "先退出目标应用", "在多任务界面上滑关闭目标应用，设置完成后再打开，以免旧配置被写回。", tint: .orange)
@@ -75573,7 +75620,7 @@ index 7bd226e..264f215 100644
                      notice("doc.text.fill", "开源许可", "本工具以 GPL-3.0-or-later 发布，仅供个人学习研究，请勿倒卖。")
                  }
              }
-@@ -193,7 +461,8 @@ struct StartupNoticeView: View {
+@@ -193,7 +492,8 @@ struct StartupNoticeView: View {
              .padding(.top, 16)
              .frame(maxWidth: .infinity)
          }
@@ -92703,10 +92750,10 @@ index 53c6256..ebde434 100644
          .task {
 diff --git a/Sources/Swift/ToolsHome.swift b/Sources/Swift/ToolsHome.swift
 new file mode 100644
-index 0000000..ea7db83
+index 0000000..30b9d88
 --- /dev/null
 +++ b/Sources/Swift/ToolsHome.swift
-@@ -0,0 +1,346 @@
+@@ -0,0 +1,387 @@
 +import SwiftUI
 +import UIKit
 +
@@ -92806,6 +92853,41 @@ index 0000000..ea7db83
 +        .contentShape(Rectangle())
 +    }
 +
++    /// 美化小玻璃卡片（home31）：图标右上角玻璃小方块，标题副标题左下，整卡可点。
++    private func beautyCard(_ entry: ToolEntry) -> some View {
++        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
++        return ZStack(alignment: .bottomLeading) {
++            shape.fill(LinearGradient(colors: [entry.color.opacity(0.88), entry.color.opacity(0.62)],
++                                      startPoint: .topLeading, endPoint: .bottomTrailing))
++            Color.clear.glassEffect(.regular.tint(entry.color.opacity(0.35)), in: shape)
++            VStack(alignment: .leading, spacing: 2) {
++                Text(entry.title).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
++                Text(entry.subtitle).font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.92))
++                    .lineLimit(1).minimumScaleFactor(0.8)
++            }
++            .padding(14)
++            .frame(maxWidth: .infinity, alignment: .leading)
++        }
++        .overlay(alignment: .topTrailing) {
++            Image(systemName: entry.symbol)
++                .font(.system(size: 18, weight: .medium))
++                .foregroundStyle(.white)
++                .frame(width: 42, height: 42)
++                .background(Color.white.opacity(0.22),
++                            in: RoundedRectangle(cornerRadius: 14, style: .continuous))
++                .overlay {
++                    RoundedRectangle(cornerRadius: 14, style: .continuous)
++                        .strokeBorder(.white.opacity(0.55), lineWidth: 0.7)
++                }
++                .padding(12)
++        }
++        .frame(height: 104)
++        .clipShape(shape)
++        .overlay { shape.strokeBorder(.white.opacity(0.45), lineWidth: 0.7) }
++        .shadow(color: entry.color.opacity(0.35), radius: 10, y: 4)
++        .contentShape(shape)
++    }
++
 +    private var headerProgress: CGFloat { min(1, max(0, scrollOffset / 90)) }
 +
 +    var body: some View {
@@ -92830,11 +92912,17 @@ index 0000000..ea7db83
 +                    .listRowBackground(Color.clear)
 +                    .listRowInsets(EdgeInsets())
 +            }
-+            if true {
-+                Section("美化") {
-+                    ForEach(beauty) { row($0) }
++            Section("美化") {
++                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12),
++                                    GridItem(.flexible(), spacing: 12)], spacing: 12) {
++                    ForEach(beauty) { entry in
++                        NavigationLink { destination(entry) } label: { beautyCard(entry) }
++                            .buttonStyle(.plain)
++                    }
 +                }
-+                .themedCard()
++                .listRowBackground(Color.clear)
++                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
++                .listRowSeparator(.hidden)
 +            }
 +            if true {
 +                Section("系统") {
