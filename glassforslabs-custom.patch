@@ -24087,6 +24087,55 @@ ynMtkhKg8F*fnFJn%Mco%I>`@KB20E*;Qs@#PNV19?E~}x0000<MNUMnLSTaDza60f
 literal 0
 HcmV?d00001
 
+diff --git a/Resources/AppIcons/youtube.png b/Resources/AppIcons/youtube.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e017f886c43a742cceee3fd8064e95b6eb6db123
+GIT binary patch
+literal 3244
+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
+
+literal 0
+HcmV?d00001
+
 diff --git a/Resources/AppIconsDark/bili.png b/Resources/AppIconsDark/bili.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..6e646293c407ca02971357e3e1fb49d01431f833
@@ -38066,6 +38115,55 @@ O01C3IG7VB@;r|CJ>ZD2l
 literal 0
 HcmV?d00001
 
+diff --git a/Resources/AppIconsDark/youtube.png b/Resources/AppIconsDark/youtube.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..6cbbd94ab929837a4d6163bee6c3f4f8d614c4c7
+GIT binary patch
+literal 3244
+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
+
+literal 0
+HcmV?d00001
+
 diff --git a/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json b/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json
 new file mode 100644
 index 0000000..d2a4b97
@@ -38484,7 +38582,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..caf551b 100644
+index 0626c48..4a3d97a 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38638,7 @@ index 0626c48..caf551b 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>46</string>
++	<string>47</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -47002,7 +47100,7 @@ index a314cc8..469e1ef 100644
  }
  
 diff --git a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
-index 1e1469c..15bd901 100644
+index 1e1469c..69913ed 100644
 --- a/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 +++ b/Sources/ObjC/IoSBosed/ISBBuiltinModules.m
 @@ -9,6 +9,7 @@
@@ -47013,7 +47111,7 @@ index 1e1469c..15bd901 100644
  
  /// 标准模块：inspect/enable/disable/restore 四连，映射到 inspectWithLog: / setEnabled:log: /
  /// restoreLog:，且支持 disable。涵盖 QQ / 微信 / X / 京东 / 微博 / 淘宝。
-@@ -33,11 +34,78 @@
+@@ -33,11 +34,79 @@
  + (void)load {
      @autoreleasepool {
          ISB_REGISTER_STD(@"qq",     @"com.tencent.mqq",          ZBQQStore);
@@ -47056,6 +47154,7 @@ index 1e1469c..15bd901 100644
 +        ISB_REGISTER_STD(@"instagram", @"com.burbn.instagram", ZBInstagramStore);
 +        ISB_REGISTER_STD(@"facebook",  @"com.facebook.Facebook", ZBFacebookStore);
 +        ISB_REGISTER_STD(@"messenger", @"com.facebook.Messenger", ZBMessengerStore);
++        ISB_REGISTER_STD(@"youtube",  @"com.google.ios.youtube", ZBYouTubeStore);
          ISB_REGISTER_STD(@"jd",     @"com.360buy.jdmobile",      ZBJDStore);
          ISB_REGISTER_STD(@"weibo",  @"com.sina.weibo",           ZBWeiboStore);
 -        ISB_REGISTER_STD(@"taobao", @"com.taobao.taobao4iphone", ZBTaobaoStore);
@@ -47094,7 +47193,7 @@ index 1e1469c..15bd901 100644
  
          // 企业微信：标准四连；关闭时优先还原原始备份（setToggle 先走 restore），无备份时 disable 追加强制回退值 1。
          ISB_REGISTER_STD(@"wecom",  @"com.tencent.ww",           ZBWeComStore);
-@@ -87,17 +155,15 @@
+@@ -87,17 +156,15 @@
                  return [ZBXHSStore inspectWithLog:log];
              }];
  
@@ -72145,7 +72244,7 @@ index 0000000..73dc73c
 ++ (ZBResult *)restoreLog:(NSMutableString *)log { return ZBMetaRestore(&kMessenger, log); }
 +@end
 diff --git a/Sources/ObjC/ZBStores.h b/Sources/ObjC/ZBStores.h
-index 62cd455..951a559 100644
+index 62cd455..d87045d 100644
 --- a/Sources/ObjC/ZBStores.h
 +++ b/Sources/ObjC/ZBStores.h
 @@ -86,7 +86,11 @@ int64_t ZBCloudDriveGrant(NSString *path);
@@ -72175,7 +72274,7 @@ index 62cd455..951a559 100644
  + (ZBResult *)restoreLog:(NSMutableString *)log;
  @end
  
-@@ -145,4 +151,24 @@ int64_t ZBCloudDriveGrant(NSString *path);
+@@ -145,4 +151,32 @@ int64_t ZBCloudDriveGrant(NSString *path);
  + (ZBResult *)restoreLog:(NSMutableString *)log;
  @end
  
@@ -72194,6 +72293,14 @@ index 62cd455..951a559 100644
 +@end
 +
 +@interface ZBMessengerStore : NSObject
+++ (ZBResult *)inspectWithLog:(NSMutableString *)log;
+++ (ZBResult *)setEnabled:(BOOL)enabled log:(NSMutableString *)log;
+++ (ZBResult *)restoreLog:(NSMutableString *)log;
++@end
++
++#pragma mark - YouTube（冷配置实验标志，只动播放器等毛玻璃组件）
++
++@interface ZBYouTubeStore : NSObject
 ++ (ZBResult *)inspectWithLog:(NSMutableString *)log;
 ++ (ZBResult *)setEnabled:(BOOL)enabled log:(NSMutableString *)log;
 ++ (ZBResult *)restoreLog:(NSMutableString *)log;
@@ -73698,6 +73805,616 @@ index e3c004b..c7b4c39 100644
      if (!restored) return ZBRes(NO, @"还没有可恢复的 X 原始设置", log, nil);
      return ZBRes(YES, @"已恢复 X 原始设置，请重新启动 X", log, @{@"restored": @(restored), @"failed": @(failed)});
  }
+diff --git a/Sources/ObjC/ZBYouTubeStore.m b/Sources/ObjC/ZBYouTubeStore.m
+new file mode 100644
+index 0000000..a122162
+--- /dev/null
++++ b/Sources/ObjC/ZBYouTubeStore.m
+@@ -0,0 +1,604 @@
++//
++//  ZBYouTubeStore.m
++//  69-X —— YouTube 液态玻璃（com.google.ios.youtube，home38）
++//
++//  写法拆自原版直板也要玻璃 v2.2 新增的 YouTube 模块（只读源码）：
++//  改写 Library/Application Support/com.youtube.AppScoped.BlobStore/[coldConfigGroup]data，
++//  该文件是 NSKeyedArchiver 归档的 NSMutableData，内部为 YTColdConfig protobuf。
++//  只改 experimentFlags（字段 346648555）里的两个实验标志：
++//    0x2ba0165 enableLiquidGlassEffect（bool）
++//    0x2ba0166 liquidGlassEffectStyle（int64；2 = clear，1 = regular）
++//  其余字段与同级 [coldConfigGroup]hash 原样保留，不冻结文件。
++//
++//  生效范围：播放器控制栏、迷你播放器等毛玻璃组件；
++//  首页底部导航是自绘模糊，不读这两个标志，不受影响。
++//  操作前必须完全退出 YouTube。
++//
++
++#import "ZBStores.h"
++#import "ZBBackend.h"
++#import <string.h>
++
++static NSString *const kYTBundle = @"com.google.ios.youtube";
++static NSString *const kYTBlobName = @"[coldConfigGroup]data";
++static NSString *const kYTBlobRelPrimary = @"Library/Application Support/com.youtube.AppScoped.BlobStore";
++static NSString *const kYTBlobRelLegacy = @"Library/Caches/com.pinterest.PINDiskCache.BlobStorage.AppGlobalScope";
++
++static const uint64_t kYTFlagEnable = 0x2ba0165ULL;
++static const uint64_t kYTFlagStyle = 0x2ba0166ULL;
++static const uint64_t kYTExperimentField = 346648555ULL;
++static const int64_t kYTStyleClear = 2;
++
++typedef struct {
++    BOOL hasEnable;
++    BOOL enable;
++    BOOL hasStyle;
++    int64_t style;
++} YTFlags;
++
++#pragma mark - protobuf 线格式（自写，只处理 varint / length-delimited 跳读）
++
++static BOOL YTVarint(const uint8_t *b, NSUInteger n, NSUInteger *p, uint64_t *out) {
++    uint64_t v = 0;
++    unsigned shift = 0;
++    while (*p < n) {
++        uint8_t c = b[(*p)++];
++        if (shift >= 64 || (shift == 63 && c > 1)) return NO;
++        v |= ((uint64_t)(c & 0x7f)) << shift;
++        if (!(c & 0x80)) { *out = v; return YES; }
++        shift += 7;
++    }
++    return NO;
++}
++
++static void YTPutVarint(NSMutableData *d, uint64_t v) {
++    uint8_t buf[10];
++    NSUInteger i = 0;
++    for (;;) {
++        uint8_t c = (uint8_t)(v & 0x7f);
++        v >>= 7;
++        buf[i++] = v ? (uint8_t)(c | 0x80) : c;
++        if (!v) break;
++    }
++    [d appendBytes:buf length:i];
++}
++
++static void YTPutBytesField(NSMutableData *d, uint64_t field, NSData *payload) {
++    YTPutVarint(d, (field << 3) | 2);
++    YTPutVarint(d, payload.length);
++    if (payload.length) [d appendData:payload];
++}
++
++/// 读一个字段头并跳过其值；成功时 *valueRange 为值字节范围（varint 时为该 varint 本身）。
++static BOOL YTNextField(const uint8_t *b, NSUInteger n, NSUInteger *p,
++                        uint64_t *field, uint32_t *wire, NSRange *valueRange) {
++    uint64_t tag = 0;
++    if (!YTVarint(b, n, p, &tag)) return NO;
++    *field = tag >> 3;
++    *wire = (uint32_t)(tag & 7);
++    if (*field == 0) return NO;
++    NSUInteger start = *p;
++    switch (*wire) {
++        case 0: {
++            uint64_t ignored = 0;
++            if (!YTVarint(b, n, p, &ignored)) return NO;
++            break;
++        }
++        case 1: if (n - *p < 8) return NO; *p += 8; break;
++        case 2: {
++            uint64_t len = 0;
++            if (!YTVarint(b, n, p, &len)) return NO;
++            if (len > (uint64_t)(n - *p)) return NO;
++            start = *p;
++            *p += (NSUInteger)len;
++            break;
++        }
++        case 5: if (n - *p < 4) return NO; *p += 4; break;
++        default: return NO;
++    }
++    if (valueRange) *valueRange = NSMakeRange(start, *p - start);
++    return YES;
++}
++
++static uint64_t YTVarintValue(NSData *d, NSRange r) {
++    NSUInteger p = r.location, end = NSMaxRange(r);
++    uint64_t v = 0;
++    if (!YTVarint(d.bytes, end, &p, &v)) return 0;
++    return v;
++}
++
++#pragma mark - 标志解析 / 改写
++
++/// 解析一条 map entry（field1=key varint，field2=value 消息）；返回 key，value 范围经 outRange。
++static BOOL YTEntryKey(NSData *entry, uint64_t *key, BOOL *hasKey, NSRange *valueRange, BOOL *hasValue) {
++    const uint8_t *b = entry.bytes;
++    NSUInteger n = entry.length, p = 0;
++    *hasKey = NO;
++    *hasValue = NO;
++    while (p < n) {
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return NO;
++        if (f == 1 && w == 0 && !*hasKey) { *key = YTVarintValue(entry, r); *hasKey = YES; }
++        if (f == 2 && w == 2 && !*hasValue) { *valueRange = r; *hasValue = YES; }
++    }
++    return YES;
++}
++
++static BOOL YTParseValue(NSData *value, YTFlags *flags, BOOL isEnableKey) {
++    const uint8_t *b = value.bytes;
++    NSUInteger n = value.length, p = 0;
++    while (p < n) {
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return NO;
++        if (w != 0) continue;
++        if (isEnableKey && f == 1) {
++            flags->hasEnable = YES;
++            flags->enable = YTVarintValue(value, r) != 0;
++        } else if (!isEnableKey && f == 2) {
++            flags->hasStyle = YES;
++            flags->style = (int64_t)YTVarintValue(value, r);
++        }
++    }
++    return YES;
++}
++
++static BOOL YTParseFlags(NSData *sub, YTFlags *flags) {
++    const uint8_t *b = sub.bytes;
++    NSUInteger n = sub.length, p = 0;
++    while (p < n) {
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return NO;
++        if (f != 1 || w != 2) continue;
++        NSData *entry = [sub subdataWithRange:r];
++        uint64_t key = 0; BOOL hasKey = NO, hasValue = NO; NSRange vr;
++        if (!YTEntryKey(entry, &key, &hasKey, &vr, &hasValue)) return NO;
++        if (!hasKey || !hasValue) continue;
++        if (key == kYTFlagEnable || key == kYTFlagStyle) {
++            if (!YTParseValue([entry subdataWithRange:vr], flags, key == kYTFlagEnable)) return NO;
++        }
++    }
++    return YES;
++}
++
++static BOOL YTParsePayload(NSData *payload, YTFlags *flags, BOOL *found) {
++    memset(flags, 0, sizeof(*flags));
++    *found = NO;
++    const uint8_t *b = payload.bytes;
++    NSUInteger n = payload.length, p = 0;
++    while (p < n) {
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return NO;
++        if (f == kYTExperimentField && w == 2) {
++            *found = YES;
++            if (!YTParseFlags([payload subdataWithRange:r], flags)) return NO;
++        }
++    }
++    return YES;
++}
++
++/// 把 value 消息里的目标字段（enable=1 / style=2）改成 newValue，其余原样；缺失则追加。
++static NSData *YTPatchValue(NSData *value, BOOL isEnableKey, uint64_t newValue) {
++    uint64_t target = isEnableKey ? 1 : 2;
++    const uint8_t *b = value.bytes;
++    NSUInteger n = value.length, p = 0;
++    NSMutableData *out = [NSMutableData data];
++    BOOL done = NO;
++    while (p < n) {
++        NSUInteger start = p;
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return nil;
++        if (f == target && w == 0 && !done) {
++            YTPutVarint(out, (target << 3) | 0);
++            YTPutVarint(out, newValue);
++            done = YES;
++        } else {
++            [out appendBytes:b + start length:p - start];
++        }
++    }
++    if (!done) {
++        YTPutVarint(out, (target << 3) | 0);
++        YTPutVarint(out, newValue);
++    }
++    return out;
++}
++
++static NSData *YTNewEntry(uint64_t key, BOOL isEnableKey, uint64_t value) {
++    NSMutableData *val = [NSMutableData data];
++    YTPutVarint(val, ((isEnableKey ? 1ULL : 2ULL) << 3) | 0);
++    YTPutVarint(val, value);
++    NSMutableData *entry = [NSMutableData data];
++    YTPutVarint(entry, 0x08);
++    YTPutVarint(entry, key);
++    YTPutBytesField(entry, 2, val);
++    return entry;
++}
++
++static NSData *YTPatchEntry(NSData *entry, BOOL isEnableKey, uint64_t value) {
++    const uint8_t *b = entry.bytes;
++    NSUInteger n = entry.length, p = 0;
++    NSMutableData *out = [NSMutableData data];
++    BOOL done = NO;
++    while (p < n) {
++        NSUInteger start = p;
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return nil;
++        if (f == 2 && w == 2 && !done) {
++            NSData *patched = YTPatchValue([entry subdataWithRange:r], isEnableKey, value);
++            if (!patched) return nil;
++            YTPutBytesField(out, 2, patched);
++            done = YES;
++        } else {
++            [out appendBytes:b + start length:p - start];
++        }
++    }
++    if (!done) {
++        NSData *patched = YTPatchValue([NSData data], isEnableKey, value);
++        if (!patched) return nil;
++        YTPutBytesField(out, 2, patched);
++    }
++    return out;
++}
++
++static NSData *YTPatchFlags(NSData *sub, BOOL enable, int64_t style) {
++    const uint8_t *b = sub.bytes;
++    NSUInteger n = sub.length, p = 0;
++    NSMutableData *out = [NSMutableData data];
++    BOOL sawEnable = NO, sawStyle = NO;
++    while (p < n) {
++        NSUInteger start = p;
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return nil;
++        BOOL handled = NO;
++        if (f == 1 && w == 2) {
++            NSData *entry = [sub subdataWithRange:r];
++            uint64_t key = 0; BOOL hasKey = NO, hasValue = NO; NSRange vr;
++            if (!YTEntryKey(entry, &key, &hasKey, &vr, &hasValue)) return nil;
++            if (hasKey && (key == kYTFlagEnable || key == kYTFlagStyle)) {
++                BOOL isEnable = key == kYTFlagEnable;
++                NSData *patched = YTPatchEntry(entry, isEnable,
++                                               isEnable ? (enable ? 1 : 0) : (uint64_t)style);
++                if (!patched) return nil;
++                YTPutBytesField(out, 1, patched);
++                if (isEnable) sawEnable = YES; else sawStyle = YES;
++                handled = YES;
++            }
++        }
++        if (!handled) [out appendBytes:b + start length:p - start];
++    }
++    if (!sawEnable) YTPutBytesField(out, 1, YTNewEntry(kYTFlagEnable, YES, enable ? 1 : 0));
++    if (!sawStyle) YTPutBytesField(out, 1, YTNewEntry(kYTFlagStyle, NO, (uint64_t)style));
++    return out;
++}
++
++/// 改写整个 ColdConfig 载荷；没有 experimentFlags 字段返回 nil（结构不兼容，不写）。
++static NSData *YTPatchPayload(NSData *payload, BOOL enable, int64_t style, NSUInteger *count) {
++    const uint8_t *b = payload.bytes;
++    NSUInteger n = payload.length, p = 0;
++    NSMutableData *out = [NSMutableData data];
++    NSUInteger found = 0;
++    while (p < n) {
++        NSUInteger start = p;
++        uint64_t f = 0; uint32_t w = 0; NSRange r;
++        if (!YTNextField(b, n, &p, &f, &w, &r)) return nil;
++        if (f == kYTExperimentField) {
++            if (w != 2) return nil;
++            NSData *patched = YTPatchFlags([payload subdataWithRange:r], enable, style);
++            if (!patched) return nil;
++            YTPutBytesField(out, f, patched);
++            found++;
++        } else {
++            [out appendBytes:b + start length:p - start];
++        }
++    }
++    if (count) *count = found;
++    return found ? out : nil;
++}
++
++#pragma mark - 归档与备份
++
++static NSData *YTExtractPayload(NSData *archive) {
++    if (!archive.length) return nil;
++    id root = [NSPropertyListSerialization propertyListWithData:archive
++                                                       options:NSPropertyListMutableContainers
++                                                        format:NULL error:nil];
++    if (![root isKindOfClass:NSDictionary.class]) return nil;
++    id objs = ((NSDictionary *)root)[@"$objects"];
++    if (![objs isKindOfClass:NSArray.class]) return nil;
++    for (id obj in (NSArray *)objs) {
++        if ([obj isKindOfClass:NSDictionary.class] &&
++            [((NSDictionary *)obj)[@"NS.data"] isKindOfClass:NSData.class]) {
++            return ((NSDictionary *)obj)[@"NS.data"];
++        }
++    }
++    return nil;
++}
++
++static NSData *YTArchiveWithPayload(NSData *archive, NSData *payload) {
++    id root = [NSPropertyListSerialization propertyListWithData:archive
++                                                       options:NSPropertyListMutableContainers
++                                                        format:NULL error:nil];
++    if (![root isKindOfClass:NSDictionary.class]) return nil;
++    id objs = ((NSDictionary *)root)[@"$objects"];
++    if (![objs isKindOfClass:NSMutableArray.class]) return nil;
++    for (id obj in (NSMutableArray *)objs) {
++        if ([obj isKindOfClass:NSMutableDictionary.class] &&
++            [((NSMutableDictionary *)obj)[@"NS.data"] isKindOfClass:NSData.class]) {
++            ((NSMutableDictionary *)obj)[@"NS.data"] = payload;
++            return [NSPropertyListSerialization dataWithPropertyList:root
++                                                             format:NSPropertyListBinaryFormat_v1_0
++                                                            options:0 error:nil];
++        }
++    }
++    return nil;
++}
++
++static NSString *YTStatePath(void) {
++    return [ZBBackupDir(@"YouTube") stringByAppendingPathComponent:@"state.plist"];
++}
++static NSString *YTBackupArchivePath(void) {
++    return [ZBBackupDir(@"YouTube") stringByAppendingPathComponent:@"original_data.archive"];
++}
++static NSDictionary *YTLoadState(void) {
++    NSData *data = ZBReadData(YTStatePath(), nil);
++    if (!data.length) return nil;
++    id pl = [NSPropertyListSerialization propertyListWithData:data options:0 format:NULL error:nil];
++    return [pl isKindOfClass:NSDictionary.class] ? pl : nil;
++}
++static YTFlags YTFlagsFromState(NSDictionary *state) {
++    YTFlags f;
++    memset(&f, 0, sizeof(f));
++    f.hasEnable = [state[@"hasEnable"] boolValue];
++    f.enable = [state[@"enableOriginal"] boolValue];
++    f.hasStyle = [state[@"hasStyle"] boolValue];
++    f.style = [state[@"styleOriginal"] longLongValue];
++    return f;
++}
++static NSString *YTSummary(YTFlags f) {
++    return [NSString stringWithFormat:@"enable=%@ style=%@",
++            f.hasEnable ? (f.enable ? @"true" : @"false") : @"缺失",
++            f.hasStyle ? [NSString stringWithFormat:@"%lld", (long long)f.style] : @"缺失"];
++}
++static BOOL YTEnabled(YTFlags f) {
++    return f.hasEnable && f.enable && f.hasStyle && (f.style == 1 || f.style == 2);
++}
++
++#pragma mark - 容器定位与写入
++
++/// 定位冷配置文件。needFile=YES 要求文件已存在非空；NO 时目录在即可（还原兜底）。
++static NSDictionary *YTResolve(NSString *preferredRel, BOOL needFile, NSMutableString *log) {
++    NSString *container = [ZBBackend.shared containerForBundle:kYTBundle log:log];
++    if (!container.length) return nil;
++    [log appendFormat:@"数据容器：%@\n", container];
++    NSMutableArray<NSString *> *rels = [NSMutableArray array];
++    if (preferredRel.length) [rels addObject:preferredRel];
++    for (NSString *rel in @[kYTBlobRelPrimary, kYTBlobRelLegacy]) {
++        if (![rels containsObject:rel]) [rels addObject:rel];
++    }
++    for (NSString *rel in rels) {
++        NSString *base = [container stringByAppendingPathComponent:rel];
++        int64_t token = [ZBBackend.shared grantAccess:base];
++        if (token < 0) {
++            [log appendFormat:@"路径授权失败：%@\n", rel];
++            continue;
++        }
++        NSString *path = [base stringByAppendingPathComponent:kYTBlobName];
++        NSDictionary *attrs = [[NSFileManager defaultManager] attributesOfItemAtPath:path error:nil];
++        BOOL exists = attrs && [attrs[NSFileType] isEqual:NSFileTypeRegular] &&
++                      [attrs[NSFileSize] unsignedLongLongValue] > 0;
++        if (needFile ? exists : (exists || ZBIsDirectory(base))) {
++            return @{@"container": container, @"path": path, @"rel": rel,
++                     @"handle": @(token), @"exists": @(exists)};
++        }
++        [ZBBackend.shared releaseAccess:token];
++    }
++    return nil;
++}
++
++/// 首次写入前保存原始归档+原始标志（绑定容器；容器变了旧备份归档留档）。
++static BOOL YTEnsureBaseline(NSDictionary *blob, NSData *origArchive, YTFlags orig, NSMutableString *log) {
++    NSDictionary *state = YTLoadState();
++    if (state && [state[@"container"] isKindOfClass:NSString.class] &&
++        ![state[@"container"] isEqualToString:blob[@"container"]]) {
++        NSString *stamp = ZBTimestamp();
++        NSFileManager *fm = NSFileManager.defaultManager;
++        NSString *dir = ZBBackupDir(@"YouTube");
++        [fm moveItemAtPath:YTStatePath()
++                    toPath:[dir stringByAppendingPathComponent:
++                            [NSString stringWithFormat:@"state-stale-%@.plist", stamp]] error:nil];
++        [fm moveItemAtPath:YTBackupArchivePath()
++                    toPath:[dir stringByAppendingPathComponent:
++                            [NSString stringWithFormat:@"original-stale-%@.archive", stamp]] error:nil];
++        [log appendFormat:@"数据容器已变化，旧备份归档为 state-stale-%@.plist\n", stamp];
++        state = nil;
++    }
++    if (state) {
++        [log appendFormat:@"沿用已有原始备份（%@）\n", YTSummary(YTFlagsFromState(state))];
++        return YES;
++    }
++    NSDictionary *newState = @{
++        @"container": blob[@"container"] ?: @"",
++        @"baseRel": blob[@"rel"] ?: kYTBlobRelPrimary,
++        @"hasEnable": @(orig.hasEnable),
++        @"enableOriginal": @(orig.enable),
++        @"hasStyle": @(orig.hasStyle),
++        @"styleOriginal": @(orig.style),
++        @"savedAt": [NSDate date],
++    };
++    NSData *stateData = [NSPropertyListSerialization dataWithPropertyList:newState
++                                                                 format:NSPropertyListBinaryFormat_v1_0
++                                                                options:0 error:nil];
++    if (!stateData.length || !ZBWriteData(YTBackupArchivePath(), origArchive, nil) ||
++        !ZBWriteData(YTStatePath(), stateData, nil)) {
++        [log appendString:@"保存原始备份失败\n"];
++        return NO;
++    }
++    [log appendFormat:@"已保存原始备份（%@）\n", YTSummary(orig)];
++    return YES;
++}
++
++static ZBResult *YTWriteVerify(NSDictionary *blob, NSData *rollback, NSData *newArchive,
++                               YTFlags expected, NSString *message, NSMutableString *log) {
++    NSString *path = blob[@"path"];
++    NSError *werr = nil;
++    if (!ZBWritePreserve(path, newArchive, &werr)) {
++        [log appendFormat:@"写入失败：%@\n", werr.localizedDescription ?: @"写入被拒绝"];
++        return ZBRes(NO, @"写入 YouTube 冷配置失败，未修改文件", log, nil);
++    }
++    NSData *after = ZBReadData(path, nil);
++    BOOL same = [after isEqualToData:newArchive];
++    YTFlags afterFlags;
++    BOOL found = NO;
++    NSData *afterPayload = YTExtractPayload(after);
++    BOOL parseOK = afterPayload.length && YTParsePayload(afterPayload, &afterFlags, &found);
++    BOOL flagsOK = parseOK && found && afterFlags.hasEnable &&
++                   afterFlags.enable == expected.enable &&
++                   afterFlags.hasStyle && afterFlags.style == expected.style;
++    [log appendFormat:@"回读校验：文件%@（%lu bytes），标志 %@（%@）\n",
++                      same ? @"一致" : @"不一致", (unsigned long)after.length,
++                      YTSummary(afterFlags), flagsOK ? @"符合预期" : @"不符合预期"];
++    if (!same || !flagsOK) {
++        BOOL rolled = ZBWritePreserve(path, rollback, nil);
++        [log appendFormat:@"写入校验失败，回滚：%@\n", rolled ? @"成功" : @"失败"];
++        return ZBRes(NO, rolled ? @"写入校验失败，已恢复原文件" : @"写入校验失败且回滚未完成", log, nil);
++    }
++    return ZBRes(YES, message, log, @{@"enabled": @(YTEnabled(afterFlags))});
++}
++
++/// 读当前归档并解析标志；失败返回 nil 并写日志。
++static NSData *YTReadCurrent(NSDictionary *blob, YTFlags *flags, NSMutableString *log) {
++    NSData *archive = ZBReadData(blob[@"path"], nil);
++    [log appendFormat:@"目标文件：%@（%lu bytes）\n", blob[@"path"], (unsigned long)archive.length];
++    if (!archive.length) return nil;
++    NSData *payload = YTExtractPayload(archive);
++    if (!payload.length) {
++        [log appendString:@"Blob 归档格式无法识别\n"];
++        return nil;
++    }
++    BOOL found = NO;
++    if (!YTParsePayload(payload, flags, &found) || !found) {
++        [log appendString:@"未找到 experimentFlags，结构不兼容\n"];
++        return nil;
++    }
++    [log appendFormat:@"ColdConfig 载荷 %lu bytes，实验标志：%@\n",
++                      (unsigned long)payload.length, YTSummary(*flags)];
++    return archive;
++}
++
++static ZBResult *YTApply(NSDictionary *blob, NSData *origArchive, BOOL enable, int64_t style,
++                         NSString *message, NSMutableString *log) {
++    NSData *payload = YTExtractPayload(origArchive);
++    NSUInteger count = 0;
++    NSData *newPayload = payload.length ? YTPatchPayload(payload, enable, style, &count) : nil;
++    if (!newPayload.length) {
++        return ZBRes(NO, @"YouTube 冷配置结构不兼容，未修改", log, nil);
++    }
++    [log appendFormat:@"已重建载荷：%lu -> %lu bytes（experimentFlags %lu 处）\n",
++                      (unsigned long)payload.length, (unsigned long)newPayload.length, (unsigned long)count];
++    NSData *newArchive = YTArchiveWithPayload(origArchive, newPayload);
++    if (!newArchive.length) {
++        return ZBRes(NO, @"生成新配置失败，未修改", log, nil);
++    }
++    YTFlags expected;
++    memset(&expected, 0, sizeof(expected));
++    expected.hasEnable = YES;
++    expected.enable = enable;
++    expected.hasStyle = YES;
++    expected.style = style;
++    return YTWriteVerify(blob, origArchive, newArchive, expected, message, log);
++}
++
++#pragma mark - Store
++
++@implementation ZBYouTubeStore
++
+++ (ZBResult *)inspectWithLog:(NSMutableString *)log {
++    NSDictionary *blob = YTResolve(nil, YES, log);
++    if (!blob) {
++        return ZBRes(NO, @"未找到 YouTube 冷配置，请先打开 YouTube 一次并完全退出", log, nil);
++    }
++    @try {
++        YTFlags flags;
++        if (!YTReadCurrent(blob, &flags, log)) {
++            return ZBRes(NO, @"YouTube 冷配置无法识别", log, nil);
++        }
++        NSString *message;
++        if (YTEnabled(flags)) {
++            message = flags.style == kYTStyleClear
++                ? @"当前状态：已开启液态玻璃（播放器控制栏等组件，clear 风格）"
++                : @"当前状态：已开启液态玻璃（播放器控制栏等组件，regular 风格）";
++        } else if (flags.hasEnable && flags.enable && flags.hasStyle && flags.style != 0) {
++            message = [NSString stringWithFormat:@"当前状态：开关已开启但样式 %lld 未生效",
++                       (long long)flags.style];
++        } else {
++            message = @"当前状态：未开启液态玻璃";
++        }
++        return ZBRes(YES, message, log, @{@"enabled": @(YTEnabled(flags)), @"style": @(flags.style)});
++    } @finally {
++        [ZBBackend.shared releaseAccess:[blob[@"handle"] longLongValue]];
++    }
++}
++
+++ (ZBResult *)setEnabled:(BOOL)enabled log:(NSMutableString *)log {
++    NSDictionary *blob = YTResolve(nil, YES, log);
++    if (!blob) {
++        return ZBRes(NO, @"未找到 YouTube 冷配置，请先打开 YouTube 一次并完全退出", log, nil);
++    }
++    @try {
++        YTFlags orig;
++        NSData *archive = YTReadCurrent(blob, &orig, log);
++        if (!archive) {
++            return ZBRes(NO, @"YouTube 冷配置无法识别，未修改", log, nil);
++        }
++        if (enabled && !YTEnsureBaseline(blob, archive, orig, log)) {
++            return ZBRes(NO, @"保存原始备份失败，未修改", log, nil);
++        }
++        return YTApply(blob, archive, enabled, enabled ? kYTStyleClear : 0,
++                       enabled ? @"已开启 YouTube 液态玻璃（播放器控制栏等组件），请重新打开 YouTube"
++                               : @"已关闭 YouTube 液态玻璃，请重新打开 YouTube", log);
++    } @finally {
++        [ZBBackend.shared releaseAccess:[blob[@"handle"] longLongValue]];
++    }
++}
++
+++ (ZBResult *)restoreLog:(NSMutableString *)log {
++    ZBMigrateLegacyBackups();
++    NSDictionary *state = YTLoadState();
++    NSString *preferredRel = [state[@"baseRel"] isKindOfClass:NSString.class] ? state[@"baseRel"] : nil;
++    NSDictionary *blob = YTResolve(preferredRel, NO, log);
++    if (!blob) {
++        return ZBRes(NO, @"未找到 YouTube 冷配置目录，请先打开 YouTube 一次", log, nil);
++    }
++    @try {
++        BOOL stateValid = state && [state[@"container"] isKindOfClass:NSString.class] &&
++                          [state[@"container"] isEqualToString:blob[@"container"]];
++        if (![blob[@"exists"] boolValue]) {
++            NSData *backup = ZBReadData(YTBackupArchivePath(), nil);
++            if (stateValid && backup.length) {
++                [log appendString:@"当前没有冷配置文件，写回原始归档备份\n"];
++                if (!ZBWritePreserve(blob[@"path"], backup, nil) ||
++                    ![ZBReadData(blob[@"path"], nil) isEqualToData:backup]) {
++                    return ZBRes(NO, @"还原 YouTube 原始备份失败", log, nil);
++                }
++                return ZBRes(YES, @"已还原 YouTube 原始配置，请重新打开 YouTube", log,
++                             @{@"enabled": @(YTEnabled(YTFlagsFromState(state)))});
++            }
++            return ZBRes(NO, @"未找到 YouTube 冷配置文件或可用备份", log, nil);
++        }
++        if (!stateValid) {
++            return ZBRes(NO, @"未找到 YouTube 原始备份，无法按基线还原", log, nil);
++        }
++        YTFlags current;
++        NSData *archive = YTReadCurrent(blob, &current, log);
++        if (!archive) {
++            return ZBRes(NO, @"YouTube 冷配置无法识别，未修改", log, nil);
++        }
++        YTFlags original = YTFlagsFromState(state);
++        [log appendFormat:@"原始标志：%@\n", YTSummary(original)];
++        return YTApply(blob, archive, original.enable, original.style,
++                       @"已还原 YouTube 原始配置，请重新打开 YouTube", log);
++    } @finally {
++        [ZBBackend.shared releaseAccess:[blob[@"handle"] longLongValue]];
++    }
++}
++
++@end
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
 index 356e159..7b4a236 100644
 --- a/Sources/Swift/AboutView.swift
@@ -74788,7 +75505,7 @@ index 3009b73..31c76f0 100644
          .navigationBarTitleDisplayMode(.inline)
          .task {
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
-index c6bf043..8bbe997 100644
+index c6bf043..cea4049 100644
 --- a/Sources/Swift/Models.swift
 +++ b/Sources/Swift/Models.swift
 @@ -3,7 +3,7 @@ import SwiftUI
@@ -74796,7 +75513,7 @@ index c6bf043..8bbe997 100644
  
  enum ModuleKind: String, Hashable {
 -    case qq, wechat, wecom, x, jd, weibo, taobao, bili, dp, xhs, tiktok
-+    case qq, wechat, wecom, x, instagram, facebook, messenger, jd, weibo, taobao, bili, dp, xhs, tiktok
++    case qq, wechat, wecom, x, instagram, facebook, messenger, youtube, jd, weibo, taobao, bili, dp, xhs, tiktok
  }
  
  enum ModuleAction {
@@ -74870,10 +75587,25 @@ index c6bf043..8bbe997 100644
          AppModule(
              id: "jd", kind: .jd, title: "京东",
              subtitle: "主题 + 灰度 + 偏好导航 · 锁定灰度文件",
-@@ -138,6 +194,19 @@ struct AppModule: Identifiable, Hashable {
+@@ -138,6 +194,34 @@ struct AppModule: Identifiable, Hashable {
                      "取值与改写流程参考玻璃助手 1.5.6；请先完全退出淘宝再操作。",
                      "首次写入前完整备份到 Documents/Backups/Taobao/manifest.plist。"]
          ),
++        AppModule(
++            id: "youtube", kind: .youtube, title: "YouTube",
++            subtitle: "冷配置实验标志 · 只动播放器组件",
++            tag: "播放器控制栏变通透",
++            detail: "改写 YouTube 冷配置（BlobStore 的 [coldConfigGroup]data，NSKeyedArchiver 归档的 YTColdConfig protobuf）里 experimentFlags 的两个液态玻璃实验标志：enableLiquidGlassEffect 开启、liquidGlassEffectStyle 写 clear 风格；其余字段原样保留，不冻结文件。只影响播放器控制栏、迷你播放器等毛玻璃组件，首页底部导航不受影响。首次开启保存原始备份，还原时恢复原始标志。",
++            symbol: "play.rectangle.fill",
++            colors: [Color(red: 1.00, green: 0.00, blue: 0.20), Color(red: 0.80, green: 0.00, blue: 0.10)],
++            notes: ["包名：com.google.ios.youtube",
++                    "目标文件：Library/Application Support/com.youtube.AppScoped.BlobStore/[coldConfigGroup]data",
++                    "实验标志：0x2ba0165 enableLiquidGlassEffect（bool）、0x2ba0166 liquidGlassEffectStyle（2=clear，1=regular，关闭写 0）",
++                    "只动播放器控制栏、迷你播放器等毛玻璃组件；首页底部导航是自绘模糊，不受影响。",
++                    "请先打开 YouTube 一次生成配置，再完全退出 YouTube 后操作；写入后重新打开生效。",
++                    "备份位置：本 App Documents/Backups/YouTube/（state.plist + original_data.archive）"],
++            bundleID: "com.google.ios.youtube"
++        ),
 +        AppModule(
 +            id: "xianyu", kind: .taobao, title: "闲鱼",
 +            subtitle: "实验性 · 按淘宝同套配置尝试",
@@ -74890,7 +75622,7 @@ index c6bf043..8bbe997 100644
          AppModule(
              id: "bili", kind: .bili, title: "哔哩哔哩",
              subtitle: "国内版 · 自适应布局底栏",
-@@ -194,22 +263,24 @@ struct AppModule: Identifiable, Hashable {
+@@ -194,22 +278,24 @@ struct AppModule: Identifiable, Hashable {
          ),
          AppModule(
              id: "tiktok", kind: .tiktok, title: "TikTok",
@@ -74916,13 +75648,13 @@ index c6bf043..8bbe997 100644
 -    /// 当前界面启用的模块：哔哩哔哩（国内版）、bilibili（国际版）、大众点评、微信、企业微信、QQ、小红书、淘宝、TikTok、微博、京东，以及按 X 12.52 反汇编结果适配的 X。
 -    static let all: [AppModule] = allModules
 +    /// 定制版：界面只保留微信、微信2、企业微信、X、小红书、TikTok、QQ、闲鱼八个模块。
-+    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "instagram", "facebook", "messenger", "tiktok", "bili", "biliIntl", "jd", "weibo", "taobao"].compactMap { id in
++    static let all: [AppModule] = ["wechat", "xhs", "qq", "wechat2", "wecom", "x", "instagram", "facebook", "messenger", "tiktok", "bili", "biliIntl", "jd", "weibo", "taobao", "youtube"].compactMap { id in
 +        allModules.first { $0.id == id }
 +    }
  }
  
  // MARK: - 结果与状态
-@@ -230,18 +301,12 @@ final class AppState: ObservableObject {
+@@ -230,18 +316,12 @@ final class AppState: ObservableObject {
      @Published var logs: [String: String] = [:]
      @Published var running: Set<String> = []
      @Published var enabledStates: [String: Bool] = [:]
@@ -74943,7 +75675,7 @@ index c6bf043..8bbe997 100644
          // 旧备份迁移会触发容器发现（含 XPC 同步等待），放到后台执行，不阻塞首帧。
          DispatchQueue.global(qos: .utility).async {
              // 清理旧版本 TikTok 探针遗留的样本目录（不再生成，仅清理旧残留）。
-@@ -283,12 +348,6 @@ final class AppState: ObservableObject {
+@@ -283,12 +363,6 @@ final class AppState: ObservableObject {
      func acknowledgeNotice() {
          UserDefaults.standard.set(true, forKey: "ZBStartupNoticeAcknowledged")
          showStartupNotice = false
@@ -74956,7 +75688,7 @@ index c6bf043..8bbe997 100644
      }
  
      /// 关闭新功能卡片并记录当前版本，之后不再重复弹出（下次升级版本后重新弹出）。
-@@ -324,7 +383,7 @@ final class AppState: ObservableObject {
+@@ -324,7 +398,7 @@ final class AppState: ObservableObject {
                      UserDefaults.standard.set(enabledInfo, forKey: "ZBEnabled_\(module.id)")
                  }
                  self.running.remove(module.id)
@@ -74966,7 +75698,7 @@ index c6bf043..8bbe997 100644
              }
          }
 diff --git a/Sources/Swift/ModuleDetailView.swift b/Sources/Swift/ModuleDetailView.swift
-index 30fcc29..99d83ef 100644
+index 30fcc29..3c920dd 100644
 --- a/Sources/Swift/ModuleDetailView.swift
 +++ b/Sources/Swift/ModuleDetailView.swift
 @@ -17,20 +17,6 @@ struct ModuleDetailView: View {
@@ -74999,16 +75731,17 @@ index 30fcc29..99d83ef 100644
                  Button {
                      state.run(module, action: .inspect, option: option)
                  } label: {
-@@ -81,7 +67,7 @@ struct ModuleDetailView: View {
+@@ -81,7 +67,8 @@ struct ModuleDetailView: View {
                      case .wecom: Text("关闭时追加关闭值，保留企业微信后来追加的配置条目；原始备份保存在本 App 内。")
                      case .jd: Text("开启后会锁定灰度配置文件。")
                      case .x: Text("各账号单独设置，切换账号后请重新检查。")
 -                    case .tiktok: Text("当前版本只读检查，不会修改 TikTok 配置；如未找到配置，请先启动 TikTok，再退出并点“检查当前状态”。")
 +                    case .tiktok: Text("开启后会锁定 TikTok 实验配置防覆盖，还原时解锁；请先打开 TikTok 登录一次并完全退出再开启。")
++                    case .youtube: Text("只影响播放器控制栏、迷你播放器等毛玻璃组件，首页底部导航不受影响；操作前请完全退出 YouTube。")
                      default: EmptyView()
                      }
                  }
-@@ -125,7 +111,8 @@ struct ModuleDetailView: View {
+@@ -125,7 +112,8 @@ struct ModuleDetailView: View {
                  }
              }
          }
@@ -76581,10 +77314,10 @@ index 0000000..afee100
 +}
 diff --git a/Sources/Swift/SM_AppTheme.swift b/Sources/Swift/SM_AppTheme.swift
 new file mode 100644
-index 0000000..d61daeb
+index 0000000..9e7a62a
 --- /dev/null
 +++ b/Sources/Swift/SM_AppTheme.swift
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,307 @@
 +// SPDX-License-Identifier: GPL-3.0-only
 +//
 +//  AppTheme.swift
@@ -76782,15 +77515,16 @@ index 0000000..d61daeb
 +    let symbol: String
 +    let tint: Color
 +    var size: CGFloat = 36
-+    /// 强制深色着色（home37）：浅色美化卡片右上图标跟深色一样
-+    var forceDarkStyle: Bool = false
++    /// 美化卡片右上图标（home38）：彩色卡片上用白色磨砂玻璃底 + 同色系图形，
++    /// 干净简洁，深浅都不黑；tint 传卡片灰调深端色。
++    var cardStyle: Bool = false
 +    @Environment(\.colorScheme) private var colorScheme
 +
 +    /// 图形简单高级：去掉 .fill 用细线条描边版（home28）。
 +    private var outlineSymbol: String {
 +        symbol.hasSuffix(".fill") ? String(symbol.dropLast(5)) : symbol
 +    }
-+    private var isDark: Bool { forceDarkStyle || colorScheme == .dark }
++    private var isDark: Bool { colorScheme == .dark }
 +    /// Samae 式压饱和（home34）：淡色半透明底 + 彩色图形。
 +    /// 浅色底更淡、图形压暗一点；深色底压暗、图形提亮。
 +    /// 近黑 tint（如 Telegram）：黑底白标，深浅不变（home36）。
@@ -76800,6 +77534,8 @@ index 0000000..d61daeb
 +        return r + g + b < 0.3
 +    }
 +    private var bg: Color {
++        // 卡片图标（home38）：白色磨砂底，深色下略透一点透出卡片色，不压黑
++        if cardStyle { return .white }
 +        // Telegram 黑底（home36）：深浅都纯黑底，不走淡色压饱和
 +        if isNearBlack { return .black }
 +        if isDark {
@@ -76810,6 +77546,8 @@ index 0000000..d61daeb
 +        return tint.mix(with: .white, by: 0.84)
 +    }
 +    private var glyph: Color {
++        // 卡片图标（home38）：同色系灰调图形，浅色压深一点、深色提亮一点
++        if cardStyle { return isDark ? tint.mix(with: .black, by: 0.05) : tint.mix(with: .black, by: 0.18) }
 +        // Telegram 白标（home36）
 +        if isNearBlack { return .white }
 +        // 深色图形提亮成干净浅色（home36），浅色不变
@@ -76820,12 +77558,15 @@ index 0000000..d61daeb
 +        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
 +        ZStack {
 +            if #available(iOS 26.0, *) {
-+                Color.clear.glassEffect(.regular.tint(bg.opacity(isNearBlack ? 0.92 : (isDark ? 0.70 : 0.75))), in: shape)
++                // 卡片图标（home38）：白玻璃，浅色实一点、深色透一点
++                let glassOpacity = cardStyle ? (isDark ? 0.42 : 0.55)
++                    : (isNearBlack ? 0.92 : (isDark ? 0.70 : 0.75))
++                Color.clear.glassEffect(.regular.tint(bg.opacity(glassOpacity)), in: shape)
 +            } else {
-+                shape.fill(bg.gradient)
++                shape.fill(bg.opacity(cardStyle ? (isDark ? 0.42 : 0.55) : 1).gradient)
 +            }
-+            // 果冻高光保留但压弱（home34）
-+            shape.fill(LinearGradient(colors: [.white.opacity(isDark ? 0.18 : 0.4),
++            // 果冻高光保留但压弱（home34）；卡片图标白底上高光再弱一点（home38）
++            shape.fill(LinearGradient(colors: [.white.opacity(cardStyle ? 0.25 : (isDark ? 0.18 : 0.4)),
 +                                               .white.opacity(0.06), .clear],
 +                                      startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.55)))
 +            Image(systemName: outlineSymbol)
@@ -76834,9 +77575,12 @@ index 0000000..d61daeb
 +                .foregroundStyle(glyph)
 +        }
 +        .frame(width: size, height: size)
-+        .overlay { shape.strokeBorder(isNearBlack ? .white.opacity(0.25) : tint.opacity(isDark ? 0.22 : 0.3), lineWidth: 0.7) }
-+        // 深色去霓虹光晕（home35）：只留中性黑影；浅色不变
-+        .shadow(color: isDark ? .black.opacity(0.35) : tint.opacity(0.16), radius: isDark ? 3 : 4, y: 1.5)
++        // 卡片图标（home38）：白描边融进卡片，不用彩色边
++        .overlay { shape.strokeBorder(cardStyle ? .white.opacity(isDark ? 0.35 : 0.55)
++            : (isNearBlack ? .white.opacity(0.25) : tint.opacity(isDark ? 0.22 : 0.3)), lineWidth: 0.7) }
++        // 深色去霓虹光晕（home35）：只留中性黑影；浅色不变。卡片图标影子更轻（home38）
++        .shadow(color: cardStyle ? .black.opacity(isDark ? 0.18 : 0.10)
++            : (isDark ? .black.opacity(0.35) : tint.opacity(0.16)), radius: cardStyle ? 3 : (isDark ? 3 : 4), y: 1.5)
 +        .accessibilityHidden(true)
 +    }
 +}
@@ -92762,7 +93506,7 @@ index 53c6256..ebde434 100644
          .task {
 diff --git a/Sources/Swift/ToolsHome.swift b/Sources/Swift/ToolsHome.swift
 new file mode 100644
-index 0000000..eb29df1
+index 0000000..fe257f8
 --- /dev/null
 +++ b/Sources/Swift/ToolsHome.swift
 @@ -0,0 +1,385 @@
@@ -92884,8 +93628,8 @@ index 0000000..eb29df1
 +            .frame(maxWidth: .infinity, alignment: .leading)
 +        }
 +        .overlay(alignment: .topTrailing) {
-+            // 右上果冻玻璃（home32）；浅色也用深色着色（home37）
-+            JellyBadge(symbol: entry.symbol, tint: entry.color, size: 36, forceDarkStyle: true)
++            // 右上白色磨砂玻璃（home38）：深浅都干净不黑，图形用卡片灰调深端色
++            JellyBadge(symbol: entry.symbol, tint: entry.cardGradient?.last ?? entry.color, size: 36, cardStyle: true)
 +                .padding(12)
 +        }
 +        .frame(height: 94)
