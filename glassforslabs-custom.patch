@@ -38484,7 +38484,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..ddb3bb7 100644
+index 0626c48..a46aebc 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38540,7 @@ index 0626c48..ddb3bb7 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>37</string>
++	<string>38</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73501,7 +73501,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..ab874e7 100644
+index 356e159..bdfee28 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73723,7 +73723,7 @@ index 356e159..ab874e7 100644
  
              Section {
                  NavigationLink {
-@@ -176,123 +240,161 @@ struct AboutView: View {
+@@ -176,123 +240,171 @@ struct AboutView: View {
              } footer: {
                  Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
@@ -73812,16 +73812,23 @@ index 356e159..ab874e7 100644
                  }
 -                NavigationLink {
 -                    SandboxTokenView()
--                } label: {
--                    Label("沙盒 Token", systemImage: "key.horizontal")
-+                Picker("选择通道", selection: $preferWorseQuery) {
++                Picker(selection: $preferWorseQuery) {
 +                    Text("hotd0g（默认）").tag(false)
 +                    Text("worse_query（降级）").tag(true)
+                 } label: {
+-                    Label("沙盒 Token", systemImage: "key.horizontal")
++                    HStack(spacing: 12) {
++                        JellyBadge(symbol: "arrow.triangle.branch",
++                                   tint: AppThemeStore.theme(for: themeID).accent, size: 32)
++                        Text("选择通道").foregroundStyle(Color(.label))
++                    }
                  }
 -                NavigationLink {
 -                    SandboxSettingsView()
 -                } label: {
 -                    Label("沙盒设置", systemImage: "gearshape")
++                // 右侧 hotd0g 值跟主题 accent 走（home29）
++                .tint(AppThemeStore.theme(for: themeID).accent)
 +                .onChange(of: preferWorseQuery) { _, _ in
 +                    ZBBackend.shared().resetGrantCache()
 +                    refreshStatus()
@@ -73876,10 +73883,12 @@ index 356e159..ab874e7 100644
 +            Section {
 +                Link(destination: URL(string: "https://t.me/TK1024")!) {
 +                    HStack {
-+                        Image(systemName: "paperplane.fill").foregroundStyle(.blue)
-+                        Text("Telegram").foregroundStyle(.primary)
++                        // 飞机图标跟主题 accent；文字固定主文字色，不被主题 tint 染色（home29）
++                        Image(systemName: "paperplane.fill")
++                            .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                        Text("Telegram").foregroundStyle(Color(.label))
 +                        Spacer()
-+                        Text("TK1024").foregroundStyle(.primary)
++                        Text("TK1024").foregroundStyle(Color(.label))
 +                    }
 +                }
 +                LabeledContent("版本", value: "\(appVersion) (\(appBuild))")
@@ -73958,7 +73967,7 @@ index 356e159..ab874e7 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -313,28 +415,70 @@ struct AboutView: View {
+@@ -313,28 +425,70 @@ struct AboutView: View {
      }
  }
  
@@ -74039,7 +74048,7 @@ index 356e159..ab874e7 100644
                      ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                          VStack(alignment: .leading, spacing: 4) {
                              Text(entry.path)
-@@ -347,21 +491,43 @@ struct SandboxTokenView: View {
+@@ -347,21 +501,43 @@ struct SandboxTokenView: View {
                          .padding(.vertical, 2)
                      }
                  }
@@ -74090,7 +74099,7 @@ index 356e159..ab874e7 100644
      }
  
      private func reload() {
-@@ -377,64 +543,67 @@ struct SandboxTokenView: View {
+@@ -377,64 +553,67 @@ struct SandboxTokenView: View {
      }
  }
  
@@ -74201,7 +74210,7 @@ index 356e159..ab874e7 100644
      }
  }
  
-@@ -510,7 +679,7 @@ struct InstallGuideView: View {
+@@ -510,7 +689,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -74210,7 +74219,7 @@ index 356e159..ab874e7 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +710,35 @@ struct InstallGuideView: View {
+@@ -541,3 +720,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -74471,7 +74480,7 @@ index 9807d12..aef93da 100644
  
              Section {
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
-index 0ce0a53..4b35081 100644
+index 0ce0a53..f63988d 100644
 --- a/Sources/Swift/Diagnostics.swift
 +++ b/Sources/Swift/Diagnostics.swift
 @@ -149,7 +149,7 @@ enum DiagnosticsCenter {
@@ -74492,14 +74501,24 @@ index 0ce0a53..4b35081 100644
          out += "生成时间: \(formatted(Date()))\n"
          out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
          out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
-@@ -316,7 +316,10 @@ struct ExportLogRow: View {
+@@ -308,6 +308,7 @@ enum DiagnosticsCenter {
+ /// 「关于」「沙盒设置」「常见问题」共用的诊断导出按钮。
+ struct ExportLogRow: View {
+     @EnvironmentObject private var state: AppState
++    @AppStorage(AppThemeStore.key) private var themeID = "sodaBlue"
+     @State private var exporting = false
+     @State private var shareItem: ShareItem?
+     @State private var exportError: String?
+@@ -316,7 +317,12 @@ struct ExportLogRow: View {
          Button {
              exportLogs()
          } label: {
 -            Label(exporting ? "正在整理日志…" : "导出失败日志", systemImage: "square.and.arrow.up")
 +            HStack(spacing: 12) {
-+                Image(systemName: "square.and.arrow.up").foregroundStyle(.blue)
-+                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(.primary)
++                // 导出图标跟主题 accent；文字固定主文字色，不被主题 tint 染色（home29）
++                Image(systemName: "square.and.arrow.up")
++                    .foregroundStyle(AppThemeStore.theme(for: themeID).accent)
++                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(Color(.label))
 +            }
          }
          .disabled(exporting)
@@ -74770,7 +74789,7 @@ index 30fcc29..99d83ef 100644
              Button("取消", role: .cancel) {}
              Button("已断网并退出，继续开启") { performSwitch(true) }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..b873045 100644
+index 7bd226e..a268696 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -74799,7 +74818,7 @@ index 7bd226e..b873045 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,389 @@ struct ModuleIcon: View {
+@@ -31,136 +32,391 @@ struct ModuleIcon: View {
      }
  }
  
@@ -75268,6 +75287,8 @@ index 7bd226e..b873045 100644
              }
          }
 +        .scrollEdgeEffectHidden(true, for: .bottom)
++        // home29: 浅色底栏去磨砂白，跟深色一样通透（只藏底栏背景材质，玻璃胶囊保留）
++        .toolbarBackgroundVisibility(.hidden, for: .tabBar)
 +        .tint(AppThemeStore.theme(for: themeID).accent)
 +        .background(ThemeBackground(themeID: themeID))
 +        .preferredColorScheme(AppAppearance(rawValue: appearanceRaw)?.colorScheme)
@@ -75278,7 +75299,7 @@ index 7bd226e..b873045 100644
 +        .environmentObject(badgeModel)
 +        .environmentObject(toneModel)
 +        .onAppear {
-+            SamaeLog.shared.append("[app] 69-X 1.0 (37) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (38) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -75296,7 +75317,7 @@ index 7bd226e..b873045 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +424,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +426,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -75312,7 +75333,7 @@ index 7bd226e..b873045 100644
                          .font(.largeTitle.bold())
                          .accessibilityAddTraits(.isHeader)
                      Text("为每个应用单独设置液态玻璃效果。")
-@@ -184,7 +436,7 @@ struct StartupNoticeView: View {
+@@ -184,7 +438,7 @@ struct StartupNoticeView: View {
                  .multilineTextAlignment(.center)
                  VStack(alignment: .leading, spacing: 24) {
                      notice("exclamationmark.triangle.fill", "先退出目标应用", "在多任务界面上滑关闭目标应用，设置完成后再打开，以免旧配置被写回。", tint: .orange)
@@ -75321,7 +75342,7 @@ index 7bd226e..b873045 100644
                      notice("doc.text.fill", "开源许可", "本工具以 GPL-3.0-or-later 发布，仅供个人学习研究，请勿倒卖。")
                  }
              }
-@@ -193,7 +445,8 @@ struct StartupNoticeView: View {
+@@ -193,7 +447,8 @@ struct StartupNoticeView: View {
              .padding(.top, 16)
              .frame(maxWidth: .infinity)
          }
@@ -92914,7 +92935,7 @@ index 5ac3182..fa70a56 100644
 +#import "CSStore.h"
 +#import "MGQuery.h"
 diff --git a/scripts/build.sh b/scripts/build.sh
-index b6fd1cb..e3a033d 100755
+index b6fd1cb..9668f82 100755
 --- a/scripts/build.sh
 +++ b/scripts/build.sh
 @@ -23,7 +23,7 @@ fi
@@ -92940,7 +92961,7 @@ index b6fd1cb..e3a033d 100755
    -I "$ROOT/Sources/ObjC" -I "$ROOT/Sources/ObjC/IoSBosed" -import-objc-header "$ROOT/Sources/ZhiBanGlass-Bridging-Header.h" \
    -module-name "$APPNAME" ${=SWIFT_DEFINES} -Xfrontend -disable-sandbox -c "$ROOT"/Sources/Swift/*.swift)
  
-@@ -48,42 +51,196 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
+@@ -48,42 +51,197 @@ xcrun --sdk iphoneos clang -arch arm64 $MINVER -isysroot "$SDK" -o "$APP/$APPNAM
    "$BUILD"/obj/*.o "$BUILD"/swiftobj/*.o \
    -L "$SDK/usr/lib/swift" -Wl,-rpath,/usr/lib/swift \
    -framework UIKit -framework SwiftUI -framework Foundation -framework Security \
@@ -92997,11 +93018,12 @@ index b6fd1cb..e3a033d 100755
 +                xs.append(x); ys.append(y)
 +    return min(xs), max(xs), min(ys), max(ys)
 +imgs = [(p, n) + load(p) for p, n in zip(paths, names) if os.path.isfile(p)]
-+x0, x1, y0, y1 = bbox(imgs[0][2], imgs[0][3], imgs[0][4])
-+dx = round(((imgs[0][2] - 1) - (x0 + x1)) / 2)
-+dy = round(((imgs[0][3] - 1) - (y0 + y1)) / 2) + 28  # home24: 系统更改图标弹窗里字形偏上，整体下移 28px 光学校正
-+print(f"icon center offset dx={dx} dy={dy}")
 +for src, name, w, h, rows in imgs:
++    # home29: 深浅两张各自按字形包围盒算水平偏移，左右对齐；上下保持 home24 的 +28 光学校正
++    x0, x1, y0, y1 = bbox(w, h, rows)
++    dx = round(((w - 1) - (x0 + x1)) / 2)
++    dy = round(((h - 1) - (y0 + y1)) / 2) + 28
++    print(f"{name} icon center offset dx={dx} dy={dy}")
 +    bg = bytes(rows[0][0:3])
 +    out = [bytearray(bg * w) for _ in range(h)]
 +    for y in range(h):
