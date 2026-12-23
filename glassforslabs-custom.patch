@@ -38484,7 +38484,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..ad3f0f9 100644
+index 0626c48..abcb4e8 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38540,7 @@ index 0626c48..ad3f0f9 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>44</string>
++	<string>45</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73699,7 +73699,7 @@ index e3c004b..c7b4c39 100644
      return ZBRes(YES, @"已恢复 X 原始设置，请重新启动 X", log, @{@"restored": @(restored), @"failed": @(failed)});
  }
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..2dfaee4 100644
+index 356e159..8b0e598 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -74167,9 +74167,9 @@ index 356e159..2dfaee4 100644
 +                }
 +                bgPick = nil
 +            }
-+        }
-+    }
-+
+         }
+     }
+ 
 +    private func testAccess() {
 +        DispatchQueue.global(qos: .userInitiated).async {
 +            let info = ZBBackend.shared().probeSandboxStatus() as NSDictionary
@@ -74187,9 +74187,9 @@ index 356e159..2dfaee4 100644
 +                statusOK = ok
 +                accessTestResult = text
 +            }
-         }
-     }
- 
++        }
++    }
++
 +    private var cardColorBinding: Binding<Color> {
 +        Binding(
 +            get: { Color(samaeHex: cardHex) ?? Color(.secondarySystemGroupedBackground) },
@@ -74332,7 +74332,7 @@ index 356e159..2dfaee4 100644
      }
  
      private func reload() {
-@@ -377,64 +573,67 @@ struct SandboxTokenView: View {
+@@ -377,64 +573,72 @@ struct SandboxTokenView: View {
      }
  }
  
@@ -74386,8 +74386,13 @@ index 356e159..2dfaee4 100644
 +                    Task { await run() }
                  } label: {
 -                    Label("清空授权缓存", systemImage: "trash")
-+                    HStack {
-+                        Label("运行诊断", systemImage: "play.circle")
++                    HStack(spacing: 12) {
++                        // 与导出行同布局对齐（home36）：细线图标 32 占位
++                        Image(systemName: "play.circle")
++                            .font(.system(size: 20, weight: .regular))
++                            .foregroundStyle(.tint)
++                            .frame(width: 32, height: 32)
++                        Text("运行诊断").foregroundStyle(.tint)
 +                        Spacer()
 +                        if running { ProgressView() }
 +                    }
@@ -74443,7 +74448,7 @@ index 356e159..2dfaee4 100644
      }
  }
  
-@@ -510,7 +709,7 @@ struct InstallGuideView: View {
+@@ -510,7 +714,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -74452,7 +74457,7 @@ index 356e159..2dfaee4 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +740,39 @@ struct InstallGuideView: View {
+@@ -541,3 +745,39 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -74717,7 +74722,7 @@ index 9807d12..aef93da 100644
  
              Section {
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
-index 0ce0a53..f81f577 100644
+index 0ce0a53..926d798 100644
 --- a/Sources/Swift/Diagnostics.swift
 +++ b/Sources/Swift/Diagnostics.swift
 @@ -149,7 +149,7 @@ enum DiagnosticsCenter {
@@ -74738,14 +74743,17 @@ index 0ce0a53..f81f577 100644
          out += "生成时间: \(formatted(Date()))\n"
          out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
          out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
-@@ -316,7 +316,11 @@ struct ExportLogRow: View {
+@@ -316,7 +316,14 @@ struct ExportLogRow: View {
          Button {
              exportLogs()
          } label: {
 -            Label(exporting ? "正在整理日志…" : "导出失败日志", systemImage: "square.and.arrow.up")
 +            HStack(spacing: 12) {
-+                // 果冻图标各有各的颜色（home33）；文字固定主文字色
-+                JellyBadge(symbol: "square.and.arrow.up", tint: .green, size: 32)
++                // 细线图标无果冻底（home36，跟运行诊断一样式）；32 占位与果冻行文字对齐
++                Image(systemName: "square.and.arrow.up")
++                    .font(.system(size: 20, weight: .regular))
++                    .foregroundStyle(.tint)
++                    .frame(width: 32, height: 32)
 +                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(Color(.label))
 +            }
          }
@@ -75017,7 +75025,7 @@ index 30fcc29..99d83ef 100644
              Button("取消", role: .cancel) {}
              Button("已断网并退出，继续开启") { performSwitch(true) }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..a0e91fb 100644
+index 7bd226e..4c11479 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -75538,7 +75546,7 @@ index 7bd226e..a0e91fb 100644
 +        .environmentObject(toneModel)
 +        .onAppear {
 +            Self.applyTransparentTabBar()
-+            SamaeLog.shared.append("[app] 69-X 1.0 (44) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (45) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -76579,10 +76587,10 @@ index 0000000..afee100
 +}
 diff --git a/Sources/Swift/SM_AppTheme.swift b/Sources/Swift/SM_AppTheme.swift
 new file mode 100644
-index 0000000..8657b79
+index 0000000..38ab8be
 --- /dev/null
 +++ b/Sources/Swift/SM_AppTheme.swift
-@@ -0,0 +1,290 @@
+@@ -0,0 +1,294 @@
 +// SPDX-License-Identifier: GPL-3.0-only
 +//
 +//  AppTheme.swift
@@ -76711,7 +76719,7 @@ index 0000000..8657b79
 +    var body: some View {
 +        let t = AppThemeStore.theme(for: themeID)
 +        ZStack {
-+            // 深色固定深紫黑干净底（home35，学 Samae），不跟主题染色；浅色不变
++            // 深色深紫黑干净底（home35）；光晕带主题色弱显（home36）；浅色不变
 +            if colorScheme == .dark {
 +                Color(samaeHex: "100D18")!
 +            } else {
@@ -76725,12 +76733,13 @@ index 0000000..8657b79
 +                // Modern layered backdrop: a soft glow from the top plus a gentle
 +                // diagonal tint, tuned to stay readable behind translucent cards.
 +                if colorScheme == .dark {
-+                    // 深色光晕压弱且固定深紫，任何主题都不染色（home35）
-+                    RadialGradient(colors: [Color(samaeHex: "4A3F78")!.opacity(0.32),
-+                                            Color(samaeHex: "2A2340")!.opacity(0.16),
++                    // 深色光晕带主题色弱显（home36）：主题色先压暗去饱和再低透明，
++                    // 换主题能看出变化，但不整屏染色（柠檬也不染黄绿）
++                    RadialGradient(colors: [t.accent.mix(with: .black, by: 0.45).opacity(0.30),
++                                            t.swatch.last!.mix(with: .black, by: 0.60).opacity(0.15),
 +                                            Color.clear],
 +                                   center: .top, startRadius: 0, endRadius: 620)
-+                    LinearGradient(colors: [Color(samaeHex: "241D38")!.opacity(0.35),
++                    LinearGradient(colors: [t.accent.mix(with: .black, by: 0.50).opacity(0.14),
 +                                            Color.clear],
 +                                   startPoint: .top, endPoint: .bottom)
 +                } else {
@@ -76788,36 +76797,39 @@ index 0000000..8657b79
 +    private var isDark: Bool { colorScheme == .dark }
 +    /// Samae 式压饱和（home34）：淡色半透明底 + 彩色图形。
 +    /// 浅色底更淡、图形压暗一点；深色底压暗、图形提亮。
-+    /// 近黑 tint（如 Telegram）：深浅图形都要黑（home35）。
++    /// 近黑 tint（如 Telegram）：黑底白标，深浅不变（home36）。
 +    private var isNearBlack: Bool {
 +        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
 +        UIColor(tint).getRed(&r, green: &g, blue: &b, alpha: &a)
 +        return r + g + b < 0.3
 +    }
 +    private var bg: Color {
++        // Telegram 黑底（home36）：深浅都纯黑底，不走淡色压饱和
++        if isNearBlack { return .black }
 +        if isDark {
-+            // 黑色图标深色下底提亮成浅灰，黑图形看得见（home35）
-+            if isNearBlack { return tint.mix(with: .white, by: 0.62) }
-+            // 深色底提亮（home35）：混黑 0.72 太黑像黑洞，改 0.50 到 Samae 程度
-+            return tint.mix(with: .black, by: 0.50)
++            // 深色底去脏（home36）：先混灰去饱和、再压暗，成干净的灰调深底，
++            // 不再是 tint 直接混黑的脏红脏绿（Samae 程度）
++            return tint.mix(with: .gray, by: 0.45).mix(with: .black, by: 0.55)
 +        }
 +        return tint.mix(with: .white, by: 0.84)
 +    }
 +    private var glyph: Color {
-+        if isNearBlack { return .black }
-+        return isDark ? tint.mix(with: .white, by: 0.32) : tint.mix(with: .black, by: 0.12)
++        // Telegram 白标（home36）
++        if isNearBlack { return .white }
++        // 深色图形提亮成干净浅色（home36），浅色不变
++        return isDark ? tint.mix(with: .white, by: 0.45) : tint.mix(with: .black, by: 0.12)
 +    }
 +
 +    var body: some View {
 +        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
 +        ZStack {
 +            if #available(iOS 26.0, *) {
-+                Color.clear.glassEffect(.regular.tint(bg.opacity(isDark ? 0.85 : 0.75)), in: shape)
++                Color.clear.glassEffect(.regular.tint(bg.opacity(isNearBlack ? 0.92 : (isDark ? 0.70 : 0.75))), in: shape)
 +            } else {
 +                shape.fill(bg.gradient)
 +            }
 +            // 果冻高光保留但压弱（home34）
-+            shape.fill(LinearGradient(colors: [.white.opacity(isDark ? 0.28 : 0.4),
++            shape.fill(LinearGradient(colors: [.white.opacity(isDark ? 0.18 : 0.4),
 +                                               .white.opacity(0.06), .clear],
 +                                      startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.55)))
 +            Image(systemName: outlineSymbol)
@@ -76826,7 +76838,7 @@ index 0000000..8657b79
 +                .foregroundStyle(glyph)
 +        }
 +        .frame(width: size, height: size)
-+        .overlay { shape.strokeBorder(tint.opacity(isDark ? 0.35 : 0.3), lineWidth: 0.7) }
++        .overlay { shape.strokeBorder(isNearBlack ? .white.opacity(0.25) : tint.opacity(isDark ? 0.22 : 0.3), lineWidth: 0.7) }
 +        // 深色去霓虹光晕（home35）：只留中性黑影；浅色不变
 +        .shadow(color: isDark ? .black.opacity(0.35) : tint.opacity(0.16), radius: isDark ? 3 : 4, y: 1.5)
 +        .accessibilityHidden(true)
@@ -76843,9 +76855,9 @@ index 0000000..8657b79
 +        let t = AppThemeStore.theme(for: themeID)
 +        ZStack(alignment: .top) {
 +            Rectangle().fill(.ultraThinMaterial)
-+            // 深色遮罩不跟主题染色（home35），浅色不变
++            // 深色遮罩带主题色弱显（home36），浅色不变
 +            if colorScheme == .dark {
-+                LinearGradient(colors: [Color(samaeHex: "241D38")!.opacity(0.45), .clear],
++                LinearGradient(colors: [t.accent.mix(with: .black, by: 0.50).opacity(0.28), .clear],
 +                               startPoint: .top, endPoint: .bottom)
 +            } else {
 +                LinearGradient(colors: [t.accent.opacity(0.36), t.swatch.last!.opacity(0.16), .clear],
