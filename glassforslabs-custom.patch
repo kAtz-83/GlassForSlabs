@@ -38484,7 +38484,7 @@ index 0000000..c47b5f2
 +}
 \ No newline at end of file
 diff --git a/Resources/Info.plist b/Resources/Info.plist
-index 0626c48..74bf091 100644
+index 0626c48..ddb3bb7 100644
 --- a/Resources/Info.plist
 +++ b/Resources/Info.plist
 @@ -5,7 +5,7 @@
@@ -38540,7 +38540,7 @@ index 0626c48..74bf091 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>22</string>
-+	<string>36</string>
++	<string>37</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -73501,7 +73501,7 @@ index 2e14c6c..fb81c6e 100644
      for (NSString *dir in dirs) {
          NSString *tag = [self tagForDir:dir];
 diff --git a/Sources/Swift/AboutView.swift b/Sources/Swift/AboutView.swift
-index 356e159..f14fae7 100644
+index 356e159..ab874e7 100644
 --- a/Sources/Swift/AboutView.swift
 +++ b/Sources/Swift/AboutView.swift
 @@ -1,5 +1,7 @@
@@ -73561,7 +73561,7 @@ index 356e159..f14fae7 100644
                  .strokeBorder(.primary.opacity(0.12))
          }
          .accessibilityHidden(true)
-@@ -89,72 +113,110 @@ struct CoolapkIconView: View {
+@@ -89,73 +113,113 @@ struct CoolapkIconView: View {
  
  struct AboutView: View {
      @AppStorage("ZBPreferWorseQuery") private var preferWorseQuery = false
@@ -73625,6 +73625,7 @@ index 356e159..f14fae7 100644
 +            } footer: {
 +                Text("配置仅在本机修改，不上传配置数据。")
 +            }
++            .themedCard()
 +
 +
 +            Section {
@@ -73718,10 +73719,15 @@ index 356e159..f14fae7 100644
 +            } header: {
 +                Text("主题")
              }
++            .themedCard()
  
              Section {
-@@ -178,121 +240,157 @@ struct AboutView: View {
+                 NavigationLink {
+@@ -176,123 +240,161 @@ struct AboutView: View {
+             } footer: {
+                 Text("侧载 .ipa 默认走 hotd0g，无需 App Group；worse_query 仅作回退，需真实 App Group 且系统不高于 iOS 27.3 beta 1。")
              }
++            .themedCard()
  
              Section {
 +                HStack(spacing: 12) {
@@ -73808,7 +73814,7 @@ index 356e159..f14fae7 100644
 -                    SandboxTokenView()
 -                } label: {
 -                    Label("沙盒 Token", systemImage: "key.horizontal")
-+                Picker("通道", selection: $preferWorseQuery) {
++                Picker("选择通道", selection: $preferWorseQuery) {
 +                    Text("hotd0g（默认）").tag(false)
 +                    Text("worse_query（降级）").tag(true)
                  }
@@ -73870,9 +73876,10 @@ index 356e159..f14fae7 100644
 +            Section {
 +                Link(destination: URL(string: "https://t.me/TK1024")!) {
 +                    HStack {
-+                        Label("Telegram", systemImage: "paperplane.fill")
++                        Image(systemName: "paperplane.fill").foregroundStyle(.blue)
++                        Text("Telegram").foregroundStyle(.primary)
 +                        Spacer()
-+                        Text("TK1024").foregroundStyle(.secondary)
++                        Text("TK1024").foregroundStyle(.primary)
 +                    }
 +                }
 +                LabeledContent("版本", value: "\(appVersion) (\(appBuild))")
@@ -73951,7 +73958,7 @@ index 356e159..f14fae7 100644
      // MARK: 状态刷新
  
      private func refreshStatus() {
-@@ -313,28 +411,70 @@ struct AboutView: View {
+@@ -313,28 +415,70 @@ struct AboutView: View {
      }
  }
  
@@ -74032,7 +74039,7 @@ index 356e159..f14fae7 100644
                      ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                          VStack(alignment: .leading, spacing: 4) {
                              Text(entry.path)
-@@ -347,21 +487,43 @@ struct SandboxTokenView: View {
+@@ -347,21 +491,43 @@ struct SandboxTokenView: View {
                          .padding(.vertical, 2)
                      }
                  }
@@ -74083,7 +74090,7 @@ index 356e159..f14fae7 100644
      }
  
      private func reload() {
-@@ -377,64 +539,67 @@ struct SandboxTokenView: View {
+@@ -377,64 +543,67 @@ struct SandboxTokenView: View {
      }
  }
  
@@ -74194,7 +74201,7 @@ index 356e159..f14fae7 100644
      }
  }
  
-@@ -510,7 +675,7 @@ struct InstallGuideView: View {
+@@ -510,7 +679,7 @@ struct InstallGuideView: View {
          List {
              Section("侧载安装（免费签名 / SideStore / LiveContainer）") {
                  guideRow("1", "用 SideStore、LiveContainer 或证书工具对 IPA 重新签名后安装。")
@@ -74203,7 +74210,7 @@ index 356e159..f14fae7 100644
                  guideRow("3", "此方式只走 hotd0g 主力通道，worse_query 不可用。")
              }
              Section("带 App Group 的签名（付费开发者证书）") {
-@@ -541,3 +706,35 @@ struct InstallGuideView: View {
+@@ -541,3 +710,35 @@ struct InstallGuideView: View {
          .padding(.vertical, 2)
      }
  }
@@ -74464,7 +74471,7 @@ index 9807d12..aef93da 100644
  
              Section {
 diff --git a/Sources/Swift/Diagnostics.swift b/Sources/Swift/Diagnostics.swift
-index 0ce0a53..ce43b88 100644
+index 0ce0a53..4b35081 100644
 --- a/Sources/Swift/Diagnostics.swift
 +++ b/Sources/Swift/Diagnostics.swift
 @@ -149,7 +149,7 @@ enum DiagnosticsCenter {
@@ -74485,8 +74492,20 @@ index 0ce0a53..ce43b88 100644
          out += "生成时间: \(formatted(Date()))\n"
          out += "App: \(version) (\(build))  Bundle: \(bundleID)\n"
          out += "系统: \(device.systemName) \(device.systemVersion)  (\(ProcessInfo.processInfo.operatingSystemVersionString))\n"
+@@ -316,7 +316,10 @@ struct ExportLogRow: View {
+         Button {
+             exportLogs()
+         } label: {
+-            Label(exporting ? "正在整理日志…" : "导出失败日志", systemImage: "square.and.arrow.up")
++            HStack(spacing: 12) {
++                Image(systemName: "square.and.arrow.up").foregroundStyle(.blue)
++                Text(exporting ? "正在整理日志…" : "导出失败日志").foregroundStyle(.primary)
++            }
+         }
+         .disabled(exporting)
+         .sheet(item: $shareItem) { item in
 diff --git a/Sources/Swift/FAQView.swift b/Sources/Swift/FAQView.swift
-index 3009b73..0d85b65 100644
+index 3009b73..31c76f0 100644
 --- a/Sources/Swift/FAQView.swift
 +++ b/Sources/Swift/FAQView.swift
 @@ -92,7 +92,7 @@ private enum FAQContent {
@@ -74509,6 +74528,16 @@ index 3009b73..0d85b65 100644
          )
      ]
  }
+@@ -356,7 +356,8 @@ struct FAQView: View {
+             exportSection
+         }
+         .listStyle(.insetGrouped)
+-        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++        .scrollEdgeEffectHidden(true, for: .bottom)
+         .navigationTitle("常见问题与自查")
+         .navigationBarTitleDisplayMode(.inline)
+         .task {
 diff --git a/Sources/Swift/Models.swift b/Sources/Swift/Models.swift
 index c6bf043..8bbe997 100644
 --- a/Sources/Swift/Models.swift
@@ -74688,7 +74717,7 @@ index c6bf043..8bbe997 100644
              }
          }
 diff --git a/Sources/Swift/ModuleDetailView.swift b/Sources/Swift/ModuleDetailView.swift
-index 30fcc29..3a9deae 100644
+index 30fcc29..99d83ef 100644
 --- a/Sources/Swift/ModuleDetailView.swift
 +++ b/Sources/Swift/ModuleDetailView.swift
 @@ -17,20 +17,6 @@ struct ModuleDetailView: View {
@@ -74730,8 +74759,18 @@ index 30fcc29..3a9deae 100644
                      default: EmptyView()
                      }
                  }
+@@ -125,7 +111,8 @@ struct ModuleDetailView: View {
+                 }
+             }
+         }
+-        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++        .scrollEdgeEffectHidden(true, for: .bottom)
+         .alert("请先断网并完全退出小红书", isPresented: $showXHSConfirm) {
+             Button("取消", role: .cancel) {}
+             Button("已断网并退出，继续开启") { performSwitch(true) }
 diff --git a/Sources/Swift/RootView.swift b/Sources/Swift/RootView.swift
-index 7bd226e..133bed8 100644
+index 7bd226e..b873045 100644
 --- a/Sources/Swift/RootView.swift
 +++ b/Sources/Swift/RootView.swift
 @@ -1,3 +1,4 @@
@@ -74760,7 +74799,7 @@ index 7bd226e..133bed8 100644
                  ZStack {
                      RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
                          .fill(Color.primary.opacity(0.12))
-@@ -31,136 +32,387 @@ struct ModuleIcon: View {
+@@ -31,136 +32,389 @@ struct ModuleIcon: View {
      }
  }
  
@@ -75127,7 +75166,7 @@ index 7bd226e..133bed8 100644
 +
 +    private var home: some View {
 +        ScrollView {
-+            VStack(spacing: 8) {
++            VStack(spacing: 6) {
 +                ZStack(alignment: .center) {
 +                    if let ui = UIImage(named: "69xRect") {
 +                        Image(uiImage: ui)
@@ -75150,7 +75189,7 @@ index 7bd226e..133bed8 100644
 -                        }
 +                }
 +                .frame(maxWidth: .infinity, minHeight: 79)
-+                .padding(.top, 28)
++                .padding(.top, 0)
 +                connectionRow
 +                Text("⚠ 操作前，请先完全退出目标应用")
 +                    .font(.system(size: 12, weight: .semibold))
@@ -75175,15 +75214,16 @@ index 7bd226e..133bed8 100644
 +                        moduleCard(module)
                      }
                  }
-+                .padding(.top, 4)
++                .padding(.top, 2)
              }
 -            .navigationDestination(for: AppModule.self) { module in
 -                ModuleDetailView(module: module)
 +            .padding(.horizontal, 18)
-+            .padding(.bottom, 96)
++            .padding(.bottom, 88)
 +        }
 +        .background(ThemeBackground(themeID: themeID))
-+        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++        .scrollEdgeEffectHidden(true, for: .bottom)
 +        .navigationTitle("")
 +        .navigationBarTitleDisplayMode(.inline)
 +        .task { refreshConnection() }
@@ -75227,6 +75267,7 @@ index 7bd226e..133bed8 100644
 +                Label("设置", systemImage: "gearshape.fill")
              }
          }
++        .scrollEdgeEffectHidden(true, for: .bottom)
 +        .tint(AppThemeStore.theme(for: themeID).accent)
 +        .background(ThemeBackground(themeID: themeID))
 +        .preferredColorScheme(AppAppearance(rawValue: appearanceRaw)?.colorScheme)
@@ -75237,7 +75278,7 @@ index 7bd226e..133bed8 100644
 +        .environmentObject(badgeModel)
 +        .environmentObject(toneModel)
 +        .onAppear {
-+            SamaeLog.shared.append("[app] 69-X 1.0 (36) · iOS \(UIDevice.current.systemVersion)")
++            SamaeLog.shared.append("[app] 69-X 1.0 (37) · iOS \(UIDevice.current.systemVersion)")
 +        }
 +        .fullScreenCover(isPresented: $state.showStartupNotice) {
 +            StartupNoticeView()
@@ -75255,7 +75296,7 @@ index 7bd226e..133bed8 100644
  }
  
  struct StartupNoticeView: View {
-@@ -170,12 +422,10 @@ struct StartupNoticeView: View {
+@@ -170,12 +424,10 @@ struct StartupNoticeView: View {
          ScrollView {
              VStack(spacing: 28) {
                  VStack(spacing: 14) {
@@ -75271,7 +75312,7 @@ index 7bd226e..133bed8 100644
                          .font(.largeTitle.bold())
                          .accessibilityAddTraits(.isHeader)
                      Text("为每个应用单独设置液态玻璃效果。")
-@@ -184,7 +434,7 @@ struct StartupNoticeView: View {
+@@ -184,7 +436,7 @@ struct StartupNoticeView: View {
                  .multilineTextAlignment(.center)
                  VStack(alignment: .leading, spacing: 24) {
                      notice("exclamationmark.triangle.fill", "先退出目标应用", "在多任务界面上滑关闭目标应用，设置完成后再打开，以免旧配置被写回。", tint: .orange)
@@ -75280,6 +75321,16 @@ index 7bd226e..133bed8 100644
                      notice("doc.text.fill", "开源许可", "本工具以 GPL-3.0-or-later 发布，仅供个人学习研究，请勿倒卖。")
                  }
              }
+@@ -193,7 +445,8 @@ struct StartupNoticeView: View {
+             .padding(.top, 16)
+             .frame(maxWidth: .infinity)
+         }
+-        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++        .scrollEdgeEffectHidden(true, for: .bottom)
+         .safeAreaBar(edge: .bottom) {
+             Button {
+                 state.acknowledgeNotice()
 diff --git a/Sources/Swift/SM_AnimatedImageView.swift b/Sources/Swift/SM_AnimatedImageView.swift
 new file mode 100644
 index 0000000..80c61e0
@@ -76268,10 +76319,10 @@ index 0000000..afee100
 +}
 diff --git a/Sources/Swift/SM_AppTheme.swift b/Sources/Swift/SM_AppTheme.swift
 new file mode 100644
-index 0000000..83bffe5
+index 0000000..bb7c84c
 --- /dev/null
 +++ b/Sources/Swift/SM_AppTheme.swift
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,247 @@
 +// SPDX-License-Identifier: GPL-3.0-only
 +//
 +//  AppTheme.swift
@@ -76295,7 +76346,7 @@ index 0000000..83bffe5
 +    static let key = "Samae.appTheme"
 +    static let defaultID = "sodaBlue"
 +
-+    // 69-X 糖果玻璃五色（用户定版）：蜜桃 / 柠檬 / 苏打蓝（默认）/ 葡萄冰 / 青苹果
++    // 69-X 糖果玻璃五色（home28）：蜜桃 / 柠檬 / 蓝冰（默认，原苏打蓝 ID）/ 极光冰（原葡萄冰 ID）/ 青苹果
 +    static let all: [AppTheme] = [
 +        AppTheme(id: "peach", name: "蜜桃",
 +                 accent: Color(samaeHex: "FF8A70")!,
@@ -76303,18 +76354,18 @@ index 0000000..83bffe5
 +        AppTheme(id: "lemon", name: "柠檬",
 +                 accent: Color(samaeHex: "E8B90F")!,
 +                 swatch: [Color(samaeHex: "FFF3A6")!, Color(samaeHex: "FFD23F")!]),
-+        AppTheme(id: "sodaBlue", name: "苏打蓝",
-+                 accent: Color(samaeHex: "1FA2F0")!,
-+                 swatch: [Color(samaeHex: "A3E7FF")!, Color(samaeHex: "38B6FF")!]),
-+        AppTheme(id: "grapeIce", name: "葡萄冰",
-+                 accent: Color(samaeHex: "9B4DFF")!,
-+                 swatch: [Color(samaeHex: "E0B3FF")!, Color(samaeHex: "A259FF")!]),
++        AppTheme(id: "sodaBlue", name: "蓝冰",
++                 accent: Color(samaeHex: "6366F1")!,
++                 swatch: [Color(samaeHex: "A5B4FC")!, Color(samaeHex: "6366F1")!]),
++        AppTheme(id: "grapeIce", name: "极光冰",
++                 accent: Color(samaeHex: "9D7BFA")!,
++                 swatch: [Color(samaeHex: "67E8F9")!, Color(samaeHex: "A78BFA")!, Color(samaeHex: "F472B6")!]),
 +        AppTheme(id: "greenApple", name: "青苹果",
 +                 accent: Color(samaeHex: "5FB80D")!,
 +                 swatch: [Color(samaeHex: "D8FFB3")!, Color(samaeHex: "7ED321")!]),
 +    ]
 +
-+    /// 旧主题 ID（Samae 六色/石墨套）一律映射到苏打蓝，不崩。
++    /// 旧主题 ID（Samae 六色/石墨套）一律映射到蓝冰（sodaBlue），不崩。
 +    static func theme(for id: String) -> AppTheme {
 +        all.first { $0.id == id } ?? all.first { $0.id == defaultID }!
 +    }
@@ -76437,6 +76488,7 @@ index 0000000..83bffe5
 +    func themedScreenBackground(_ themeID: String) -> some View {
 +        scrollContentBackground(.hidden)
 +            .background(ThemeBackground(themeID: themeID))
++            .scrollEdgeEffectHidden(true, for: .bottom)
 +    }
 +
 +    /// Themed section card color/opacity. Apply to each List Section.
@@ -76450,26 +76502,37 @@ index 0000000..83bffe5
 +    let symbol: String
 +    let tint: Color
 +    var size: CGFloat = 36
++    @Environment(\.colorScheme) private var colorScheme
++
++    /// 图形简单高级：去掉 .fill 用细线条描边版（home28）。
++    private var outlineSymbol: String {
++        symbol.hasSuffix(".fill") ? String(symbol.dropLast(5)) : symbol
++    }
++    private var isDark: Bool { colorScheme == .dark }
 +
 +    var body: some View {
 +        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
 +        ZStack {
 +            if #available(iOS 26.0, *) {
-+                Color.clear.glassEffect(.regular.tint(tint.opacity(0.8)), in: shape)
++                // 深色底会吃暗颜色：深色下染色拉满提亮，浅色保持原样
++                Color.clear.glassEffect(.regular.tint(tint.opacity(isDark ? 1.0 : 0.8)), in: shape)
 +            } else {
 +                shape.fill(tint.gradient)
 +            }
-+            // 果冻高光：上半部柔光
-+            shape.fill(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.12), .clear],
++            // 果冻高光：上半部柔光（深色更亮）
++            shape.fill(LinearGradient(colors: [.white.opacity(isDark ? 0.75 : 0.55),
++                                               .white.opacity(isDark ? 0.22 : 0.12), .clear],
 +                                      startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.55)))
-+            Image(systemName: symbol)
-+                .font(.system(size: size * 0.47, weight: .semibold))
++            Image(systemName: outlineSymbol)
++                .font(.system(size: size * 0.44, weight: .light))
++                .symbolRenderingMode(.monochrome)
 +                .foregroundStyle(.white)
 +                .shadow(color: .black.opacity(0.18), radius: 1, y: 0.5)
 +        }
 +        .frame(width: size, height: size)
-+        .overlay { shape.strokeBorder(.white.opacity(0.55), lineWidth: 0.7) }
-+        .shadow(color: tint.opacity(0.5), radius: 5, y: 2)
++        .overlay { shape.strokeBorder(.white.opacity(isDark ? 0.8 : 0.55), lineWidth: 0.7) }
++        // 深色加彩色光晕，浅色保持原投影
++        .shadow(color: tint.opacity(isDark ? 0.75 : 0.5), radius: isDark ? 8 : 5, y: 2)
 +        .accessibilityHidden(true)
 +    }
 +}
@@ -76483,11 +76546,14 @@ index 0000000..83bffe5
 +        let t = AppThemeStore.theme(for: themeID)
 +        ZStack(alignment: .top) {
 +            Rectangle().fill(.ultraThinMaterial)
-+            LinearGradient(colors: [t.accent.opacity(0.18), t.swatch.last!.opacity(0.08), .clear],
++            LinearGradient(colors: [t.accent.opacity(0.36), t.swatch.last!.opacity(0.16), .clear],
 +                           startPoint: .top, endPoint: .bottom)
 +        }
-+        .frame(height: 120)
-+        .mask(LinearGradient(colors: [.black.opacity(0.75), .black.opacity(0.4), .clear],
++        .frame(height: 150)
++        // 全宽渐隐遮罩：强度回 home26，但平滑淡出，不压成圆角矩形盖页眉
++        .mask(LinearGradient(stops: [.init(color: .black.opacity(0.95), location: 0),
++                                     .init(color: .black.opacity(0.7), location: 0.45),
++                                     .init(color: .clear, location: 1)],
 +                             startPoint: .top, endPoint: .bottom))
 +        .allowsHitTesting(false)
 +        .ignoresSafeArea(edges: .top)
@@ -76500,7 +76566,8 @@ index 0000000..83bffe5
 +        scrollContentBackground(.hidden)
 +            .background(ThemeBackground(themeID: themeID))
 +            .overlay(alignment: .top) { TopBlurMask(themeID: themeID) }
-+            .scrollEdgeEffectStyle(.soft, for: .vertical)
++            .scrollEdgeEffectStyle(.hard, for: .top)
++            .scrollEdgeEffectHidden(true, for: .bottom)
 +    }
 +}
 diff --git a/Sources/Swift/SM_BadgeStore.swift b/Sources/Swift/SM_BadgeStore.swift
@@ -92354,7 +92421,7 @@ index 0000000..d79891d
 +    }
 +}
 diff --git a/Sources/Swift/SourcesView.swift b/Sources/Swift/SourcesView.swift
-index 53c6256..23db820 100644
+index 53c6256..ebde434 100644
 --- a/Sources/Swift/SourcesView.swift
 +++ b/Sources/Swift/SourcesView.swift
 @@ -36,12 +36,12 @@ struct SourcesView: View {
@@ -92372,12 +92439,22 @@ index 53c6256..23db820 100644
                      Text("上游 WCLab 为 GPL-3.0-only；WCDuoGlass 为 GPL-3.0-or-later；worse_query 为 GPL-3.0-or-later；WBDuoGlass 为 GPL-3.0。再分发时请保留原有许可证、版权声明与 App Groups 权限。")
                  } label: {
                      Label("开源许可", systemImage: "checkmark.seal")
+@@ -53,7 +53,8 @@ struct SourcesView: View {
+                 }
+             }
+         }
+-        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++        .scrollEdgeEffectHidden(true, for: .bottom)
+         .navigationTitle("来源与致谢")
+         .navigationBarTitleDisplayMode(.inline)
+         .task {
 diff --git a/Sources/Swift/ToolsHome.swift b/Sources/Swift/ToolsHome.swift
 new file mode 100644
-index 0000000..c235a40
+index 0000000..ea7db83
 --- /dev/null
 +++ b/Sources/Swift/ToolsHome.swift
-@@ -0,0 +1,345 @@
+@@ -0,0 +1,346 @@
 +import SwiftUI
 +import UIKit
 +
@@ -92537,7 +92614,8 @@ index 0000000..c235a40
 +                .frame(maxWidth: .infinity)
 +                .padding(.bottom, 6)
 +        }
-+        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++        .scrollEdgeEffectHidden(true, for: .bottom)
 +        .navigationBarHidden(true)
 +        .alert("刷新 SpringBoard？", isPresented: $confirmRespring) {
 +            Button("取消", role: .cancel) {}
@@ -92724,10 +92802,20 @@ index 0000000..c235a40
 +}
 +
 diff --git a/Sources/Swift/UpdateSheet.swift b/Sources/Swift/UpdateSheet.swift
-index 2ea102a..6b5274d 100644
+index 2ea102a..391ac13 100644
 --- a/Sources/Swift/UpdateSheet.swift
 +++ b/Sources/Swift/UpdateSheet.swift
-@@ -153,7 +153,7 @@ struct UpdateSheet: View {
+@@ -37,7 +37,8 @@ struct UpdateSheet: View {
+                 .padding(20)
+                 .frame(maxWidth: .infinity, alignment: .leading)
+             }
+-            .scrollEdgeEffectStyle(.soft, for: .vertical)
++            .scrollEdgeEffectStyle(.soft, for: .top)
++            .scrollEdgeEffectHidden(true, for: .bottom)
+             .background(Color(uiColor: .systemGroupedBackground))
+             .navigationTitle("检查更新")
+             .navigationBarTitleDisplayMode(.inline)
+@@ -153,7 +154,7 @@ struct UpdateSheet: View {
                       : "已下载 \(byteText(received))")
                      .font(.footnote.monospacedDigit())
                      .foregroundStyle(.secondary)
@@ -92736,7 +92824,7 @@ index 2ea102a..6b5274d 100644
                      .font(.footnote)
                      .foregroundStyle(.secondary)
                      .fixedSize(horizontal: false, vertical: true)
-@@ -168,7 +168,7 @@ struct UpdateSheet: View {
+@@ -168,7 +169,7 @@ struct UpdateSheet: View {
                      .font(.subheadline.weight(.semibold))
                      .foregroundStyle(.green)
                      .lineLimit(2)
@@ -92746,7 +92834,7 @@ index 2ea102a..6b5274d 100644
                      .foregroundStyle(.secondary)
                      .fixedSize(horizontal: false, vertical: true)
 diff --git a/Sources/Swift/WhatsNewView.swift b/Sources/Swift/WhatsNewView.swift
-index 170f338..ed79f2d 100644
+index 170f338..c04843d 100644
 --- a/Sources/Swift/WhatsNewView.swift
 +++ b/Sources/Swift/WhatsNewView.swift
 @@ -34,7 +34,7 @@ struct WhatsNewView: View {
@@ -92758,7 +92846,17 @@ index 170f338..ed79f2d 100644
                          .font(.subheadline.weight(.medium))
                          .foregroundStyle(.secondary)
                      Text("版本 \(version) 新功能")
-@@ -103,7 +103,7 @@ struct WhatsNewView: View {
+@@ -76,7 +76,8 @@ struct WhatsNewView: View {
+             .padding(28)
+             .frame(maxWidth: .infinity)
+         }
+-        .scrollEdgeEffectStyle(.soft, for: .vertical)
++        .scrollEdgeEffectStyle(.soft, for: .top)
++            .scrollEdgeEffectHidden(true, for: .bottom)
+         .safeAreaBar(edge: .bottom) {
+             Button {
+                 UINotificationFeedbackGenerator().notificationOccurred(.success)
+@@ -103,7 +104,7 @@ struct WhatsNewView: View {
              }
              .foregroundStyle(.red)
              .accessibilityAddTraits(.isHeader)
