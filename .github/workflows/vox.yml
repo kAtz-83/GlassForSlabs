@@ -1,0 +1,26 @@
+name: Vox Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Build Vox IPA
+        run: |
+          mkdir -p vox-src artifacts
+          tar -xzf vox-app-v1.tar.gz -C vox-src
+          cd vox-src
+          VOX_OUT=$GITHUB_WORKSPACE/artifacts/Vox.ipa ./scripts/build.sh
+          cd $GITHUB_WORKSPACE/artifacts && zip -q Vox-ipa.zip Vox.ipa && ls -lh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vox-ipa
+          path: artifacts/Vox-ipa.zip
+          if-no-files-found: error
